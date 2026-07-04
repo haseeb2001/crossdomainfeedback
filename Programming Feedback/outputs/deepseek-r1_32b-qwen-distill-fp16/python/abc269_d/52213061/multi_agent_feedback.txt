@@ -1,0 +1,9 @@
+Your approach to solving the problem using a Union-Find data structure is correct and shows a good understanding of connected components. However, there's a critical issue in how you're mapping the grid coordinates to array indices.
+
+The bug lies in the way you calculate the index for the `black` array using `2002 * X + Y`. This calculation doesn't correctly map all possible (X, Y) values within the bounds of the array. Specifically, when X and Y are at their maximum values after offsetting (e.g., 1001), the resulting index exceeds the size of the `black` array, leading to out-of-bounds errors and incorrect behavior.
+
+The conceptual misunderstanding here is that the indexing formula doesn't account for the full range of possible coordinates. The grid spans from -1001 to 1001 in both X and Y directions after offsetting, which means you need an index calculation that maps these values uniquely within the bounds of a 2D array.
+
+To fix this, you should use a different indexing method. Instead of `2002 * X + Y`, calculate the index as `(X + 1001) * 2003 + (Y + 1001)`. This ensures that all valid (X, Y) pairs are mapped to unique indices within the bounds of a 2D array of size `2003 x 2003`.
+
+With this correction, your code should properly handle the grid coordinates and accurately compute the number of connected components. Keep up the good work, and let me know if you have any questions!

@@ -1,0 +1,9 @@
+Your approach to solving the problem is creative, and you've made an effort to track essential potions for each monster. However, there's a critical issue in how you determine which potions are essential and when to collect them.
+
+The bug lies in the logic where you process events backward to identify essential potions (lines 12-30). Specifically, your code incorrectly pops indices from `essential[x]` without ensuring that the potion is collected before the monster it's meant to defeat. This can lead to situations where a potion is marked as essential but isn't actually available when needed.
+
+The conceptual misunderstanding here is that you're not correctly tracking the earliest possible potion for each monster. For example, if multiple potions of the same type exist, you need to ensure that at least one is collected before the corresponding monster appears. Your current approach doesn't account for this properly, which can result in some monsters being left without a potion when they should have one.
+
+To fix this, you should process events forward instead of backward. For each monster, find the earliest available potion of its type that hasn't been used yet and mark it as essential. This ensures that potions are collected in the correct order to defeat all monsters. Additionally, you'll need to maintain a list of collected potions and check their availability at each step.
+
+By adjusting your approach to process events forward and correctly track potion availability, you can ensure that all monsters are defeated with the minimum possible maximum number of potions held at any time.

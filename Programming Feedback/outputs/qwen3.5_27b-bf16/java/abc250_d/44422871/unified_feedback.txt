@@ -1,0 +1,7 @@
+Great effort on implementing a custom sieve and binary search logic; your template is quite comprehensive. However, there is a critical logic error in how you count valid pairs of primes that causes the solution to fail for larger inputs.
+
+The bug lies in the binary search loop where you determine the upper bound for the prime $q$. You are checking the condition `p * p * p * primes.get(mid) <= N`, which incorrectly assumes the formula is $p^3 \times q$. The problem requires $k = p \times q^3$ with $p < q$. Your current check calculates the wrong power for $p$ and ignores the constraint that $p$ must be strictly less than $q$.
+
+This conceptual misunderstanding leads to counting invalid numbers and missing valid ones. Specifically, you need to iterate through possible values of $q$ (since $q^3$ grows faster) and then count how many primes $p$ exist such that $p < q$ and $p \times q^3 \le N$. Your current approach iterates $p$ and tries to find $q$, but the mathematical check inside the loop is fundamentally flawed for the required formula.
+
+To fix this, change your iteration to loop through primes as $q$ up to the cube root of $N$. Inside that loop, calculate the maximum allowed value for $p$ as $N / q^3$. Then, count how many primes in your list are strictly less than both $q$ and this calculated maximum. This ensures you strictly follow the $p < q$ condition and the correct $p \times q^3$ formula.

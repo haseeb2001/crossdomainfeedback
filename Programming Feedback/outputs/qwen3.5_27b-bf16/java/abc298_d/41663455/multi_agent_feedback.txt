@@ -1,0 +1,7 @@
+You have done an excellent job setting up the modular arithmetic and precomputing powers of ten, which is crucial for handling the large constraints efficiently. Your use of a LinkedList to manage the dynamic string operations shows a solid understanding of the data structures needed for this problem.
+
+However, there is a logic error in your deletion operation at line 48 where you calculate the value to subtract. The issue arises because you are using the size of the list *after* the digit has been removed to determine the power of ten. Since the digit was removed from the front, its positional value corresponds to the power of ten based on the list size *before* the removal occurred.
+
+Conceptually, when you remove the leading digit, you must subtract its contribution as if it were still in the most significant position relative to the remaining digits. By using the current size, you are effectively subtracting a value that is ten times smaller than it should be, leading to an incorrect result for the remaining number. The exponent must reflect the original length of the string to correctly cancel out the leading digit's value.
+
+To fix this, simply change the term `p[l.size()]` to `p[l.size() + 1]` in your subtraction formula. This adjustment ensures you are using the correct power of ten that matches the digit's original position before it was polled from the queue. With this small correction, your logic for maintaining the running sum modulo 998244353 will be accurate for all queries.

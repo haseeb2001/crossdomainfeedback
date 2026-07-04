@@ -1,0 +1,5 @@
+BUG LOCATION: 78
+CODE: int[] next = { now[0] + h, now[0] + w };
+ERROR TYPE: Wrong Variable
+ROOT CAUSE: The second element of the `next` array incorrectly uses `now[0]` (row index) instead of `now[1]` (column index) when calculating the next column position.
+FIX: Change `now[0] + w` to `now[1] + w` to correctly calculate the next column coordinate.

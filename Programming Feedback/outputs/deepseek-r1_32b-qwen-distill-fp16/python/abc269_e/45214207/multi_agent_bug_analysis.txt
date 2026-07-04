@@ -1,0 +1,19 @@
+The primary bug in the student's code is an off-by-one error when determining the boundaries for querying rows and columns. The `query` function incorrectly initializes the range with 0-based indices, but the chessboard uses 1-based indexing. This leads to incorrect calculations of the available positions for placing a rook.
+
+**BUG LOCATION:** Lines in the `query` function where `lo` is initialized as 0.
+**CODE:**
+```python
+def query(lo, hi, axis):
+    while hi - lo > 1:
+        mi = (lo + hi) >> 1
+        abcd = [0, N, 0, N]
+        abcd[axis*2:axis*2+2] = [lo, mi]
+        abcd[0] += 1  # 1-index3
+        abcd[2] += 1  # 1-index
+        print('?', *abcd, flush=True)
+```
+**ERROR TYPE:** Off-by-One Error.
+**ROOT CAUSE:** The initial `lo` is set to 0, which is incorrect because the chessboard uses 1-based indexing. This causes the queries to include an extra row or column beyond the intended range.
+**FIX:** Initialize `lo` as 1 instead of 0 in the `query` function to align with the 1-based indexing of the chessboard.
+
+The corrected code should adjust the initial `lo` value and ensure all subsequent calculations are based on 1-based indices.

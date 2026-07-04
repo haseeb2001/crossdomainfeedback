@@ -1,0 +1,9 @@
+Great effort! You're on the right track with using inclusion-exclusion to solve this problem. However, there's a critical error in your calculation of the sum of multiples.
+
+The issue lies in how you calculate the sum of multiples for A and B. Specifically, when subtracting the sums of multiples of A and B from the total, you're incorrectly calculating these sums. The formula `a*(rma*(rma+1))//2` is not correct because it doesn't represent the actual sum of multiples of A up to N.
+
+The conceptual misunderstanding here is that the sum of multiples of a number X up to N isn't simply X multiplied by the sum of the first rma integers. Instead, it's the sum of all numbers from 1 to rma, each multiplied by X. The correct formula for the sum of multiples of A is `A * (rma * (rma + 1)) // 2`, which you actually have in your code. However, this formula is being misapplied because it's subtracted directly from the total without considering overlaps.
+
+To fix this, you need to ensure that when you subtract the sums of multiples of A and B, you also add back the sum of numbers that are multiples of both A and B (i.e., multiples of LCM(A,B)) to avoid double-counting. This is where the inclusion-exclusion principle comes into play.
+
+In summary, your approach is almost correct, but you need to adjust how you calculate and combine these sums to properly account for overlaps between multiples of A and B.

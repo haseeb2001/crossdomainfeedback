@@ -1,0 +1,12 @@
+Your approach to handling the problem is creative, and you're on the right track by using a dictionary to keep track of individual updates. However, there's a logic error in how you manage the global assignment (type 1 queries) and its interaction with type 2 and 3 queries.
+
+The main issue lies in how you use `tmp['list']` to track which elements have been updated after a global assignment. The current logic incorrectly assumes that if an element is in `tmp['list']`, it should be treated as individually updated, but this doesn't correctly reflect the state of the array after multiple global assignments and updates.
+
+The conceptual misunderstanding here is how to efficiently manage the interplay between global assignments and individual updates. When a type 1 query sets all elements to a new value, any subsequent type 2 queries should either update the new base value or track individual changes separately. The current approach doesn't correctly reset or maintain this state after multiple type 1 queries.
+
+To fix this, you can simplify the logic by tracking the last global value and using a dictionary to store only the elements that have been individually updated since the last global assignment. For each element:
+- If it's in the dictionary, use its stored value.
+- Otherwise, if there's a valid base value (from the last type 1 query), use that.
+- If there's no base value, fall back to the initial array.
+
+This approach ensures that you correctly handle all types of queries without unnecessary complexity.

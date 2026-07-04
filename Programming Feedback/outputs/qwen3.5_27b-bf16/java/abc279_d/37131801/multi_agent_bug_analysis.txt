@@ -1,0 +1,5 @@
+BUG LOCATION: 17
+CODE: System.out.println(f(a,b,Math.round(low)));
+ERROR TYPE: Logic Error
+ROOT CAUSE: The ternary search finds the optimal real-valued gravity `g`, but the problem requires the number of operations (an integer) to be an integer, so the result must be evaluated at the nearest integers (floor and ceil) rather than rounding the continuous minimum directly.
+FIX: Calculate the function value for both `Math.floor(low)` and `Math.ceil(low)` (ensuring they are at least 1) and print the minimum of these two values.

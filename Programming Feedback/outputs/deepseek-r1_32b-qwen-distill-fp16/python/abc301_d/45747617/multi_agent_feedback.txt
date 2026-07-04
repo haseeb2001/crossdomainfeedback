@@ -1,0 +1,11 @@
+Your approach to solving the problem is creative, and you've made an effort to handle different cases based on the lengths of `s1` and `s2`. However, there's a critical issue in how you're processing the binary strings when their lengths differ.
+
+The bug lies in lines 30-45 of your code. Specifically, when `s1` is shorter than `s2`, you directly convert `s1` to a binary number without considering that some configurations might exceed `N`. Additionally, when `s1` is longer than `s2`, you incorrectly assume that all leading characters must be `'?'` for the value to be valid. This logic doesn't account for cases where the extra bits can be set to `'0'` or `'?'` to form a valid number less than or equal to `N`.
+
+The root of the problem is a misunderstanding of how binary numbers compare when their lengths differ. When `s1` is shorter, you need to consider all possible values it can take and ensure they are within the range up to `N`. Similarly, when `s1` is longer, you should check if the extra bits can be set in a way that keeps the number below or equal to `N`.
+
+To fix this, you should:
+1. When `s1` is shorter than `s2`, generate all possible values of `s1` and find the maximum value less than or equal to `N`.
+2. When `s1` is longer than `s2`, check if the extra bits can be set to `'0'` or `'?'`. If they can, proceed with comparing the remaining bits; otherwise, return `-1`.
+
+This adjustment will ensure that all valid configurations are considered and the correct maximum value is found. Keep up the good work, and let me know if you'd like further clarification!

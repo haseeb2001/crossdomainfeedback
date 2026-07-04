@@ -1,0 +1,95 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Synthetic Training Dataset Generation for Skin Cancer Classification using Generative AI}
+%\subtitle{and a subtitle}
+\author{Hannah Bass}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2306825}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+At least one-third of the global population of all ages and genders is affected by skin diseases at some point in their life and it lies in the top 10 of the most common reasons for seeking medical attention as shown by Hay et al. in \cite{Hay2014}.  There is a vast diversity of skin diseases with distinctive presentations and characteristics. They can be caused by various reasons that range from psychological causes to body reactions, from genetic to environmental factors. The precise determination of the cause and the type of disease are some of the important keys to treat these diseases effectively.\\
+With the growing tendency of adaptation of artificial intelligence into healthcare, the dermatology is also on the run of researching and integrating the application of artificial intelligence to boost various aspects of medical practice. According to Konstantinos Liopyris et al. \cite{Liopyris2022-sg}, some studies have shown, that the performance of some algorithms in classifying skin lesions from dermoscopic images is comparable to clinicians. With the goal of decreasing workloads and increasing efficiency, diagnostic precision, as screening tests are performed usually only with naked eyes by dermatologists,  there are already attempts with very promising result to employed Artificial Intelligence in recognising skin diseases. Some examles models are the Convolutional Neural Network (CNN) at classification of bacterial and mycobacterial infections \cite{Yanagisawa2023-ig}  or GoogleNet Inceptionv3 at classification of skin cancer \cite{Esteva2017} and various other skin diseases \cite{jcm11226826}.\\
+These AI driven approaches need a lot of data to be trained to reliably detect skin cancer. Such a set of training data is usually difficult to aquire. Traditionally, the suspicious skin region is manually captured and classified by medical experts and subsequently catalogued. This entire process is slow, tedious and expensive. While some datasets, like the ISIC 2020 Challenge Dataset \cite{ISIC2020}, contain tens of thousands of training images from thousands of patients, this amount of training data might still be insufficient to train modern AI models. Apart from the pure amount of data available to train, the representation of different characteristics of patients within the training dataset has to be ensured. Characteristics like sex, age and skin color are all relevant factors that might influence the reliability of a machine learning based solution.\\
+Tai et al. \cite{tai2024cancernetscasynthopenaccess} present an approach to generate supplemental training data by using generative artificial intelligence to create a synthetic training dataset. In the first step, the training dataset \cite{ISIC2020} is used to train two Stable Diffusion models with DreamBooth, one model for benign samples and one model for melanoma samples. Subsequently the two models are used to generate a new synthetic training dataset "Cancer-Net SCa-Synth" that contains 10000 new images, 5000 images showing benign samples and 5000 images displaying melanoma samples.\\
+The detection of melanoma is of course an important task as it is dangerous and needs to be quickly diagnosed to begin treatment. However, there are other types of skin cancer that are simply grouped into the benign class within the scope of Tai et al. \cite{tai2024cancernetscasynthopenaccess}. The three classes of skin cancer are basal cell carcinoma, squamous cell carcinoma and melanoma. In this thesis we will explore if it is possible to present the system for generating synthetic training data presented in Tai et al. \cite{tai2024cancernetscasynthopenaccess} to create synthetic training datasets that contain images for four classes: the three types of skin cancer and cancer-free images.
+
+\chapter{Approach}
+\section{State of the art}
+Traditionally, skin cancer images are captured manually and individually, then classified by medical experts and added to a dataset as in \cite{ISIC2020}. This process might be partially automated, but still requires a lot of work and sufficient patients. This also raises legal issues like anonimization of data to remove the possibility to identify individuals from the training data. This kind of data collection also might require additional documentation to prove that all patients have consented to the captured data being used for inclusion in the training dataset. These issues can be mitigated by creating a synthetic dataset as long as the accuracy of the synthetic data is not an issue.\\
+The idea of generating a synthetic dataset is not new or unique. Beynek et al. \cite{article_1010638} used a generative adverserial network (GAN) for the cancer types of malignant melanoma and basal-cell carcinoma. Kaur et al. \cite{9707291}  trained a conditional generative adversarial network to produce a synthetic training dataset for skin cancer.
+
+\section{Theoretical Framework}
+Generative adverserial networks (GAN) \cite{goodfellow2014generativeadversarialnetworks} are a popular architecture for generative Artificial Intelligence. It is achieved by training two individual, adversarial agents against each other. The two agents compete against each other. One agent, the discriminator, tries to determine the "realness" of the inputs whereas the other agent, the generator, tries to generate fake inputs as convincing as possible to trick the discriminator into believing that the generated fake output is real. This competition results in indistinguishable counterfeits from authentic inputs. \\
+Even though GANs are powerful and are largely used, they also come with disadvantages. The most noticeable one is that they are costly in time and memory both in training and in the execution of trained models. Additionally, their adversarial learning procedure have difficulties with scaling to handle muti-modal distributions. Another disadvantage of GANs is their mode-collapse and instability training behaviours. Because of these challenges, the likelihood-based model Stable Diffusion \cite{rombach2022highresolutionimagesynthesislatent} was developed, which is able to train on limited computational resources. The quality and flexibility of the resources can be retained by letting a Variational Autoencoder (VAE) compress them into a low-dimensional latent space to abtract the imperceptible details, and then reconstruct them again, after the noise was conditionally removed by prompts from the U-Net block. \\
+DreamBooth \cite{ruiz2023dreamboothfinetuningtexttoimage} was developed to fix the lack of fine-tuning ability of diffusion models. DreamBooth is the solution to the problems by generating lesser-known subjects or known-subjects in different contexts. The technology of DreamBooth concentrates on fine-turning the U-Net block of the Diffusion models with a small training image dataset and a unique identifier per dataset. The identifier after fine-turning can then be used to generate synthetic images in different contexts. \\
+To enrich the dataset for training models to category skin cancer, synthetic 2D skin lesions of different skin regions and all representation of ethnicity should be generated, using Stable Diffusion, based on GANs, and fine-turning by DreamBooth.
+
+\section{Methodology}
+The implementation plan consists of two phases: Synthetic Image Generation and Training. After the first phase, the results are analyzed and the models or/and the dataset is adjusted accordingly for the next phase. After the second phase, the results are interpreted to be dicussed and decide, if it is possible to adjust the system for generating synthetic training data presented in Tai et al. \cite{tai2024cancernetscasynthopenaccess} to create synthetic training datasets that contain images for four classes: the three types of skin cancer and cancer-free images.
+
+\subsection{Synthetic Image Generation}
+Four Stable Diffusion Models are trained separately, one for each of the three skin cancer types (basal-cell carcinoma, squamous cell carcinoma,  melanoma) and one for non-cancer skin. Each model takes an equal number of image samples from an appropriate training dataset to train for each category, each with a single associated word used, namely "basal", "squamous", "melanoma" and "benign". Each sample must be in the same resolution. If not, then they should be preprocessed into the same resolution before the training begins. The models need to be trained at the same constant of learning rate to generate the same amount of synthetic images for each model.
+\\
+
+\subsection{Model Training and Evaluation}
+Before beginning the categorization process, the generated skin lesions images are preprocessed into a uniform size. The generated images of each model are then divided into two smaller groups, namely for training and for testing, with the same division proportion. To compare the resulting stable diffusion models against a baseline it is possible to train a set of three MobileNetV2 models that are trained in the following three modes: the original dataset, the generated dataset, with random samples from both datasets.\\
+The results of each models under three scenarios are then compared to each other to evaluate the efficiency and accuracy of the trained models. Analyze the results to continue to the next phase or to come to conclusion.\\
+\break
+
+%Literature example: \cite{balzertetall2011}
+
+\chapter{Schedule}
+    \begin{tabularx}{\textwidth}{|c|c|c|X|}
+        \hline
+            \textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+        \hline
+            1 & 1 & Terminology & Getting familiar with dermatology terminologies \\
+            1 &  &  Process Familiarisation & Getting to know the process of skin disease categorization\\
+            1  & 2-3 & Literature Hunt & Searching for and reading literature about AI in dermatology and image processing\\
+            1  & 4 & Planing & Selecting literature, developing methodology and defining phases of training plan\\ 
+        \hline
+            2 & 5 & Environment Setup & Setting up training environment, installing softwares and dependencies, other technical preparations  \\
+            2 & 6 & Data Preparation & Finding and retrieving relevant data to for training, clean data (if needed)\\
+            2 & 7 & Data Splitting &  Splitting data into training and test data sets and preparing training scenarios  \\
+            2 & 8 & Thesis Editing & Getting and fill the template with abstract, introduction and methodologies \\ 
+        \hline
+            3 & 9  & Methodology Implementation & Implementing the theoretical frameworks and methodologies \\
+            3 & 10-11 & Training Phase 1 & Generating low-resolution skin lesion images\\ 
+            3  & 12 & Evaluate Phase 1 & Performing scenarios, problem identification and solutions \\ 
+        \hline
+            4 & 13 & Thesis Editing & Model description, evaluation results, modifications, etc. \\ 
+            4 & 14-15 & Training Phase 2 & Generating high-resolution skin lesion images\\ 
+            4 & 16 & Evaluate Phase 2 & Performing scenarios, problem identification and solutions, rescale, etc. \\  
+        \hline
+            5 & 17 & Thesis Editing & Evaluating results, modification of existing chapters \\
+            5 & 18-19 & Fine Turning & Improvement and Modifications of the models  \\ 
+            5  & 20 & Discussion & Interpretation of results in a scientific context, compare to SOTA \\
+        \hline
+            6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+            6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+        \hline
+    \end{tabularx}

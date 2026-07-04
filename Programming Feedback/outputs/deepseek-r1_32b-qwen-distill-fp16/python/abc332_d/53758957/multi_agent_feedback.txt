@@ -1,0 +1,9 @@
+Your approach to solving the problem is creative, and you've made an effort to explore permutations of rows and columns. However, there's a critical issue in your implementation that affects the correctness of the solution.
+
+The bug lies in how you generate permutations and calculate the number of swaps needed. Specifically, the `perm` function generates all possible permutations of indices, but it doesn't correctly account for the fact that each swap operation can only exchange adjacent rows or columns. This leads to an incorrect calculation of the minimum number of swaps needed because the inversion count (number of swaps) isn't accurately computed for the required transformations.
+
+The conceptual misunderstanding here is that generating all possible permutations and then calculating inversions doesn't directly translate to the minimum number of adjacent swaps needed. Instead, you should focus on finding the correct sequence of row and column swaps that transforms grid A into grid B while counting each swap operation individually.
+
+To fix this, consider iterating through all possible row permutations and column permutations separately. For each permutation, check if it aligns grid A with grid B. If it does, calculate the number of adjacent swaps needed for both rows and columns to achieve that permutation. The minimum total swaps across all valid transformations will be your answer.
+
+This approach ensures that you accurately count the required operations based on adjacent swaps, leading to a correct solution. Keep up the good work, and let me know if you'd like further clarification!

@@ -1,0 +1,7 @@
+Great effort on structuring your solution with a sieve and prefix sums; this approach is efficient for the given constraints. However, there is a critical logic error in your inner loop that causes you to skip valid candidates entirely.
+
+The bug is located in the condition `if (isPrime[(int) c]) continue;`. You are currently skipping the iteration if `c` is prime, but the problem explicitly requires `c` to be a prime number. This logic is inverted; you should only continue to the next iteration if `c` is *not* prime. By skipping primes, your code fails to count any valid triplets where `c` is a prime, resulting in an answer of zero or a significantly underestimated count.
+
+This mistake likely stems from a confusion between the standard sieve logic, where we mark non-primes, and the iteration logic needed here. In the sieve, we skip multiples to find primes, but when iterating through potential values for `a` and `c`, we must actively select only the prime numbers. Your current code does the exact opposite of what the mathematical definition requires.
+
+To fix this, simply change the condition to check if `c` is not prime before continuing. You should proceed with the calculation only when `c` is confirmed to be a prime number. Additionally, ensure your loop bounds and the `isPrime` array access remain safe for all values of `c` up to the square root of `N`.

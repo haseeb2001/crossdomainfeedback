@@ -1,0 +1,20 @@
+Your approach to solving the problem is creative, and you've made an effort to model the constraints of rook placement. However, there's a critical issue in your logic that affects the calculation of available space for pawns.
+
+The bug lies in how you calculate `h` and `w`, which are intended to represent the maximum number of rows and columns available for pawns after placing rooks. The current logic doesn't correctly account for the fact that each rook occupies one entire row and column, leaving `(N - A) * (N - A)` cells for pawns. This is because when you place `A` rooks, they block `A` rows and `A` columns, reducing the available grid size to `(N - A) x (N - A)`.
+
+The conceptual misunderstanding here is that the maximum number of pawns isn't just a function of how many rooks are placed but also depends on the remaining grid space after accounting for both row and column blockages. Your current approach treats rows and columns separately, which leads to an incorrect calculation of available cells for pawns.
+
+To fix this, you should replace the entire `h` and `w` calculation with a simpler formula: the maximum number of pawns is `(N - A) * (N - A)`. This directly reflects the remaining grid space after placing all rooks. Additionally, ensure that `A` doesn't exceed `N`, as each rook requires its own row and column.
+
+Here's how you can adjust your code:
+
+1. Remove lines 6-14.
+2. Replace them with:
+   ```python
+   if A > N or B > (N - A) * (N - A):
+       print('No')
+       continue
+   ```
+3. This change ensures that the available space for pawns is correctly calculated based on the remaining grid after placing rooks.
+
+With this fix, your code should correctly determine whether it's possible to place all pieces in a good arrangement. Keep up the good work, and remember to carefully model the problem constraints in future solutions!

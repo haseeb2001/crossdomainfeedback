@@ -1,0 +1,9 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're handling the dependencies between nodes. Specifically, your current implementation doesn't correctly manage all the constraints imposed by the M pairs. 
+
+The key misunderstanding is that simply adding nodes to a priority queue when their reversed_graph becomes empty isn't sufficient. This approach fails to account for cases where multiple dependencies might affect the same node, or where cycles exist in the graph. For example, if there's a cycle like A → B and B → A, your code doesn't detect it, leading to incorrect results.
+
+To fix this, you need to implement a proper topological sort algorithm that can handle all constraints correctly. This involves using Kahn's algorithm with an in-degree count for each node. You should maintain a queue of nodes with zero in-degrees and process them while updating the in-degrees of their neighbors. If at any point the queue is empty but not all nodes are processed, it means there's a cycle, and you should return -1.
+
+Additionally, to ensure lexicographical order, you should use a priority queue (min-heap) instead of a regular queue when selecting the next node to process. This way, you always choose the smallest available node at each step, which is crucial for achieving the lex smallest permutation.
+
+By making these changes, your code will correctly handle all constraints and produce the desired output. Keep up the good work!

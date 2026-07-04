@@ -1,0 +1,7 @@
+Great effort on implementing a BFS-based bipartite check, which is the correct approach for this problem. Your logic for detecting conflicts within connected components is sound, but there is a critical indexing error in your main loop that causes incorrect behavior.
+
+The bug occurs in the loop `for (int i=0;i<n;i++)`. You are iterating from 0 to n-1, but your problem uses 1-based indexing for nodes (1 to N). When `i` is 0, you attempt to process a non-existent node, and more importantly, you skip processing node N because the loop stops at n-1. This means if node N is part of a component, it might never be visited or checked correctly, leading to false positives or missed conflicts.
+
+This mistake stems from confusing 0-based array indices with the 1-based node labels given in the input. While your distance array is correctly sized to n+1 to accommodate 1-based labels, your iteration logic assumes the nodes are 0 to n-1. You must align your loop range with the actual node labels used in the graph.
+
+To fix this, change the loop condition to iterate from 1 to n inclusive. This ensures every valid node from 1 to N is considered as a potential starting point for a BFS traversal, guaranteeing that all connected components are fully checked for bipartiteness.

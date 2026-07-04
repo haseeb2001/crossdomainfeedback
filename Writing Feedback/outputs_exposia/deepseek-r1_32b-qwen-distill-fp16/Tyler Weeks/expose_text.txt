@@ -1,0 +1,121 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Interactive LLM-based teaching agents}
+\subtitle{Cross-Cultural Education: Bridging Language and Knowledge Gaps}
+\author{Tyler Weeks}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2318075}                       %Matrikelnummer
+\reviewer{} %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Over 40\% of children worldwide are educated in a language they don’t fully understand or speak at home.\cite{alkatebchami2024}This linguistic barrier significantly hampers their learning outcomes and perpetuates global inequalities in education. Existing solutions, such as translation services and bilingual programs, are either limited in scalability or fail to adequately address cultural nuances critical for effective education.
+
+Recent advancements in multilingual Large Language Models (LLMs) offer potential solutions. However, critical questions remain about their ability to deliver linguistically accurate and culturally relevant education at scale.
+\subsection*{Research Question:}
+Can Large Language Models (LLMs) provide scalable, culturally relevant, and linguistically accurate educational support to bridge global education gaps?
+\subsection*{Sub-Questions:}
+\begin{itemize}
+    \item How do multilingual LLMs handle linguistic diversity in educational content?
+    \item How can LLMs be adapted to address cultural sensitivities in diverse educational contexts?
+    \item What limitations exist in current LLMs regarding language accuracy and cultural relevance in education?
+\end{itemize}
+Addressing these questions could unlock significant advancements in cross-cultural education, enabling equitable learning opportunities worldwide.
+
+\chapter{Approach}
+
+This research investigates how multilingual Large Language Models (LLMs) can deliver culturally and linguistically adaptive education.
+
+\subsection*{SOTA - State of the Art in existing relevant work}
+Multilingual LLMs show promise in addressing educational disparities, but challenges remain:
+\begin{itemize}
+    \item {Current models struggle with biases when handling less-resourced languages and cultural contexts. \cite{alkatebchami2024}\cite{shen2024language}}
+    \item {Fine-tuning LLMs on culturally diverse datasets, including using zero-shot and few-shot learning, is an emerging solution. \cite{balse2024education}\cite{shen2024language}}
+    \item {A key gap is the lack of research on how linguistic accuracy and cultural adaptability intersect in real-world educational applications.\cite{evans2019multilingualism}\cite{shen2024language}}
+\end{itemize}
+\subsection*{Theoretical Framework - Theories and concepts you will use}
+This research is grounded in sociocultural learning theory, emphasizing:
+\begin{itemize}
+ \item{Scaffolding: Supporting learners with contextual prompts tailored to their linguistic and cultural needs.}
+
+ \item{Cultural Mediation: Adapting learning material to the cultural background of students. These principles will frame the evaluation of how LLMs align their outputs with diverse educational settings}
+\end{itemize}
+
+\subsection*{Methodology}
+
+\begin{itemize}
+    \item {Quantitative Analysis}
+    \begin{itemize}
+        \item {Evaluate LLMs using multilingual educational datasets.}  
+        
+        \item {Metrics: linguistic accuracy, cultural alignment, and adaptability across English, Spanish, and other languages}
+    \end{itemize}
+
+    \item {Qualitative Analysis}
+    \begin{itemize}
+        \item {Conduct case studies with multilingual learners to assess usability and sensitivity in diverse settings.} 
+        \item{Collect feedback on LLM-generated content. \\} 
+    \end{itemize}
+    \item {Target Population}
+    \begin{itemize}
+        \item Focus on regions with high linguistic diversity, such as areas with migrant populations or indigenous languages \cite{evans2019multilingualism}.
+    \end{itemize}
+
+    \item {Anticipated Challenges and Limitations}
+    \begin{itemize}
+        \item Dataset availability for less-resourced languages.
+        \item Biases in model training and evaluation.
+        \item Address challenges through synthetic dataset augmentation and expert evaluation.
+    \end{itemize}
+\end{itemize}
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Create a work plan and set milestones. \\ 
+1 & 2-3 & Literature Review & Search and review relevant literature. \\ 
+1 & 4 & Literature Evaluation & Select key studies and articles. \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Build framework based on sociocultural theory \\ 
+2 & 7-8 & Research Questions & Finalize research questions, including subquestions \\ 
+2 & 9 & Methodology Design & Define methods and data sources. \\ 
+\hline
+3 & 10 & Conceptualization & Plan data collection and case studies. \\ 
+3 & 11-12 & Data Collection & Collect data from participants. \\ 
+\hline
+4 & 13-14 & Data Analysis  & Analyze data and identify insights. \\ 
+4 & 15 & Discussion & Write discussion, compare with literature. \\ 
+4 & 16 & Results & Draft results with clear presentation. \\ 
+\hline
+5 & 17-18 & Methodology Section  & Finalize methodology chapter \\ 
+5 & 19 & Full Revision  & Revise and refine all chapters. \\ 
+\hline
+6 & 20-21 & Final Editing & Proofread, check style and formatting. \\ 
+6 & 22-24 & Finalization & Buffer time for final preparation and submission. \\ 
+\hline
+\end{tabular}

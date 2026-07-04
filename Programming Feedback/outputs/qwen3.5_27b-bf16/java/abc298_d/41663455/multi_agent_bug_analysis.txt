@@ -1,0 +1,5 @@
+BUG LOCATION: 48
+CODE: ans=(ans-t*p[l.size()]+base)%base;
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code uses `l.size()` (the size after removal) as the exponent, but the digit being removed was at the position corresponding to `l.size() + 1` (the size before removal), so the power of 10 used for subtraction is off by a factor of 10.
+FIX: Change `p[l.size()]` to `p[l.size() + 1]` to correctly subtract the value of the removed digit based on its original position.

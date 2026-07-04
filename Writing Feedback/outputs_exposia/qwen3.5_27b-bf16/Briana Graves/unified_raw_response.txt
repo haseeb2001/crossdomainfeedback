@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 0
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 0 | AP7: 0
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 0
+LA1: 2 | LA2: 2
+
+FEEDBACK:
+Your proposal presents a compelling and timely topic regarding the ethical deployment of AI in dermatology. The motivation is strong, clearly articulating the tension between high diagnostic accuracy and societal barriers like liability and bias. The writing is professional, coherent, and demonstrates a solid grasp of the current landscape, effectively highlighting the gap between technical capability and clinical adoption.
+
+However, the scope is currently too ambitious for a Bachelor's thesis. Combining a systematic review, semi-structured interviews with three distinct stakeholder groups, and case studies is unrealistic within a five-month timeline. You must narrow the focus, perhaps by conducting only a systematic review or limiting interviews to a single group, such as dermatologists. Additionally, the research question is too broad; it asks for both an identification of barriers and a solution, which is better suited for a PhD. Refine it to focus specifically on analyzing the barriers or evaluating a specific ethical framework.
+
+The theoretical framework section is currently missing. You need to explicitly define the ethical principles (e.g., autonomy, beneficence, justice) or legal theories you will use to analyze your data. Furthermore, the methodology lacks critical details on how you will recruit interviewees or handle potential difficulties like low response rates. Finally, ensure your citations are consistent; you currently mix numeric and author-date styles, and some references (like the radiology paper) seem less relevant to dermatology than others. Tightening these elements will significantly strengthen your proposal.

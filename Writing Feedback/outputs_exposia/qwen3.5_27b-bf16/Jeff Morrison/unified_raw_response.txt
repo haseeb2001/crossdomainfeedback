@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 1
+AP1: 1 | AP2: 2 | AP3: 2 | AP4: 1 | AP5: 1 | AP6: 0 | AP7: 0
+BI1: 1 | BI2: 2
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 1
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal demonstrates a strong grasp of the clinical context and identifies a highly relevant gap in breast cancer screening research. The motivation is well-grounded in current literature, effectively highlighting the limitations of standalone AI in Digital Breast Tomosynthesis (DBT) compared to Digital Mammography. The decision to leverage a partnership with a screening center for data access is a significant strength, ensuring the project is feasible within a Bachelor's timeframe.
+
+However, the research questions require refinement to meet academic standards. RQ1 asks "How can AI assist," which is a broad, open-ended inquiry rather than a testable hypothesis. For a quantitative study, you should formulate a specific question comparing performance metrics, such as "Does AI-assisted single reading achieve comparable sensitivity to double reading in DBT?" Additionally, the proposal lacks a defined theoretical framework. You must explicitly state the theoretical lens or conceptual model guiding your analysis of AI-human collaboration, rather than relying solely on a literature review.
+
+Methodologically, the plan to have radiologists reach a consensus in a retrospective study deviates from standard double-reading protocols, which typically involve arbitration by a third reader. You need to justify this deviation more rigorously and explain how it impacts the validity of your comparison. Finally, while the language is generally clear, some phrasing is informal (e.g., "dataset's tropes"). Ensure all terminology is precise and the writing maintains a consistent academic tone throughout the final thesis.

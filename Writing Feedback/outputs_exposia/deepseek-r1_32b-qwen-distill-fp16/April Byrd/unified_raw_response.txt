@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 2 | MO7: 1
+AP1: 1 | AP2: 2 | AP3: 2 | AP4: 1 | AP5: 1 | AP6: 2 | AP7: 1
+BI1: 1 | BI2: 2
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 1
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+The research proposal demonstrates a strong foundation in identifying the problem and formulating research questions. The opening effectively captures attention by highlighting the challenges museums face post-COVID, and the research questions are clearly defined and relevant to the topic. The inclusion of Social Presence Theory provides a solid theoretical framework, and the literature cited is highly relevant and well-integrated.
+
+However, there are areas for improvement. The methodology section lacks detail on potential challenges and their solutions, which is crucial for a Bachelor's thesis. Additionally, while the prototype development and testing phases are outlined, the proposal could benefit from more comprehensive explanations of how these tasks will be executed and evaluated. 
+
+The writing quality is generally clear but occasionally suffers from minor linguistic issues. Ensuring consistent academic language and improving sentence structure would enhance professionalism. Overall, with refinement in methodology details and writing clarity, this proposal has the potential to be a strong foundation for the thesis.

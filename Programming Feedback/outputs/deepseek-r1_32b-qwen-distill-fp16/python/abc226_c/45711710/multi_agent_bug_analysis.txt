@@ -1,0 +1,23 @@
+The student's code has a logic error. It incorrectly assumes that all dependencies of Move N must be learned, but in reality, some dependencies might not be necessary if they are already covered by other moves. The code adds the time for every dependency without checking if it's actually required.
+
+BUG LOCATION: Lines 20-25
+CODE:
+```
+stack = list()
+visited = [False]*N
+stack.append(N-1)
+
+ans = T[N-1]
+
+while stack:
+    now = stack.pop()
+
+    for nex in A[now]:
+        if visited[nex] == False:
+            stack.append(nex)
+            visited[nex]
+            ans += T[nex]
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly adds the time of all dependencies without considering that some may not be necessary.
+FIX: Use a priority queue to select moves with the least time first, ensuring only required dependencies are added.

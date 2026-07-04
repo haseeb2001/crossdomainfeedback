@@ -1,0 +1,14 @@
+{
+  "id": "Tyler Weeks",
+  "source_path": "Exposia/exposes/Tyler Weeks/draft/Expose.tex",
+  "framework": {
+    "dimensions": [
+      "Problem_RQ",
+      "Literature_Theory",
+      "Methodology",
+      "Writing_Quality"
+    ],
+    "n_criteria": 24,
+    "max_total": 33
+  }
+}

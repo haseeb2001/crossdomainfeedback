@@ -1,0 +1,22 @@
+The student's code has a bug in how it processes each digit and accumulates the sum. The approach of reversing the digits and using a prefix sum array is incorrect for this problem, as it does not correctly handle the division by powers of 10.
+
+BUG LOCATION: Lines 7-16
+CODE:
+```
+num = [0]
+for x in X:
+    num.append(num[-1] + int(x))
+num.reverse()
+L = len(num)
+ans = []
+for i in range(L - 1):
+    k = num[i]
+    p, r = divmod(k, 10)
+    ans.append(str(r))
+    num[i + 1] += p
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly uses a prefix sum array and tries to simulate the division process, which does not align with how each digit contributes to the final sum when divided by increasing powers of 10.
+FIX: Instead of using a prefix sum approach, iterate through each digit and calculate its contribution based on its position. For example, for each digit at position i (from left), it contributes digit * (10^i) / 9 times.
+
+The correct approach is to process each digit from the most significant to least significant, calculating how many times it appears in each position across all divisions by powers of 10. This can be done efficiently without reversing the digits or using a prefix sum array.

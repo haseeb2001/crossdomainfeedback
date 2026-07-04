@@ -1,0 +1,5 @@
+BUG LOCATION: 43
+CODE: left[1][a[i]]--;
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly decrements the count of 'X' characters in the `left` array when processing an 'X' character, whereas it should increment the count to track the number of 'X's encountered so far.
+FIX: Change the operation from `left[1][a[i]]--;` to `left[1][a[i]]++;` to correctly accumulate the count of 'X' characters to the left of the current position.

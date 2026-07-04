@@ -1,0 +1,18 @@
+Great effort! You're on the right track, but there's a critical issue in your implementation. The problem lies in how you handle the insertion of nodes into the doubly linked list. Specifically, when inserting to the left (L) or right (R), you're not correctly updating all necessary pointers for both the new node and its neighbors.
+
+The conceptual misunderstanding here is that you're only updating one side of the neighboring nodes. For example, when inserting a new node to the left of `recent_node`, you update `A.nex` and `new_node.nex`, but you also need to update `new_node.pre` and `recent_node.pre`. Similarly, for right insertion, you must ensure both `B.pre` and `new_node.pre` are updated correctly.
+
+To fix this, when inserting a new node:
+1. For L (left insertion):
+   - Find the predecessor of `recent_node`.
+   - Update the predecessor's next pointer to point to the new node.
+   - Set the new node's previous to the predecessor and its next to `recent_node`.
+   - Update `recent_node`'s previous to the new node.
+
+2. For R (right insertion):
+   - Find the successor of `recent_node`.
+   - Update the successor's previous pointer to point to the new node.
+   - Set the new node's next to the successor and its previous to `recent_node`.
+   - Update `recent_node`'s next to the new node.
+
+By ensuring all pointers are updated correctly, you'll maintain the integrity of the doubly linked list structure. This will allow you to traverse the list accurately in both directions when constructing the final output.

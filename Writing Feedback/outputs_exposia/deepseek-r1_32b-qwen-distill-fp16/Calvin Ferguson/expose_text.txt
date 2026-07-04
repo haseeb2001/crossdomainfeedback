@@ -1,0 +1,205 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Evaluating "do not provide solution" prompting for LLMs}
+\subtitle{Do we learn better when the LLM answer is out of reach?}
+\author{Calvin Ferguson}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2565530}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+% What makes your work interesting? The why!
+
+% \textbf{Hook} - Catch the reader's interest by setting an entry point, for example:
+% \begin{itemize}
+%    \item \textit{Concrete} - Quote, Example, or Event from a broader discussion, debate, problems, or concerns (e.g., societal, academic, political)
+%    \item \textit{Helpful} - Information or tips that provide value or assistance to the audience, making them want to learn more.
+%    \item \textit{Convincing} - A statement or fact that persuades the audience by presenting a compelling argument or evidence.
+%    \item \textit{Shocking} - Revealing an unexpected result or discovery in research that challenges existing beliefs.
+%    \item \textit{Personal} - Providing a personal narrative about a scientist's journey or a real-world application of their work.
+%    \item \textit{Understandable} - Connecting complex scientific concepts to everyday experiences or common knowledge.
+% \end{itemize}
+
+LLMs like GPT 4.0 have entered our classrooms, and it seems like they are here to stay. Some case studies already suggest that approximately 50\% of students use these tools \cite{paustian_students_2024, bernabei_students_2023}. 
+
+% \textbf{Anker} - Stage the problem and prepare ground for approach within \underline{limited space}:
+% \begin{itemize}
+%     \item In what \textit{discipline}, \textit{field} or \textit{domain} is the problem situated?
+%     \item How was it \textit{dealt with} the problem \textit{so far}?
+%     \item Which \textit{relevance} has the problem in current academic research or discussion?
+%     \item What \textit{deficits} and \textit{points of criticism} can be found in existing literature?
+% \end{itemize}
+
+These chatbot LLMs have only recently become publicly available. They often provide fitting answers and explanations to almost any natural language question asked. This has caused concern for many, fearing that our current methods of testing knowledge might be easily cheatable as these chatbots seem to offer a shortcut for many forms of graded written submissions. There are tools available that claim to detect the use of LLMs. However, their false positive rate is still too high to rely solely on their output \cite{elkhatat_evaluating_2023}. On the other side, the usage of such tools can also have a positive learning effect, with many students reporting that it helps with learning \cite{bernabei_students_2023}. This indicates that outright banning any LLM tool for use in education could be the wrong approach. Instead, teachers and professors might need to adapt their teaching to include them to help students learn \cite{perkins_academic_2023}. 
+
+However, as LLMs are often used outside of the control of any supervision by teachers, students can be enticed to ask for solutions and only look at the steps provided or accept the answer as correct \cite{kazemitabaar_how_2023}. Even though examples and solutions can have a positive effect on learning, solving new problems on your own is equally important for long term learning \cite{atkinson_transitioning_2003}. As this step can be time consuming and difficult, students can potentially skip it after already getting the solution they looked for. 
+
+% \textbf{Teaser} - Identify the gap and position your research
+
+Considering this, it might be useful for LLMs to \textit{support} students in finding solutions to problems without telling them the answer outright. No evaluation has been done on the readiness with which these systems will tell students solutions if asked directly and if this has a negative effect on learning. On the other hand, if LLMs are capable enough to \textit{not} tell solutions, they might help supplement teachers and provide individual help to many students when no other help is available.
+
+% \textbf{Research Questions} - What should be found out (concrete, precise, limited)?
+% \begin{itemize}
+%     \item Break down main question into sub questions (Each sub RQ must contribute to main RQ!)
+%     \item Pay attention to the terminology (if not defined in literature → provide definition)
+%     \item Set clear boundaries (What is absolute necessary for the study?)
+% \end{itemize}
+
+This study will focus on the following research questions:
+
+\begin{itemize}
+    \item \textbf{RQ1:} How effective is prompting at limiting LLMs from providing solutions?
+    \begin{itemize}
+        \item \textbf{Sub-RQ1.2:} Do students prefer LLMs that do or do not provide solutions?
+        \item \textbf{Sub-RQ1.3:} Do these system improve learning compared to existing LLM assistants?
+    \end{itemize}
+    \item \textbf{RQ2:} How effective are current implementations of "teaching LLMs" at preventing this?
+\end{itemize}
+
+\chapter{Approach}
+
+% How do you want to tackle the problem?
+
+% \textbf{SOTA} - State of the art in existing relevant work
+
+% \textit{Position your RQs against existing research and clearly outline your contribution to existing work}
+
+% \begin{itemize}
+%     \item Refer to existing work in the thematically closer research area
+%     \item Point out research deficits and points of criticism
+%     \item Combine (potentially unrelated) different traditions of addressing the issue and relevance
+% \end{itemize}
+
+The novelty of many publicly available LLM chatbots limit our knowledge, especially when it comes to using them in a teaching context. There are some approaches that try to simulate our current classroom interactions with LLMs \cite{zhang_simulating_2024} or supplement teaching environments with LLM chatbots \cite{wang_chated_2023, neumann_llm-driven_2024}. Both of these approaches show a good acceptance by students and present opportunities to improve current education environments and the learning of new concepts by students. None of them address the issue of using the system for cheating on graded submissions or short-cutting the learning process. 
+
+% \textbf{Theoretical Framework} - Theories and concepts you will use
+
+% \textit{Theoretical framework connect your work and your thinking 
+% to existing knowledge}
+
+% \begin{itemize}
+%     \item Introduce a theory that you use (if it is a new theory, do it more properly)
+%     \item Explain concepts and definitions from that theory relevant to your topic
+%     \item Describe the need for certain approaches or concepts, contribution to understanding the RQs
+% \end{itemize}
+
+% \underline{Note:} Theories do not need to follow SOTA but should be related to it
+
+\textit{Large Language Models} (LLMs) have shown remarkable abilities in various NLP tasks. They are trained on a massive amount of data, often large parts of the internet, and are able to generate human like responses to natural language inputs on a level that can rival human answers \cite{koubaa_exploring_2023}. Especially ChatGPT, an LLM chatbot made available to the public, has seen an explosion in usage, passing a 100 million monthly users in just a year \cite{theverge_chatgpt_user_count_2023}. It is already commonly used amongst students. \
+
+The quality of LLM responses often depends on the use of specific prompting techniques \cite{liu_prompting_2023}. In this technique, the trained LLMs are provided with specific inputs to act as a guideline for generating the desired output. Moreover, LLMs can be \textit{aligned} during training, steering their output in a desired direction \cite{wang_comprehensive_2024}. As this process is very involved in the training, this approach is rarely used for achieving specific behaviours and acts as a larger-picture guideline for models to behave human-like. While prompting has been widely studied, this study explores its application in a novel context.
+
+Both of these techniques are used to limit the output of LLMs to prevent outputs that are harmful or otherwise unwanted. Still, they are vulnerable to \textit{jailbreak} attacks, where specific user inputs bypass the guidelines \cite{wei_jailbroken_2023}. 
+
+Another common issue with LLMs are \textit{hallucinations}, answers LLMs make up that are factually wrong but look legitimate \cite{huang_survey_2024}. Hallucinations can especially occur when there is only insufficient or low quality data regarding a topic \cite{perkovic_hallucinations_2024}. Such answers can potentially have a very negative impact on learning, as students might still accept the given solution as correct, sometimes actively harming what a student already knew before.
+
+% \textbf{Methodology} - How will you answer the RQ(s)?
+\pagebreak
+This study will evaluate the publicly available LLM chatbots for GPT 4.0, Gemini 1.5 and a combination of LLMs following \cite{zhang_simulating_2024}. These are chosen based on their popularity especially amongst students. Different existing and novel prompting strategies will be used to try and limit the output that these models will generate.
+
+To evaluate the prompting in a first step, a qualitative study will test the LLMs with predefined queries to see whether they will provide learning steps but not complete solutions. At least 10 different queries will be used on each LLM. The prompts will also be evaluated for their resistance to jailbreaking, by using common methods to try to bypass restrictions. This study can also be repeated, to fine tune the prompting used in limiting the LLMs output. Data will be collected on the final effectiveness of the prompts, answering \textbf{RQ1}.
+
+A quantitative study will then be conducted on current computer science students with and without prior exposure using LLM chatbots. This target demographic is chosen so that all participants should be familiar and experienced with efficiently learning about new topics. They will have access to different versions of LLM chatbots. These will include common LLM use versions of LLM teaching assistants with and without limited access to the solution. The students will then be asked to answer questions about a topic in a domain new to them, using the tools available. Afterwards, they will then be surveyed on their experience and evaluated on new questions to test their understanding. This will help answer \textbf{Sub-RQ1.1}, \textbf{Sub-RQ1.2} and \textbf{RQ2}. 
+
+The quantitative study aims for at least 20 participants that each undergo the trial one at a time in a controlled environment with restricted access only to the tested LLM assistant. A control group will learn about the topic using only conventional means, i.e. a textbook. Each group will consist of 5 participants.
+
+Occurrences of hallucinations might impact the quality of data, especially because the size of the experiment is rather small. For this reason, an analysis will be conducted to check for hallucinated answers that LLMs might provide. It can then be analyzed what impact these hallucinations had, and the data excluded from the evaluation of \textbf{Sub-RQ1.1} and \textbf{Sub-RQ1.2} if necessary. The learning topic for the students will also be picked in such a way that it should be new for all participants (i.e. not in their domain of study) but has enough high quality data available in the internet so that hallucinations should be kept to a minimum.
+
+Some students might also try to jailbreak the limitations. Occurrences of this will also be analyzed and excluded from the data, \textit{if the students succeed}.
+
+This main analysis should provide insight into the learning effect different LLM tools can help with. As each group consist of 5 people, it should be possible to include the variance for each tool. At the very least, it should provide a good comparison of using LLMs to learn about a topic vs. the control group using only textbooks.  
+
+% The limited size of the experiment might limit the quality of data regarding \textbf{RQ3} as occurrences of hallucinations are not guaranteed. This analysis is mostly included to account for the side effects of hallucinated answers, as they might strongly impact the learning performance. For this reason, the learned topic will be chosen to be niche with limited information included in the training data of the LLMs, which often includes large parts of the internet. 
+
+% Select the method you will use: 
+% \begin{itemize}
+%     \item Quantitative Methods (e.g., Surveys, Experiments, ...)
+%     \item Qualitative Methods (e.g., Interviews, Case studies, ...)
+%     \item Source Research (i.e., identifying, analyzing, and evaluating existing literature or data
+%     \item Mixed Methods (i.e., combination of different methods)
+%     \item ...
+% \end{itemize}
+
+% And describe usage in more detail:
+% \begin{itemize}
+%     \item Target population (Define the group or subjects you intend to study or collect data from)
+%     \item Data source (Availability of appropriate materials and data, e.g., pre-existing empirical studies, interviews, or primary documents)
+%     \item Declarations of intent and agreements (e.g., with archives, laboratories, cooperation partners)
+%     \item Address potential difficulties (issues that could arise) (e.g., ethical concerns, data access issues, unforeseen technical difficulties)
+%     \item Possibilities/Limitations of certain methods (e.g., analytic and pragmatic limitations)
+%     \item Explain the relevance and further thematic delimitation
+%     \item Explain how they allow you to access certain dimensions of key concepts/issues
+%     \item Describe connections to similar/different approaches
+%     \item Explain relationships among the different variables you identify in the problem
+%     \item Details on the practical realization of the method (e.g., input/output documents, software used, number of people you are planning to include, i.e., not only target population but also helpers)
+%     \item Clarify the epistemic goals of the research (i.e., what knowledge or understanding the study aims to produce)
+%     \item If you are building on previous work, present the current state of preparation and highlight the most important results so far.  
+% \end{itemize}
+
+\chapter{Schedule}
+
+% (Graphic) tabular schedule from start to completion in chronological order
+
+% Tips:
+% \begin{itemize}
+%     \item Sit down → think what needs to be done
+%     \item Be realistic and build checkpoints
+%     \item Go into details (don’t pick headlines “literature review”)
+%     \item Plan for unexpected events → buffer (sickness, vacation)
+%     \item Weekly schedule for small projects, monthly for larger ones (several small work steps within these units)
+%     \item Consult someone experienced
+% \end{itemize}
+
+% Example:
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Time planning & Creating a detailed work plan, coordination \\ 
+1 & 2 & Literature Review & Searching for relevant literature on prompting strategies \\ 
+1 & 3 & Literature Evaluation & Critical review and selection of literature and prompts \\ 
+1 & 4 & Designing Prompts & Designing custom LLM prompts \\
+\hline 
+2 & 5 & Building LLM assistants & Choosing prompts and incorporating them in different LLMs \\
+2 & 6-7 & Qualitative Analysis & Evaluating the effectiveness of the prompts \\
+2 & 8 & Preparing Study & Selecting research/education task for the study \\ 
+\hline
+3 & 9-10 & Recruitment & Selecting and acquiring participants with \\ 
+3 & 11-12 & Study Conduction & Conducting teaching assistant experiment \\ 
+\hline
+4 & 13 & Qualitative Analysis & Detailed analysis of hallucination occurrences \\ 
+4 & 15-16 & Quantitative Analysis & Analysis of the teaching assistant study \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}

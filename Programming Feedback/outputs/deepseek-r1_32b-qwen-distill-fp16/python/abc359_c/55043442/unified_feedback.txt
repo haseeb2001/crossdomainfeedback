@@ -1,0 +1,9 @@
+Great effort! You're on the right track, but there's a subtle issue in your approach. Let's break it down.
+
+The main problem lies in how you handle the parity of Sx + Sy and Tx + Ty. Specifically, when (Sx + Sy) is odd, you subtract 1 from Sx to make it even. Similarly for Tx and Ty. However, this adjustment doesn't always lead to the correct tile alignment because the parity check should consider both coordinates together, not just one.
+
+The conceptual misunderstanding here is that adjusting only one coordinate based on the sum's parity might misalign the starting or ending point relative to the grid of tiles. For example, if Sx + Sy is odd, subtracting 1 from Sx changes the tile in a way that doesn't account for how both coordinates contribute to the tile's position.
+
+To fix this, instead of adjusting individual coordinates, you should calculate the parity-based offsets correctly by considering both x and y together. For instance, if (Sx + Sy) is odd, you can adjust Sx or Sy such that their sum becomes even while maintaining their relative positions. Similarly for Tx and Ty.
+
+By addressing this issue, your code will correctly compute the minimum toll based on the tile alignment between the start and end points.

@@ -1,0 +1,11 @@
+{
+  "task": "abc232_d",
+  "submission_id": "44805380",
+  "language": "Python",
+  "source_paths": {
+    "question": "./python_intermediate/abc232_d/question.txt",
+    "faulty_code": "./python_intermediate/abc232_d/Python/44805380/faultyVersion.py",
+    "correct_code": "./python_intermediate/abc232_d/Python/44805380/correctVersion.py",
+    "fault_location": "./python_intermediate/abc232_d/Python/44805380/faultLocation.txt"
+  }
+}

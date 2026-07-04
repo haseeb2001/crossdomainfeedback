@@ -1,0 +1,15 @@
+The primary bug in the student's code is related to how the initial window of size K is handled and how the sliding window updates are performed. The code incorrectly initializes the sorted list with `C[:K]`, which corresponds to the first K elements, but it should instead consider all possible starting points for sequences of length K.
+
+**BUG LOCATION:** Lines 10-12
+**CODE:**
+```python
+s = SortedList(sorted(C[:K]))
+for i in range(N-K):
+    s.remove(C[i])
+    s.add(C[i+K])
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The initial window is incorrectly set to the first K elements, and the sliding window logic does not correctly handle all possible sequences of length K.
+**FIX:** Initialize the sorted list with the correct starting window and adjust the loop to slide through all valid windows.
+
+The corrected code should initialize the sorted list with `C[0:K]` and then iterate from 1 to N-K, updating the window by removing the element that is leaving and adding the new element entering the window.

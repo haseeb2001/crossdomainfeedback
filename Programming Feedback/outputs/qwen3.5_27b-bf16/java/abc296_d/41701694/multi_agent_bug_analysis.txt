@@ -1,0 +1,6 @@
+BUG LOCATION: 43-44
+CODE: if((m+n-1)/n>n) {
+            pw.println(-1);
+ERROR TYPE: Logic Error
+ROOT CAUSE: The condition `(m+n-1)/n > n` incorrectly checks if the smallest factor `a` required to reach `M` exceeds `N`, but it fails to account for the case where `M` is larger than `N*N` (the maximum possible product), which is the only true condition for impossibility.
+FIX: Replace the condition with `if (m > n * n)` to correctly identify when no product of two integers up to `N` can reach `M`.

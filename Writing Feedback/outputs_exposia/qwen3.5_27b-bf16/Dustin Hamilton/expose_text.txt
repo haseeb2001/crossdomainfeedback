@@ -1,0 +1,109 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Rethinking education}
+\subtitle{How large language models enable individual learning experiences}
+\author{Dustin Hamilton}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2794398}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+The role of artificial intelligence (AI) in education is becoming increasingly important, especially in promoting critical thinking and problem-solving skills \cite{vodafone2024}. Large language models (LLMs) offer the opportunity to improve students' learning ability through personalized support. Initial studies show that the use of such technologies can have a significant impact on learning outcomes by promoting individualized learning and facilitating problem analysis \cite{zawacki2019} \cite{prompting2023}. 
+
+However, despite this promising progress, the ethical implications of integrating AI into schools have not yet been sufficiently researched. Questions about privacy, algorithmic bias and the long-term impact on relationships between teachers and students need to be explored in more detail \cite{ethicsAI2024}. 
+
+One example of this is the use of LLMs in real classroom scenarios. 69\% of the students surveyed are convinced that good AI skills are definitely or rather important for achieving their own career goals \cite{vodafone2024}. Studies also shows that AI-based systems like GPT 3.5, "can generate summaries that are preferred by human annotators when compared to reference summaries" \cite{liu2023}. Nevertheless, the question of how such models can be didactically integrated to ensure an improvement in problem-solving skills in the long term remains unanswered. 
+
+This research fills this gap by investigating how LLMs can be used as interactive teaching agents.
+
+\textbf{Main research question}:
+To what extent can Large Language Models (LLMs) as interactive teaching resources contribute to the development of critical thinking and problem-solving skills in students, and what potential do they offer compared to traditional teaching methods?
+
+\textbf{Sub-research questions}:
+\begin{enumerate}
+ \item What specific applications of Large Language Models (LLMs) exist to support students in analyzing, interpreting and evaluating complex problems, and what role do individual learning paths play in this?
+ \item Which didactic concepts and methods are particularly suitable for effectively integrating large language models (LLMs) into lessons and specifically promoting the development of problem-solving skills?
+ \item How does the use of Large Language Models (LLMs) as interactive teaching agents affect the development of critical thinking and problem-solving skills in students compared to traditional teaching approaches, especially in different subject areas?
+\end{enumerate}
+
+\chapter{Approach}
+
+\textbf{SOTA}:
+The integration of large language models (LLMs) into educational environments has increasingly become the focus of research interest in recent years \cite{sim2024}. These models, are increasingly recognized for their ability to process large amounts of information and provide differentiated responses tailored to individual needs. 
+Studies have shown that LLMs can support learners in analyzing and solving complex tasks by offering context-aware explanations and suggestions, reducing cognitive overload \cite{mishra2006} \cite{lampinen2022}. By tailoring their output to learners' specific needs, they also provide personalized feedback that can improve comprehension and retention of information. 
+
+Despite these promising results, there are still significant gaps in our understanding. In particular, it is unclear to what extent LLMs promote higher-order cognitive skills, such as critical thinking, which are essential for problem solving in real-world contexts \cite{tian2023}. Furthermore, their effectiveness compared to traditional teaching methods based on human interaction and structured curricula remains a subject of ongoing research. Understanding these dynamics is critical to realizing the full potential of LLM in education.
+
+\textbf{Theoretical Framework}:
+The research is based on the constructivist approach to learning, which emphasizes the active construction of knowledge by learners. This perspective suggests that learners benefit most from actively engaging with the content and building their understanding through exploration and interaction, making it highly relevant for investigating the use of LLMs in education \cite{prompting2023}. In addition, concepts of metacognition are used to explore how LLMs can promote reflective thinking so that learners can evaluate and refine their own learning processes. Metacognitive strategies, such as self-questioning and planning, are particularly important to promote independent learning and critical analysis. In addition, theoretical approaches to AI-enhanced learning will be integrated, with a focus on developing effective digital teaching strategies that leverage the adaptability and scalability of LLMs \cite{studenthelp2024}. 
+
+These strategies aim to bridge the gap between traditional pedagogical frameworks and the advanced capabilities of AI, ensuring that technology complements, rather than replaces, human teaching \cite{holstein2021}. By combining these theoretical lenses, the research seeks to provide a robust framework for evaluating and optimizing the use of LLMs in different educational contexts.
+
+\textbf{Methodology}: 
+The methodology of this thesis is based on a combined approach of qualitative and quantitative methods to comprehensively answer the research questions and analyze the specific potentials of Large Language Models (LLMs) in educational environments.
+
+In order to find out what specific applications LLMs offer for supporting students in analyzing and evaluating complex problems, a comprehensive literature review is conducted. The aim is to identify existing approaches that shed light on the use of LLMs in problem solving and analysis. The research focuses on studies that investigate the effectiveness of LLMs in dealing with real-world problems and their potential for personalized learning paths. In addition to a systematic analysis of the existing literature, we will examine how these models can be used in a context-dependent way to address individual learning needs (sub-research question 1).
+
+The integration of LLMs into the classroom requires suitable didactic strategies. To determine these, semi-structured interviews are conducted with teachers who already use LLMs in their classes. These interviews combine open and closed questions to gain qualitative insights into teachers' perceptions and experiences. The aim is to find out which methods are considered by teachers to be particularly effective in promoting critical thinking and problem-solving skills \cite{prompting2023}. In addition, we will investigate how challenges such as model dependency and possible biases in LLMs' responses can be overcome. The results of these interviews will help to formulate concrete recommendations for didactic design (sub-research question 2).
+
+To evaluate the effects of LLMs compared to traditional teaching methods on the development of critical thinking and problem-solving skills, an experimental approach will be chosen. One group of students will work with LLM-based learning methods, while the control group will use traditional approaches. Both groups will work on comparable tasks specifically designed to promote critical thinking and problem-solving skills. Differences in the effectiveness of the two approaches will be measured using standardized tests and time measurements. The extent to which the LLM group benefits from faster and more individualized support will also be analyzed (sub-research question 3).
+
+In addition, the potential ethical challenges associated with the use of LLMs are taken into account. These include, for example, the risk of students adopting model responses uncritically and the need to ensure human control over the results \cite{ethicsAI2024}. These aspects are observed and addressed both in the interviews and during the experiments.
+
+The combination of literature research, qualitative interviews and experimental analysis ensures that the research questions are considered from different perspectives. This not only enables a well-founded scientific analysis, but also provides practical recommendations for the use of LLMs in an educational context.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{10cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination with the supervisor \\ 
+1 & 2-3 & Literature Review & Searching for relevant literature on LLMs, education context, and problem-solving skills \\ 
+1 & 4 & Literature Evaluation & Critical review and summary of the selected literature, identifying research gaps \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework (e.g., constructivist learning) and documenting the methodology \\ 
+2 & 7 & Interview Guide & Designing the interview questions for teachers (Sub-RQ 2) \\ 
+2 & 8 & Scenario Planning & Creating experimental tasks for LLM-based and traditional approaches (Sub-RQ 3) \\ 
+\hline
+3 & 9-10 & Recruitment & Recruiting participants for interviews and experiments \\ 
+3 & 11 & Interviews & Conducting and transcribing the interviews \\ 
+3 & 12 & Experiments & Running experiments comparing LLM-assisted and traditional learning methods \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & Analyzing interviews, identifying patterns and thematic categories (Sub-RQ 2) \\ 
+4 & 15-16 & Quantitative Analysis & Statistical analysis of the experiments and effectiveness comparisons (Sub-RQ 3) \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on interview and experimental findings \\ 
+5 & 18 & Discussion & Interpreting the results, addressing ethical considerations \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology and theoretical framework \\ 
+5 & 20 & Full Revision & Reviewing and editing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Proofreading, ensuring stylistic and formal consistency \\ 
+6 & 22-24 & Finalization & Buffer time for delays, printing, and submission \\ 
+\hline
+\end{tabular}
+
+Parts of this document were translated from German to English using DeepL Translator (\url{www.deepl.com}).

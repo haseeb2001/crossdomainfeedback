@@ -1,0 +1,7 @@
+The primary bug in the student's code is that it incorrectly marks squares as blocked when they are not. Specifically, the code uses a single pass for each direction to mark lines of sight but fails to stop when encountering obstacles or other people.
+
+BUG LOCATION: Lines 10-34
+CODE: The loops marking '*' for lines of sight do not correctly handle blocking by obstacles or other people.
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code marks all squares in a direction until the end, without stopping at obstacles or other people, leading to incorrect blocked areas.
+FIX: Modify the loops to stop when encountering non-passable characters (like '#', '>', '<', etc.) while marking lines of sight.

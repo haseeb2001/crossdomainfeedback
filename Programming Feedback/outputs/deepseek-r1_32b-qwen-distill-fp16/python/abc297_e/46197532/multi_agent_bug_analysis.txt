@@ -1,0 +1,50 @@
+The student's code has a logic error in how it generates and tracks possible prices. The primary issue is that the heap does not correctly account for all unique sums, leading to incorrect results.
+
+**BUG LOCATION:** Lines 10-13
+**CODE:**
+```python
+for _ in range(k):
+    u = heappop(hq)
+    print(u)
+    for a in A:
+        if u + a not in ans:
+            heappush(hq, u+a)
+            ans.add(u+a)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly assumes that each new sum `u + a` is unique and only adds it once. However, this approach misses some valid sums because multiple paths can lead to the same price, which should be considered only once.
+**FIX:** Use a priority queue (min-heap) without tracking visited sums, as the heap will naturally process each possible sum in order, ensuring that duplicates are handled correctly.
+
+Here's the corrected code:
+
+```python
+import heapq
+
+n, k = map(int, input().split())
+A = list(map(int, input().split()))
+A.sort()
+
+heap = []
+visited = set()
+for a in A:
+    if a not in visited:
+        heapq.heappush(heap, a)
+        visited.add(a)
+
+count = 0
+result = 0
+
+while heap:
+    current = heapq.heappop(heap)
+    count += 1
+    if count == k:
+        result = current
+        break
+    for a in A:
+        next_sum = current + a
+        if next_sum not in visited:
+            visited.add(next_sum)
+            heapq.heappush(heap, next_sum)
+
+print(result)
+```

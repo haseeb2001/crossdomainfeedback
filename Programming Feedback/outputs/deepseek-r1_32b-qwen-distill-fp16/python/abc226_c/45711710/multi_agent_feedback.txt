@@ -1,0 +1,7 @@
+Your approach shows a good understanding of the problem's dependency structure by using a stack to traverse dependencies. However, there is a critical logic error in how you handle these dependencies.
+
+The bug lies in lines 20-25 where you assume that all dependencies must be learned. This is incorrect because some dependencies might not be necessary if they are already covered by other moves. For example, if Move A is a dependency of both Move B and Move C, but you only need to learn one of them, your code would incorrectly add the time for Move A twice.
+
+The conceptual misunderstanding here is that you're treating all dependencies as mandatory without considering whether they are truly required for learning Move N. This leads to overcounting the total time by including unnecessary moves.
+
+To fix this, you should use a priority queue (like Dijkstra's algorithm) to select moves with the least time first while ensuring only the necessary dependencies are added. This way, you can efficiently determine the minimal set of moves required to learn Move N without redundant calculations.

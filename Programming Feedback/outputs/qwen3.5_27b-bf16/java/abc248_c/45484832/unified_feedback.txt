@@ -1,0 +1,7 @@
+Great effort on implementing a dynamic programming solution to count the valid sequences. Your approach of building up the sum possibilities step-by-step is logically sound for this problem type. However, there is a critical error in your constant definition that will cause your program to fail the modulo arithmetic requirements.
+
+The bug is located in the line where you define the MOD variable. You have set it to 998255353, but the problem statement explicitly requires the answer modulo 998244353. This is a simple typo where two digits are swapped, but it fundamentally changes the mathematical result. Since the problem asks for a specific prime modulus, using the wrong value means your final answer will be incorrect even if your logic is perfect.
+
+This mistake likely stems from a transcription error when copying the constant from the problem description or a reference table. In competitive programming, these specific large primes are standard, and a single digit difference invalidates the entire solution. The logic inside your loops correctly handles the constraints on sequence length and element values, so the algorithmic structure is actually quite good.
+
+To fix this, simply change the value assigned to the MOD variable from 998255353 to 998244353. Ensure you double-check all constants against the problem statement before submitting, as these small details often determine whether a solution passes or fails. Once corrected, your code should produce the correct output for all test cases.

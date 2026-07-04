@@ -1,0 +1,6 @@
+BUG LOCATION: 24-25
+CODE: ans += map.getOrDefault(sum[i] + k, 0);
+map.put(sum[i] , 1);
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly adds 1 to the map count for every prefix sum instead of incrementing the existing count, and it fails to handle the case where the target value (sum[i] - K) is not found in the map correctly due to the wrong lookup logic (looking for sum[i] + K instead of sum[i] - K).
+FIX: Change the lookup to `map.getOrDefault(sum[i] - k, 0)` and update the map insertion to increment the count using `map.put(sum[i], map.getOrDefault(sum[i], 0) + 1)`.

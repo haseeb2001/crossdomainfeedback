@@ -1,0 +1,5 @@
+BUG LOCATION: 33-34
+CODE: if (p * p * p * primes.get(mid) <= N) ok = mid;
+ERROR TYPE: Logic Error
+ROOT CAUSE: The condition `p * p * p * primes.get(mid) <= N` incorrectly calculates the value as $p^3 \times q$ instead of the required $p \times q^3$, and the binary search logic fails to enforce the constraint $p < q$ (since `mid` can be less than or equal to `i`).
+FIX: Change the condition to `p * primes.get(mid) * primes.get(mid) * primes.get(mid) <= N` and ensure the binary search range for `q` starts strictly after the index of `p` (i.e., `ng = i + 1` or similar logic to enforce $q > p$).

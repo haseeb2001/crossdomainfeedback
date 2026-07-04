@@ -1,0 +1,5 @@
+BUG LOCATION: 7
+CODE: int MOD = 998255353;
+ERROR TYPE: Wrong Variable
+ROOT CAUSE: The modulo constant is incorrectly defined as 998255353 instead of the required 998244353 specified in the problem statement.
+FIX: Change the value of MOD to 998244353.

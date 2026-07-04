@@ -1,0 +1,188 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage[sorting=none]{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{The Future of the Perioperative Consulting of the Patients with Generative Artificial Intelligence}
+\subtitle{harnessing the power of GenAI for communication with the patients}
+\author{Kurt Allen}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2841322}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+Perioperative \footnote{Around the time of surgery. This usually lasts from the time the patient goes into the hospital or doctor's office for surgery until the time the patient goes home. \cite{noauthor_definition_2011}} information consultation for the patients is one of the crucial points before and after surgery. And it takes valuable time from the doctors and it is sometimes underestimated by the doctors themselves \cite{preoperative_information}.
+
+
+Because of the limited time of the medical staff some patients can't get enough information from their healthcare provider. That means that the patients are informing themselves addition to their doctors via discussions with medical/nursing staff, via the media/internet, or from speaking with friends who have undergone a similar procedure before they have the surgery. These information exchange needs to be done in a balanced two-way conversation with the respective healthcare provider to limit misunderstandings \cite{anderson_informed_2007}. 
+
+We want to make the consultation of the patients more efficient and see if the generative artificial intelligence ready for the patients and the doctors. There are studies about the uses of artificial intelligence in cutting-edge solutions for the development of drugs, imaging in medicine, healthcare for patients, customized treatment planning and the accuracy differences between the open and close sourced LLMs\footnote{Large Language Models} \cite{nazi_large_2024, hemasri_redefining_2024}. Our paper will cover the research gap on the the enhancement of the perioperative communication with the patients and healthcare providers with the help open source large language models \cite{sai_generative_2024}. 
+
+This study focuses on the bilateral communication of the patient and the medical staff to research more on this question and its sub-questions: How can the generative artificial intelligence enhance the communication between medical personal and patients \cite{sai_generative_2024}? 
+\begin{itemize}
+    \item How can the large language models be used to minimize misunderstandings between patient and the medical staff \cite{thawinwisan_comparing_2024}? (Sub-RQ 1.1)
+    \item Does the generative artificial intelligent applications help to find meaningful questions to ask to the medical staff as a patient? (Sub-RQ 1.2)
+\end{itemize}
+
+\chapter{Approach}
+\textbf{SOTA}
+The existing research is focused more on helping the doctors for diagnostical purposes and benchmarking the existing exceptionally good generative artificial intelligence applications (e.g. ChatGPT 4). They have the potential for the improvement of medical practices, diagnosis of the patients, discovering new drugs \cite{nazi_large_2024,sai_generative_2024}. They revolutionize the communication between the patients and the medical staff, reduces administrative burdens on healthcare professionals \cite{sarella2024ai}. However the researches in this area did not count for the consultation of the patient perioperatively and if it can be enhanced with open source generative artificial intelligent applications. Meaning we need to research how the open source artificial intelligence fit in this unique communication between the medical personal and patient to enhance their communication \cite{sai_generative_2024}.
+
+\textbf{Theoretical Framework}
+Our research is based upon the fact that the patients wants more information than they are given by some doctors to understand what they are going through \cite{preoperative_information}. To make the information exchange efficient as possible we propose to harness the capabilities of the generative artificial intelligence applications in order to inform the patients and minimize the misunderstandings in this bilateral communication. For example, to break the language barrier and the misunderstandings for the non-native speakers. Or for patients to be sure to not to forget their questions and to think about new and relevant questions and to save time with the help of the Large Language Models.
+
+
+
+\textbf{Methodology}
+Using qualitative methods we will do interviews with university students and doctors to analyze the efficacy of the general artificial intelligent systems to methodically try to answer our research questions. The artificial intelligent agents are already shown to generate accurate medical texts \cite{thawinwisan_comparing_2024}. These systems will be used to interview 10 doctors, 5 nurses and 5 assistants of the doctors and 20 Technical University of Darmstadt students to understand if the general artificial intelligent agents can enhance the bilateral communication dynamics with a mixed pool of participants. However, we have some limitations regarding the regulations (e.g., EU AI ACT) as they are not clearly defined on how will the medical related use of the artificial agents be effected \cite{gilbert_eu_2024}. Ethical and legal aspects of these artificial intelligence tools are hotly debated in academy as the usage of these tools are still in its infancy \cite{okonji_applications_2024}. 
+
+We will use open source large language models (e.g., Llama 3.3) in order to run these models locally to mitigate some of the economical burden and privacy concerns of such models in the cloud (e.g., ChatGPT 4). 
+
+We will give 10 students 5 scenarios and they will ask accordingly questions about their situation within minutes without the help of the artificial intelligent agents. The other 10 will use artificial intelligent tools to ask questions. Then, this questions will be used in the interviews with the medical staff. These will be evaluated from the medical professional according to some criteria, such as understandability (Sub-RQ 1.1) and meaningfulness (Sub-RQ 1.2). These findings will be evaluated by us in order to find out if artificial intelligent systems enhance or hinder the communication between the medical professionals and patients.
+
+If to find medical staff is harder than expected a puffer is planned to mitigate this issue. Ethical and privacy issues will not be handled on this paper as they are at the beginning of their journey with these artificial intelligent systems \cite{gilbert_eu_2024, okonji_applications_2024}.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & LLM Review and Preparing& Choosing an open source LLM that locally runs for the user study and preparing it \\ 
+1 & 4 & Literature Review and Evaluation  & Searching for relevant literature in communication with the patients with artificial intelligence, initial analysis and critical evaluation\\ 
+\hline
+2 & 5-6 & Developing Interviews & Developing the interviews for the students and the medical staff  \\ 
+2 & 7 & Recruitment & Selecting and acquiring doctors, nurses, assistants and students   \\ 
+2 & 8 & Interviews with Students & Conducting interviews with the students \\ 
+\hline
+3 & 9 & Interviews with the Medical Staff & Conducting interviews with the doctors \\ 
+3 & 10 & Buffer & To find doctors, nurses and assistants might take more time than anticipated \\ 
+3 & 11-12 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+\hline
+4 & 13-15 & Interview Analysis & Detailed analysis of the interview data \\ 
+4 & 16 & Writing Results & Writing the results chapter based on the interviews\\ 
+\hline
+5 & 17 & Preparing for Discussion and MR & Mock discussion to prepare for the discussion with the UKP Team and preparing for the methodology review \\ 
+5 & 18 & Discussion & Interpretation of the interview results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the user surveys with researches \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, sickness and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

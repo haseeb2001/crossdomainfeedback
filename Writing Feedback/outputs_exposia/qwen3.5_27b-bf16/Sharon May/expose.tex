@@ -1,0 +1,182 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{easy-todo}
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+\newcommand{\todosource}[1]{\todo{missing source: #1}}
+
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Giving intelligence a Face}
+\subtitle{How augmented reality could make AI more approachable}
+\author{Sharon May}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2472241}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+% ### Hook ###
+The idea of an artificial intelligence (AI) with a physical presence has been explored in science fiction many times. With the rise of text based AI platforms and improvement in virtual reality (VR) technology it could become reality. The striking impact of such platforms is undeniable, ChatGPT reached one million users in only five days \cite{duarte2024} and in October of 2024 there where 3.66 billion visits to the platform. \cite{duarte2024} Since the launch in 2022 by OpenAI, major tech companies like Google, Meta, Apple and Microsoft have launched their own large language models (LLM) or included an existing one in their products.\cite{copilot}\cite{llama}\cite{appleintelligence}\cite{gemini} Graphics card manufacturer Nvidia has increased its focus on chips specifically for training large AI models and has since been valued as one of the most valuable companies in the world. \cite{roach2023} Generative AI is clearly popular, especially in technical fields. These numbers make it seem as if AI-chatbots are already broadly used. However, while most people know about and have used AI-chatbots, they have not become a standard tool in day to day online activity. As Fletcher and Nielsen found in a 2024 study for reuters, \enquote{frequent use of ChatGPT is rare, with just 1\% using it on a daily basis in Japan, rising to 2\% in France and the UK, and 7\% in the USA}. \cite{fletcher2024} When we compare this to the beginning of home computing, it seems that the way we interact with these chatbots could be improved by a GUI that exceeds the largely text based interfaces currently in use. In the early days of home computing, any graphical user interface (GUI) seemed revolutionary. When Douglas Engelbart came up with the underlying technology and presented a first demo in the 1960s, \enquote{Many of the things demonstrated [...] seemed to come from decades in the future, and most of the people watching it were hard pressed to even understand all of what they were seeing.}, as Jeremy Reimer put it in an article for arstechnica in 2005. \cite{reimer2005} When the technology became affordable enough to be used in home computers in the 1980s having the best GUI was essential to successful products.\cite{jansen1998graphical} Today, imagining a world without GUIs is virtually impossible. While it seems natural that similar changes to AI assistants could help make them more useful on a daily basis, there is research in the field of human computer interaction (hci) that indicates GUIs are not necessarily better than text based interfaces. \cite{chen2007comparing} But what about a holographic interface powered by advancements in VR? The field has been growing with technology becoming more accessible and improving in quality in the past years. \cite{munoz2020augmented} There are even options using smartphones for as little as 20€. \cite{mr.cardborad}\\ 
+% ### Hook ###
+% ### Anker ###
+In this work we will focus on analyzing if a holographic AI assistant is beneficial to users and what appearance users prefer.
+This task comes with a broad spectrum of problems to consider. There are the technical aspects of how to make a graphical representation of an AI assistant work. We will not go into detail on that, as we are only interested in the interaction with the user, not the technical details of building a VR application. Therefore we will focus on questions in hci, such as what the assistant should look and sound like. Attempts of building virtual assistants paired with a physical presence have been of mixed results. While people still remember the tool Clippit, also known as \enquote{clippy}, built by microsoft, its fame comes from its presence in internet culture, not its usefulness. \cite{baym2019intelligent} In contrast to that there is \enquote{Duo}, a stylized owl integrated into the learning platform Duolingo. It motivates users by gamifying the  learning experience and helps hold people accountable.\cite{bicknell2023duolingo} While similarity to humans appears as an obvious choice, there are arguments to be made for stylized visuals to avoid the uncanny valley.\cite{mori2012uncanny} There are also ethical questions to be considered, for example the use of the appearances of (famous) people without consent. \cite{allyn2024} 
+The goal of this work will be to come up with a guideline on choosing a visual representation when developing a VR based AI assistant.
+% ### Anker ###
+\chapter{Approach}
+The uncanny valley, as described by Masahiro Mori over 40 years ago\cite{mori2012uncanny}, lays the ground for an argument against realistic design in VR applications. Broadly summarized it states that a vaguely human looking entity will be more appealing to an observer than one that looks more realistic but is still identifiable as not human.\cite{mori2012uncanny} Researchers at the German Research Foundation (DFG) found evidence to support this theory in a study on the perception of unrealistic VR environments compared to almost realistic ones. \cite{stein2017venturing} Their findings suggest that if a very high standard of realism is not possible, it is better not to try to make a character realistic at all. However, a study on stylized 3D animation found that \enquote{realism alone is a bad predictor for appeal, eeriness, or attractiveness.}.\cite{zell2015stylize} This is further solidified by Zibrek et al., who found \enquote{that affinity towards virtual characters is a complex interaction between the character's appearance and personality}\cite{zibrek2018effect}, but also made an argument for realism after all, claiming it is \enquote{a positive choice for virtual characters in virtual reality.}. \cite{zibrek2018effect} Stein et al. propose an \enquote{“uncanny valley of mind“ that relies on the attribution of emotions and social cognition to non-human entities.}\cite{stein2017venturing}, further solidifying that in addition to realism the behavior of a virtual character is important.
+The theory of the \enquote{uncanny valley of mind} could be especially important to virtual AI assistants as it suggests the uncanny feeling comes not only from appearances but is related to the users perception of the assistants humanity as well. Gray et al. report similar findings in a study on \enquote{Mind perception and the uncanny valley}. \cite{gray2012feeling} While the studies listed here regard topics relevant for the development of a VR based AI assistant, they are not specifically interested in it. We will aim to narrow the gap between research on perception in film and other media and hci. To do so, we will build upon these findings, trying to reproduce them in the context of virtual assistants. Specifically, we will build our own basic assistant using existing technologies such as ChatGPT and existing text to speech/speech to text Application Programming Interfaces (APIs). As an engine for the project we will use Unity because of its broad resources for quick development of augmented and virtual reality applications.\cite{unity} This will be the foundation for a study on different appearances for the assistant. As the time that is needed to build the testing platform is difficult to narrow down, there is a range of options for the following study. We will at least test an assistant with clearly machine like features in comparison to one designed to resemble a human. Additional options are two machine like assistants with different levels of realism, e.g. one looking like a cartoon robot and one like a realistic robot, and different humanoid assistants also comparing a stylized look to a realistic one. Besides the look of the different assistants, we will prompt the underlying LLM to mimic different personalities in order to further test the theory of the \enquote{uncanny valley of mind}. The assistants goal will always be to be helpful to the user but we will test different levels of engagement, e.g. long and short answers, or adjust the politeness of the given answers.
+To quantify what participants experience during the study we will have them answer questions throughout the interaction. We will aim to collect data on their perception of the appearance of the robot, as well as the way they feel about the interaction. Part of the preparation for the study will be finding tested surveys that can be used as a basis for our assessment. We will also ask general questions on the participants age, gender and interest to be able to identify biases. Meaningful questions might be the prior experience with VR and the prior experience with AI-assistants. As surveys only measure explicit opinions, it could be beneficial to monitor the participants heart rate for further insight into their emotional response to the AI assistant.\cite{zhu2019heart}
+
+The study could proceed as follows:
+\begin{enumerate}
+    \item The participant is informed on how we use their data and asked to sign an agreement.
+    \item The participant is equipped with the required hardware, given an introduction on how the assistant works and informed about the proceedings of the study
+    \item The participant is prompted to familiarize themselves with the assistant
+    \item A survey of the interaction is conducted
+    \item The participant is then prompted to ask the assistant for help on a given task 
+    \item Another survey is conducted
+    \item Data on the participants age, gender and previous knowledge is collected
+    \item The participant is debriefed about the context of the study 
+\end{enumerate}    
+ Later on, statistical analysis will be used to find differences in the perception of the different assistant versions. Using our findings we will aim to give instructions on how to or how not to design a potential physical representation for an AI assistant. In order to help us find participants, we will look into giving those who benefit from them \enquote{Versuchspersonen Stunden} for taking part in our study. To reach participants we will do postings on moodle forums and put up flyers on campus. We will try to reach participants from both technical and other fields in order to have a wider variety of technical knowledge.
+
+\chapter{Schedule}
+\begin{tabular}{|c|c|p{5cm}|p{9,5cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1-2 & Planning the software development & Becoming familiar with tools, choosing APIs and an LLM for the assistants brain \\ 
+1 & 3-4 & Building the software in Unity & Putting the findings from week one into use by building a prototype \\ 
+\hline
+2 & 5-6 & Expanding on the prototype and testing & improving the prototype through tests, giving the prototype to users for feedback \\ 
+2 & 7 & Reviewing feedback & refining the software based on the tests from the previous weeks\\ 
+2 & 8 & Buffer & saved for potential complications in the software development, time to reiterate on the software before finalizing it or to find/fix potential bugs \\ 
+\hline
+3 & 9 & literature research and preparing the experiment  & research specifically on what 3D models and voices to pick for the study, what survey to use and nuances on monitoring participants heart rate\\ 
+3 & 10-11 & Preparing the study & Writing the study instructions and survey questions, finalizing the study by quantifying its steps. Testing the study ourselves and posting about it in forums \\ 
+3 & 12 & Data Collection & Doing the study with as many participants as possible \\ 
+\hline
+4 & 13-16 & Data Collection & Doing the study with as many participants as possible, in this time the writing process should also begin as the software and the study are completed and can be described in the methods section\\ 
+\hline
+5 & 17 & Statistical Analysis & analyzing the data from the studies, plotting relevant findings to add to the discussion \\ 
+5 & 18-19 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 20 & Buffer for Writing & finalizing the methods part or finishing the discussion, writing an introduction if not done so far \\  
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're using the segment tree (`st`) to find the smallest available card greater than or equal to `X`. Specifically, the condition `lambda v: v == 0` is incorrect because it checks for zero values instead of finding the minimum valid position.
+
+The conceptual misunderstanding here is that the segment tree should track the next available position where a card can be stacked. Instead, you're incorrectly using it to find positions with zero values, which doesn't align with the problem's requirements. This leads to incorrect stacking and, consequently, wrong results for when cards are eaten.
+
+To fix this, you need to adjust how you query the segment tree. Instead of looking for zeros, you should search for the smallest position greater than or equal to `X` that is currently available (i.e., not yet stacked). This can be achieved by maintaining a structure that efficiently finds and updates these positions as cards are processed.
+
+Additionally, ensure that when merging sets in the DSU, you correctly track the size of each set and trigger the eating condition only when the size reaches exactly `K`. The current logic might prematurely or incorrectly mark cards as eaten due to the mismanagement of available positions.

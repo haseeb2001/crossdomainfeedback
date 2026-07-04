@@ -1,0 +1,238 @@
+%!!!!!!
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Enhancing Programming Education: Evaluating the Effectiveness of ITS Agents for First-Year and Advanced Students}
+% \subtitle{and a subtitle}
+\author{Alicia Gates}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2852887}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Programming is an essential skill for many carrier paths in higher education
+~\cite{WOS:001289091100374}. Despite the importance of learning to program, it
+is difficult for many first year students. Universities often depict that you
+don't need prior knowledge of programming to successfully get your Bachelors
+degree. But many first year students struggle with the steep learning curve.
+There is also a clear gap between these students and students who have already
+starting learning programming beforehand. This creates an additional challenge
+for instructors to overcome~\cite{WOS:001289091100374}. In addition, the
+student to instructor ratio is already large and
+ever-increasing~\cite{WOS:001166861800006}. This makes it impossible to provide
+a good personalized learning experience for students.
+
+The recent rise in popularity of LLM based solutions has sparked a new interest
+in further researching learning methods. Intelligent Tutoring Systems (ITS) has
+been in the discussion of many papers in recent years. They provide a
+personalized and adaptive learning experience and can deliver feedback and
+assistance in the solution finding process~\cite{WOS:001276257200064}. This
+includes natural language explanations of code and an explanation for cryptic
+error messages. The effectiveness of ITS has been shown in the
+past~\cite{WOS:000345680000001}.
+
+Python is a great beginner programming language and as such extensively
+research in the context of teaching it with LLMs~\cite{WOS:001166861800006,
+	WOS:001166861800016}. The existing research by Brad Sheese, Mark Liffiton,
+Jaromir Savelka and Paul Denny~\cite{WOS:001166861800006} focused on a tool to
+assist undergraduate students on a data science course with there programming
+tasks. This research goes to a great extent to show the capabilities of their
+tool. The students they worked with, were first year students. This provided a
+gap because this tool wasn't tested on more advanced students.
+
+An approach to directly provided hints to students are so called Next-Step
+Hints from research conducted by Lianne Roest, Hieke Keuning and Johan
+Jeuring~\cite{WOS:001166861800016}. There research showed that generating hints
+for students can help them. But this research lags a sufficient sample size.
+Only three students were questioned. Furthermore, there were concerns about the
+quality of the hint the students got. I also want to look into that with a
+greater sample size on students.
+
+The R programming language has similarities to python. A paper from Lukas
+Frank, Fabian Herth, Paul Stuwe, Marco Klaiber, Felix Gerschner and Andreas
+Theissler~\cite{WOS:001289091100374} based there research on a python centered
+one and improved upon there method~\cite{10.1145/3568812.3603476}. I want
+largely base my paper on there approach. But base my paper on python again. The
+gap of their paper is that they not have conducted experiments with students.
+
+I want to improve upon these papers in a more general computer science course
+on programming with a larger size of participant. Many papers focus on only
+first year students. But such tools would also be beneficial for more advanced
+students. I will try to answer this with these research questions:
+
+RQ1: What are the most common challenges students face when getting introduced
+to their first year programming experience?
+
+RQ2: How do the challenges for advanced students differ from those of
+first-year students?
+
+RQ3: How effective is an ITS agent in providing assistance to both groups of
+students.
+
+\chapter{Approach}
+
+I would like to base my work on the study of Lukas Frank, Fabian Herth, Paul
+Stuwe~ \cite{WOS:001289091100374}. This study comes closes to my approach. In
+this study they used three SOTA models ChatGPT-4, ChatGPT-3.5 and PaLM 2 to
+evaluate there answers from a set of questions. They questions were taken from
+a study of Phung et al~\cite{10.1145/3568812.3603476} and translated to R. They
+tested all models with the questions and the authors evaluated them. So this
+study doesn't involve students. This part I want to improve. I plan to take
+there general approach and apply it to a student study. Furthermore, I will use
+the new ChatGPT-4o model. That wasn't available at the time. The study choose R
+because they wanted to research a more niche by also important language. But I
+will use python as a research ground, because I expect to get a greater pool of
+students who can take part. And most beginners probably tent to learn python
+before R. Also most study focused on first year students. This also apply to
+the study from Tung Phung~\cite{10.1145/3568812.3603476}. So I want to improve
+upon that.
+
+Another study that put a focus to hint generation is by Lianne Roest, Hieke
+Keuning and Johan Jeuring~\cite{WOS:001166861800016}. In this study they
+created a data set with sequences of steps students take when solving
+programming problems. And derived a so called StAP-tutor (Step assistant
+programming tutor) from that. They used prompt engineering to achieve that. The
+goal is to assist students with hints in their problem-solving process. The
+quality of the answers were perceived as positive by the students and experts.
+But the models also produced not helpful or misleading answers. The most
+notably shortcoming from this study is that they only based there study on
+three students.
+
+This study gives the opportunity to focus on hint generation with the
+aforementioned mentioned study. This provide continues hints for students
+without revealing the solution too quickly. But it is also important to look
+into code explanations and hints to possibly errors. So I would like to use the
+first mentioned study as base and focus and hint generation as the second study
+did.
+
+The third study I found has a great sample size of students by Brad Sheese,
+Mark Liffiton, Jaromir Savelka and Paul Denny~\cite{WOS:001166861800006}. They
+developed a tutor students could ask during a 12-week period and asked
+questions. But they were limited to an introductory data science course. So my
+improvement would be to also incorporate more advanced students.
+
+The theory I want to use is an ITS agent who students can ask or get hints in
+their problem-solving process. This includes an explanation of code, errors,
+and tasks. I want to pair that with student interview in the end. To get their
+opinions and possibly improvement suggestions.
+
+ITS (Intelligent tutoring systems) in general are systems that try to imitate a
+human tutor and tries to provide personalized feedback. It effectively enables
+students to learn on there on pace and adapts to their individual
+needs~\cite{WOS:001289091100374}.
+
+LLMs (Large language models) are deep-learning models that were trained on
+enormous data sets. The purpose of these models is to generate output (usually
+text) for a users request, called prompts~\cite{WOS:001166861800016}. The
+models can be specifically instructed to respond or behave to user input in a
+certain way (e.g., provide hints instead of the solution, be friendly). This is
+called prompt engineering.
+
+The usage of ITS is a popular and proven to be effective to teach students. So
+it makes sense to use this. This needs to be paired with student interviews to
+focus the right aspects of problems students face.
+
+For this study I want to use surveys as a quantitative method and a case
+studies with an interview session afterward as a qualitative method. My target
+population are students in their first year introduction to programming and
+more advanced users, so at least in their second year.
+
+In the beginning I want to conduct a survey among students to get a starting
+point what student would expect from such a tool. It would be important to ask
+the students in which year there are and if they have any prior programming
+knowledge. For questions, I would use the ones from the study of Lukas Frank,
+Fabian Herth, Paul Stuwe~\cite{WOS:001289091100374}. These questions are simple
+problems, so I would use these for the first year students. For the more
+advanced users I need to come with questions up with one myself. All the
+students should visit an introduction in programming in a computer science
+related field.
+
+With this data I would start to develop an ITS agent with prompt engineering.
+As language model I will to use ChatGPT-4o. As this model is a current SOTA
+model. With this agent I want to conduct a user study where the two groups of
+students try to solve the problems. Students would be able to directly grade
+the responses from the model with a score of 1-3. 1 for has nothing to do with
+current problem to 3 for really helpful. After that I want to conduct
+interviews to get an impression of the students how the experience felt. With
+this interview data and the prompt log of the students I will analyse this and
+try to answer my research questions.
+
+To be able to conduct this study I need to get approval from the university
+where I want to conduct my experiment. Especially from the university's ethics
+board. Furthermore, the students need to consent to hand over there prompt log
+data and be fine with sharing there prompts with the provider of the model
+used.
+
+This study relies on students to participate. So their arises potential
+difficulties if I were not able to find enough students. I try to minimize this
+risk by extensively advertising my study in the university and use university
+centered social media. I also rely an OpenAI for providing the interface to
+ChatGPT-4o and I also need money to access it. On the free plan you are only
+allowed to access ChatGPT-4o a limited number of times. But for the duration of
+the study this doesn't seam to be too expensive.
+
+But there are also limitations with this approach. Lots of studies addressed
+concerns that LLMs deliver answers that are not relevant to the input or are
+misleading the students. LLMs tent to hallucinate often. Nevertheless, there
+have great potential to provide a personalized learning experience for
+students. But students need to be make ware of the limitations.
+
+To realize this project I need helpers. I expect this study to generate a lot
+of data that needs to be analysed by humans.
+
+The main goal of this study is to research how ITS can help both first-year and
+more experienced students with their learning process.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+	\hline
+	\textbf{Month} & \textbf{Week} & \textbf{Task}                 & \textbf{Description}                                       \\
+	\hline
+	1              & 1             & Planning                      & Creating a detailed work plan, coordination                \\
+	1              & 2             & Survey planning               & Planning the survey for students                           \\
+	1              & 3             & Starting Survey               & Distributing survey to students around the university      \\
+	1              & 3             & Planning interview questions  & Plan questions while the survey is running                 \\
+	1              & 4             & Evaluating survey result      & Review results of survey and sum up data for further steps \\
+	\hline
+	2              & 5             & Finish up interview questions & Incorporate findings from the survey into the questions    \\
+	2              & 6-7           & Theoretical Framework         & Developing the theoretical framework and methodology       \\
+	2              & 8             & Scenario Planning             & Designing simulation scenarios or experiments              \\
+	\hline
+	3              & 9-10          & Recruitment                   & Selecting and acquiring participants                       \\
+	3              & 11            & Data Collection               & Conducting experiments and interview afterward             \\
+	3              & 12            & Data Preparation              & Preparing and pre-analyzing the collected data             \\
+	\hline
+	4              & 13-14         & Qualitative Analysis          & Detailed analysis of qualitative data                      \\
+	4              & 15-16         & Quantitative Analysis         & Analysis of quantitative results                           \\
+	\hline
+	5              & 17            & Writing Results               & Writing the results chapter based on the data              \\
+	5              & 18            & Discussion                    & Interpretation of results in a scientific context          \\
+	5              & 19            & Methodology Review            & Revising and finalizing the methodology                    \\
+	5              & 20            & Full Revision                 & Editing and reviewing all chapters                         \\
+	\hline
+	6              & 21            & Final Editing                 & Final proofreading, stylistic and formal adjustments       \\
+	6              & 22-24         & Finalization                  & Buffer time, printing, and final submission                \\
+	\hline
+\end{tabular}

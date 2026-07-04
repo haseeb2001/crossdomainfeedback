@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're calculating the index of the marked square for each K-th step. Specifically, the formula `((D + i) * j) % N` doesn't correctly model the marking process described in the problem.
+
+The conceptual misunderstanding here is that the marking sequence isn't simply a linear function of K. Instead, it's determined by repeatedly adding D modulo N and resolving conflicts by incrementing until an unmarked square is found. This creates a more complex pattern that your current formula doesn't capture accurately.
+
+To fix this, you need to rethink how the marking process unfolds. The correct approach involves understanding that each cycle of marking forms a sequence based on the greatest common divisor (gcd) of N and D. Specifically, the number of cycles is determined by `g = gcd(N, D)`, and within each cycle, the squares are marked in a specific order. Once you determine which cycle K falls into, you can compute the exact index using modular arithmetic that accounts for both the cycle and the position within it.
+
+By adjusting your formula to reflect this structure, you'll be able to accurately predict the K-th marked square without simulating each step, which is crucial given the problem's constraints.

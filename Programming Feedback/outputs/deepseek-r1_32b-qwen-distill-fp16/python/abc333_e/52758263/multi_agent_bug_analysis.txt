@@ -1,0 +1,30 @@
+The primary bug in the student's code is related to how they handle the essential potions and their indices. The logic for determining which potions are essential and when to pick them up is flawed, leading to incorrect decisions about whether to collect a potion or not.
+
+**BUG LOCATION:** Lines 12-30
+**CODE:**
+```python
+essential = defaultdict(list)
+for i in range(N):
+    t, x = mapint()
+    orders.append((t, x))
+    
+    if t == 1:
+        essential[x].append(i)
+
+essential_list = []
+for i in range(N-1, -1, -1):
+    t, x = orders[i]
+    if t == 2:
+        index = float("inf")
+        while index > i:
+            if not essential[x]:
+                print(-1)
+                return
+            index = essential[x].pop()
+        essential_list.append(index)
+essential_list = sorted(essential_list)[::-1]
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly processes the indices of essential potions, leading to incorrect decisions about which potions to collect. Specifically, it does not correctly track the earliest possible potion that can be used for each monster, resulting in some monsters being left without a potion when they should have one.
+
+**FIX:** Modify the logic to correctly identify the earliest available potion for each monster by iterating forward and ensuring that each monster has a corresponding potion collected before its occurrence. This involves maintaining a list of collected potions and checking availability at each step.

@@ -1,0 +1,7 @@
+Great effort on implementing a dynamic programming solution with a clear state definition. Your approach of tracking the maximum money for each possible counter value after every toss is fundamentally sound and aligns well with the problem requirements.
+
+The critical bug lies in how you handle the "tails" outcome. In your code, you initialize `dp[i][0]` to 0 before checking previous states. This is incorrect because the total money accumulated so far is not reset to zero when the counter resets; only the counter value becomes zero. By setting the base to 0, you are discarding all the money earned in previous tosses, which drastically underestimates the potential total.
+
+Conceptually, you misunderstood the rule that resetting the counter does not forfeit previously earned currency. When a tail occurs, the new state should be the maximum value found in any state from the previous step, as the player keeps all their money while the streak counter drops to zero. You should initialize `dp[i][0]` to a very small number or simply take the maximum of all `dp[i-1][j]` values directly without adding an initial zero.
+
+To fix this, remove the line that sets `dp[i][0]` to 0. Instead, calculate the maximum value from the previous row's states and assign that directly to `dp[i][0]`. This ensures that the accumulated wealth is preserved correctly when the streak is broken, allowing your algorithm to find the true maximum amount.

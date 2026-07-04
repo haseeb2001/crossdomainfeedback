@@ -1,0 +1,9 @@
+Your approach to solving the problem is correct—you're iterating through possible values of `x` and calculating corresponding `y` values to minimize the absolute difference. However, there's a subtle bug in your code that prevents it from finding the optimal solution.
+
+The issue lies in how you handle the increment of `y`. Specifically, on line 9, you have `y+1`, which simply calculates `y+1` but doesn't update the value of `y`. This means you're not actually checking the next possible value of `y` after calculating it. As a result, your code might miss cases where `y+1` provides a better (smaller) absolute difference.
+
+The conceptual misunderstanding here is that incrementing `y` without using the updated value doesn't contribute to finding the optimal solution. To fix this, you need to ensure that both `y` and `y+1` are checked for each `x`.
+
+To resolve this, replace `y+1` with `y += 1`, and then use this updated `y` in your calculation. This way, you'll check both the current `y` and the next possible value of `y` for each iteration of `x`, ensuring that all potential solutions are considered.
+
+With this fix, your code should correctly find the minimum absolute difference for any given input. Keep up the good work!

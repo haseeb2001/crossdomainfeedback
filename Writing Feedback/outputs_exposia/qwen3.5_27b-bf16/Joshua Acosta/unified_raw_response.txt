@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 0 | MO7: 1
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 0 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 1
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal demonstrates a strong grasp of the motivation behind synthetic data in healthcare, effectively highlighting the tension between privacy needs and data availability. The selection of GANs as a focal point and the integration of Campbell and Stanley's validity theory alongside bias-variance decomposition provide a solid theoretical foundation. Your mixed-method approach, combining literature review with expert interviews, is ambitious and well-suited to address the nuances of clinical reliability.
+
+However, the most critical weakness is the absence of an explicitly formulated Research Question (RQ). While you discuss the problem extensively, you never state a clear, concise question that guides the study, which is a mandatory requirement for a thesis proposal. Additionally, the connection between your theoretical framework and the specific methodology needs strengthening; you must explain exactly how validity theory will be operationalized during the analysis of interview data and literature. The distinction between your work and existing studies is also currently vague.
+
+To improve, explicitly draft one primary RQ and 2-3 sub-questions that directly address the validity and bias concerns you raised. Refine your methodology section to detail the specific metrics or criteria you will use to evaluate "validity" in the literature and how you will code interview responses against these criteria. Finally, ensure your literature review synthesizes sources to clearly identify the specific gap your thesis fills, rather than just listing studies. With these adjustments, your proposal will be much more robust and academically rigorous.

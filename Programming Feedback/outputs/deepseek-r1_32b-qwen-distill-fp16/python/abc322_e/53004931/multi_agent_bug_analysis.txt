@@ -1,0 +1,82 @@
+The primary bug in the student's code is related to how the dynamic programming (DP) state transitions are handled. Specifically, the code incorrectly updates the DP table by not considering all possible subsets of development plans and their cumulative effects on each parameter.
+
+**BUG LOCATION: Lines 16-23**
+```python
+for _ in range(N):
+    r = list(map(int,input().split()))
+    c = r[0]
+    array = r[1:]
+    newdp = defaultdict(lambda:inf)
+    for key in dp:
+        newdp[key] = min(newdp[key],dp[key])
+        tmp = list(key)
+        for i in range(K):
+            tmp[i] = min(P,tmp[i] + array[i])
+        tmp = tuple(tmp)
+        newdp[tmp] = min(dp[key]+c,newdp[tmp])
+    dp = newdp
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The code iterates through each development plan and updates the DP table by considering only one plan at a time, which fails to account for all possible combinations of plans. This approach does not correctly accumulate the contributions of multiple plans to reach the required parameter values.
+
+**FIX:** Instead of iterating over each plan separately, the code should consider all subsets of plans and update the DP state accordingly. A correct approach would involve iterating through all existing states in the DP table for each new plan and updating them by adding the current plan's contribution if it improves the state. This can be achieved using a nested loop where each plan is processed once, and for each state, both including and excluding the current plan are considered.
+
+Here's how the corrected code should look:
+
+```python
+from heapq import heappush, heappop, heapify
+import sys
+from collections import defaultdict
+
+def main():
+    inf = 1 << 40
+    N,K,P = map(int,input().split())
+    dp = defaultdict(lambda : inf)
+    initial_state = tuple([0]*K)
+    dp[initial_state] = 0
+    
+    for _ in range(N):
+        r = list(map(int, input().split()))
+        c = r[0]
+        array = r[1:]
+        
+        # Create a temporary dictionary to store new states
+        temp_dp = defaultdict(lambda: inf)
+        
+        # Iterate through all existing states in dp
+        for state in dp:
+            current_cost = dp[state]
+            
+            # Option 1: Do not take the current plan, carry forward the state and cost
+            if current_cost < temp_dp[state]:
+                temp_dp[state] = current_cost
+            
+            # Option 2: Take the current plan, update the state
+            new_state = list(state)
+            for i in range(K):
+                new_state[i] += array[i]
+                # Cap each parameter at P
+                if new_state[i] > P:
+                    new_state[i] = P
+            new_state = tuple(new_state)
+            
+            # Update the cost if taking this plan leads to a cheaper way to reach new_state
+            if current_cost + c < temp_dp[new_state]:
+                temp_dp[new_state] = current_cost + c
+        
+        # Merge the temporary DP into the main DP
+        for state in temp_dp:
+            if temp_dp[state] < dp[state]:
+                dp[state] = temp_dp[state]
+    
+    target = tuple([P]*K)
+    if dp[target] == inf:
+        print(-1)
+    else:
+        print(dp[target])
+
+if __name__ == '__main__':
+    main()
+```
+
+This corrected code properly considers all possible combinations of development plans and updates the DP states accordingly, ensuring that the minimum cost to achieve the target parameters is found.

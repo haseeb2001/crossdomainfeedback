@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 0 | MO7: 1
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 0 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 0
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal demonstrates a strong understanding of the domain, effectively highlighting the critical need for diverse skin cancer datasets and the potential of generative AI to address data scarcity. The motivation is well-grounded in current literature, and the decision to expand the classification scope beyond the binary approach of Tai et al. is a logical and valuable contribution. The theoretical framework correctly identifies Stable Diffusion and DreamBooth as suitable tools, showing good alignment with state-of-the-art techniques.
+
+However, the research question is currently missing; it is implied but never explicitly stated as a formal academic inquiry. Additionally, the methodology lacks the necessary technical depth for a Bachelor's thesis. Critical details such as specific hyperparameters, evaluation metrics (e.g., F1-score, AUC), and the exact strategy for handling class imbalance are absent. The proposal also fails to address significant risks, such as the potential for synthetic data to inherit biases or the difficulty of generating medically accurate lesions without expert validation.
+
+To improve, you must formulate a precise research question that guides your entire study. Expand the methodology section to include a concrete evaluation plan, specifying how you will measure the "medical realism" of the generated images and how you will validate the classifier's performance against real-world benchmarks. Finally, proofread the text carefully to correct grammatical errors and awkward phrasing, such as "on the run of researching" or "fine-turning," to ensure a professional academic tone.

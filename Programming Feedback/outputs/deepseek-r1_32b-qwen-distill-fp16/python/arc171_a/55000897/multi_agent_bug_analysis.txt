@@ -1,0 +1,22 @@
+The student's code has a logic error in determining the maximum number of pawns that can be placed on the board. The calculation for `h` and `w` is incorrect because it doesn't account for the fact that placing rooks reduces the available space for pawns correctly.
+
+**BUG LOCATION:** Lines 6-14
+**CODE:**
+```python
+if A == 0:
+    h = (N + 1) // 2
+elif N % 2 == 0:
+    if A <= N // 2:
+        h = N // 2
+    else:
+        h = N - A
+else:
+    if A <= N // 2 + 1:
+        h = N // 2 + 1
+    else:
+        h = N - A
+w = N - A
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly calculates the maximum number of pawns (`h * w`) by not properly considering how rooks occupy rows and columns, which affects the available space for pawns.
+**FIX:** Replace the calculation with a correct approach that ensures each rook occupies one row and column, leaving `(N - A) * (N - A)` cells for pawns.

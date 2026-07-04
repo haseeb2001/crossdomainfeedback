@@ -1,0 +1,15 @@
+Your approach shows a good understanding of the problem by sorting the fares in descending order to prioritize using passes on the most expensive days. However, there's a logic error in how you calculate the cost for each batch of passes.
+
+The bug is located in lines 5-7 of your code. The current implementation assumes that each batch of D passes must cover exactly D consecutive days, which isn't always optimal. For example, if the sum of fares for fewer than D days is less than P, it's better to use a pass only on those expensive days rather than covering an entire block of D days.
+
+The conceptual misunderstanding here is that you're treating each batch as a fixed block of D days, but the optimal strategy involves using passes flexibly. Instead of processing in fixed batches, you should consider all possible ways to cover the most expensive days with passes, regardless of their position or grouping.
+
+To fix this, sort all fares in descending order and use passes on the top K days where the sum of those fares is greater than P. This way, you maximize the benefit of each pass by covering the most expensive days first. The corrected approach would involve calculating how many passes to buy based on the cumulative sum of the sorted fares compared to P.
+
+Here's a high-level outline of the fix:
+1. Sort all fares in descending order.
+2. Calculate the prefix sums of the sorted fares.
+3. Determine the maximum number of passes (k) such that k * D days are covered, and the sum of those days' fares is greater than or equal to P per pass.
+4. The total cost will be min(k * P + sum of remaining fares, sum of all fares).
+
+This approach ensures that you're using passes optimally without being constrained by fixed batches of D days.

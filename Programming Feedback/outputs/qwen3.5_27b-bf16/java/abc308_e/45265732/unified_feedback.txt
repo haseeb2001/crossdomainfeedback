@@ -1,0 +1,7 @@
+Great effort on using a contribution technique to solve this efficiently; your approach of iterating through 'E' and counting valid 'M' and 'X' pairs is the correct strategy for this problem. However, there is a critical logic error in how you update the counts for the 'X' characters as you iterate through the string.
+
+The bug occurs in the `else if (chars[i] == 'X')` block where you decrement `left[1][a[i]]`. Since you are processing the string from left to right, when you encounter an 'X', it should be added to the `left` count to be available for future 'E' positions, not removed. Currently, your code incorrectly decreases the count of 'X's seen so far, which causes the calculation for subsequent 'E's to use wrong values.
+
+This mistake stems from a misunderstanding of the sliding window logic. The `left` array is meant to accumulate counts of characters encountered before the current index, while `right` tracks those after. When you move past an 'X', it transitions from the "right" set to the "left" set. Therefore, you must increment the `left` counter for 'X' just as you do for 'M', rather than decrementing it.
+
+To fix this, simply change the operation in the 'X' handling block so that `left[1][a[i]]` is incremented instead of decremented. This ensures that every 'X' processed is correctly counted as a potential left-side partner for any 'E' that appears later in the sequence.

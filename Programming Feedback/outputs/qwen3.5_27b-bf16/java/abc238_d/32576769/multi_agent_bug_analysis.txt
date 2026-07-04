@@ -1,0 +1,8 @@
+BUG LOCATION: 52-53
+CODE: if (s <= a) {
+                print("No");
+                continue;
+            }
+ERROR TYPE: Missing Condition
+ROOT CAUSE: The condition `s <= a` incorrectly rejects the valid case where `s == a` (which implies `x = a` and `y = 0`, satisfying `x AND y = a` and `x + y = s`).
+FIX: Change the condition to `s < a` to allow the case where `s` equals `a`.

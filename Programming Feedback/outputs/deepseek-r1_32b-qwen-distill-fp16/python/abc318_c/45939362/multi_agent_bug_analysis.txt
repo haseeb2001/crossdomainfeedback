@@ -1,0 +1,12 @@
+The student's code has a logic error in how it calculates the cost for each batch of passes. The approach incorrectly assumes that each batch must cover exactly D days, but the optimal strategy may involve using fewer than D days per batch if the sum of those days' fares is less than P.
+
+BUG LOCATION: Lines 5-7
+CODE: 
+```
+while d*i < n:
+    ans += min(p, sum(f[d*i:d*(i+1)+1]))
+    i += 1
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly assumes that each batch of D passes must cover exactly D consecutive days, which may not yield the minimum cost.
+FIX: Instead of processing in fixed batches of D days, sort all fares and use as many passes as needed for the most expensive days.

@@ -1,0 +1,120 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{From Chatbot to Chalkboard: AI's New Role in the Classroom}
+\subtitle{Exposé - Interactive LLM-based teaching agents - EIWA WS 2024/25}
+\author{Sherry Stokes}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2313292}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+\label{cha:motivation}
+
+% Hook - Catch the reader’s interest by setting an entry point
+
+Germany is facing a significant and growing shortage of teachers across all areas of education. Forecasts show a shortfall of 25,000 teachers by the year 2025, with that number expected to rise to 31,000 by 2035 \cite{dok-233-bericht-leb-lea-2021}. This shortage is a serious concern for both educators and students, as it impacts the quality of education and the overall functioning of schools. For teachers, the lack of sufficient staff means heavier workloads, increased stress, and less time to focus on individual students or professional development. Many may choose to leave teaching for less demanding jobs, further deepening the shortage. Students are also directly affected, as fewer teachers can lead to larger class sizes, reduced attention to individual needs, and lower overall educational outcomes. This creates a vicious cycle: the more the system struggles with staffing, the harder it becomes to attract and retain qualified teachers, worsening the situation \cite{koller2023empfehlungen}.
+
+% Anker - Stage the problem and prepare ground for approach within limited space
+
+The teacher shortage in Germany highlights the need for new innovative solutions, such as including Artificial Intelligence (AI) tools into the education process. AI tools can ease workloads by automating tasks, personalizing student learning, and supporting classroom management. By freeing up teachers to focus on critical aspects of education, AI can help address the immediate challenges of staff shortages while improving the overall learning experience and accessibility.
+
+The concept of incorporating AI into classrooms has roots dating back to the early 1970s \cite{nwana1990intelligent}, reflecting decades of interest in leveraging technology to enhance education. With the rapid advancements in AI technology and its increasing adoption across various fields, it has become evident that AI is prepared to play a significant role in the future of teaching and learning. These developments suggest that AI will not only support traditional educational methods but could also transform them by enabling personalized learning experiences, automating routine tasks, and addressing critical challenges such as teacher shortages.
+
+AI systems such as \textit{SimClass} can support teachers by reducing their workload and enabling more personalized and efficient teaching. For instance, AI agents can provide tailored feedback to students, maintain classroom discipline, and stimulate peer discussions, thereby enriching the learning experience for the students. These agents can also perform emotional companionship roles, helping to create a supportive learning environment that fosters student engagement and motivation. Additionally, by simulating teacher-student and student-student interactions, large language models (LLMs) can fill gaps where human resources are insufficient, offering a scalable solution for managing large classrooms or remote learning scenarios \cite{zhang2024simulating}.
+
+% Teaser - Identify the gap and position your research
+
+% RQ - What should be found out (concrete, precise, limited)
+
+This study seeks to explore the current state of AI in the classroom. Specifically, it examines whether AI has advanced to the point where it can effectively support teachers. If so, what are the implications for the role of teachers, the experience of students, the learning atmosphere, and pedagogical outcomes? Additionally, the research addresses economic and geographical factors. To answer these questions, the study employs theoretical analysis, quantitative surveys and qualitative interviews to provide a comprehensive understanding of the impact of AI in education nowadays.
+
+\chapter{Approach}
+\label{cha:approach}
+
+% SOTA
+
+As early as 1990, Hyacinth S. Nwana from the University of Liverpool wrote about Intelligent Tutoring Systems (ITS) and imagined the integration of AI in the classroom. These systems were designed to provide personalized learning experiences by adapting to the individual needs of students, offering tailored feedback and instruction \cite{nwana1990intelligent}.
+
+Zhang (2024) from the Tsinghua University pointed out that these agents need to do more than just to be able to teach. They also have to create a positive classroom environment and provide emotional support for the students. To make this happen, the agents need to be trained in diversity and coverage, which makes the process of creating such agents even more challenging \cite{zhang2024simulating}.
+
+% Theoretical Framework
+
+Building on this need for emotionally supportive and inclusive teaching agents, the development of intelligent tools for education requires a multidisciplinary approach between computer science, psychology and educational expertise, addressing both the technical, emotional and cognitive aspects of learning. The interplay of these fields, as illustrated in \autoref{fig:cognitive-science}, is encompassed within the domain of cognitive science, which serves as the foundational framework for such intelligent systems. However, this multidisciplinary approach significantly complicates the development process, as it needs a comprehensive understanding of each discipline. Furthermore, the rapid evolution of each field and the challenge of staying up to date within even a single discipline exacerbate the complexity of this \cite{nwana1990intelligent}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{cognitive_science.png}
+    \caption{The composition of the cognitive science domain from: Computer science, psychology and educational expertise (adapted from \cite{nwana1990intelligent}).}
+    \label{fig:cognitive-science}
+\end{figure}
+
+% Methodology
+
+This study aims to assess the role of AI in education, specifically its current effectiveness in supporting teachers. The study also provides an outlook on how AI’s role in education might evolve in the future and examines the broader implications of its adoption, including potential benefits and challenges for students and teachers.
+
+The first phase of the study involves a systematic literature research to explore the current state of AI in education. This research will identify existing tools and methods that uses AI to support teaching processes, either directly or indirectly. It will also highlight the areas of education where AI is most commonly used, such as elementary, secondary, or higher education. Furthermore, geographical factors will be considered to provide a global perspective on AI adoption in education, identifying regions where AI usage in classrooms is well-developed and areas facing obstacles, such as insufficient access to electricity or internet infrastructure, which hinder the use of AI.
+
+Based on this foundational understanding, the study will proceed with empirical research, focusing on a high school class that has been using AI tools for not more than 2–3 years. This provides a unique opportunity to compare teaching and learning experiences before and after AI integration. Quantitative surveys will be conducted among the students, encouraging them to reflect on changes in their educational experience. Questions will address key areas such as improvements and challenges in achieving learning objectives, changes in peer interaction and shifts in teacher-student relationships. This data will provide insight into how AI has influenced both academic outcomes and the classroom social environment.
+
+In addition to the student surveys, qualitative interviews will be conducted with 2–3 teachers from the same class. These interviews will focus on how AI has affected teaching practices, classroom management, and the stress level of the teachers. Teachers perspectives are essential for understanding whether AI reduces their workload, improves their efficiency, or introduces new challenges. Special attention will be paid to whether AI tools enhance or detract from the human elements of teaching, such as building connection to the students and encourage critical thinking.
+
+The combination of these analyses will ensure a holistic understanding of AI’s impact on education from both the student and teacher perspectives. The study ultimately aims to answer whether AI makes teaching and learning more engaging and effective while reducing the stress of the teachers. By drawing on both theoretical insights and practical experiences, this research will contribute to the ongoing conversation about the role of AI in shaping the future of education and its potential to address critical challenges like teacher shortages and personalized learning.
+
+\chapter{Schedule}
+\label{cha:schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\
+\hline
+1 & 1 & Organizational & Meet with supervisor, Setup accounts/Latex-project, Register Thesis... \\
+1 & 2 & Planning & Create a schedule for the next 6 Month \\
+1 & 3-4 & Overview Research & Get an broad overview of the topic \\
+\hline
+2 & 5 & Fundamentals & Write down the fundamentals that are needed for the research \\
+2 & 6-7 & Deep Dive Research & Deeper Research of most important fields that were \\
+ & & & identified in the Overview step \\
+2-3 & 8-9 & Preparation & Prepare for interviews and surveys (e.g. Contacting people..)  \\
+\hline
+3 & 10-11 & Survey & Conducting the student survey  \\
+3-4 & 12-13 & Interview & Conducting the teacher interviews  \\
+\hline
+4 & 14 & Collect Data & Collect and process data acquired in the last two steps (e.g. Plots...)  \\
+4 & 15 & Break / Buffer & Get a break to start with a fresh mind again  \\
+ &  &  & or use as buffer if behind timeline  \\
+4-5 & 16-17 & Analysis & Compare theoretical and practical experience  \\
+\hline
+5 & 18 & Discussion & Write down a Discussion about the analysis  \\
+5 & 19 & Conclusion & Come to a final conclusion based on the discussion  \\
+5-6 & 20-21 & Outlook Research & Research for a follow up thesis based on \\
+ & & & this thesis to give the reader an Outlook \\
+\hline
+6 & 22 & Finalizing & Work out final things, like summary and abstract \\
+6 & 23 & Iterating & Read the entire thesis 3-4 times and work on it iterative \\
+6 & 24 & Buffer & One weeks buffer \\
+\hline
+\end{tabular}
+
+\textit{This work was written independently and was revised with the help of ChatGPT\footnote{https://chatgpt.com/} and DeepL\footnote{https://www.deepl.com} for linguistic revision.}

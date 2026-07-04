@@ -1,0 +1,196 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{EiwA Exposé}
+\author{Briana Graves}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2593544}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Beyond Human Precision: Ethical Challenges in Deploying AI for Skin Cancer Diagnosis}
+\section{Motivation and Relevance}
+Skin cancer is one of the most common types of cancer globally, and its early detection significantly improves patient outcomes. Recent advancements in Artificial Intelligence (AI), specifically computer vision models, have demonstrated diagnostic accuracy that exceeds that of expert dermatologists. These AI systems can identify subtle patterns in skin lesions, offering unparalleled precision and speed in diagnosis. \\
+However, despite their potential to save lives, these systems remain underutilized due to legal constraints and ethical concerns. Questions about liability, the potential for bias in training data, and the diminished role of human oversight have stymied their adoption. This research seeks to address the dichotomy between AI’s capability to improve healthcare outcomes and the societal and ethical barriers preventing its use. By critically evaluating these challenges, the study aims to propose frameworks that balance innovation with ethical responsibility \cite{zhou-etal-2024-llm}.
+
+\section{Approach: Research Question and Sub-Questions}
+\minisec{Main Research Question (RQ):}
+\begin{itemize}
+\item What are the ethical and legal barriers to deploying AI systems for skin cancer diagnosis, and how can these be addressed to ensure responsible implementation?
+\end{itemize}
+\minisec{Sub-Questions:}
+\begin{itemize}
+\item To what extent do AI-driven diagnostic systems outperform human dermatologists in identifying skin cancer \cite{Esteva2017-ESTDCO}?
+\item What are the primary legal and regulatory challenges preventing the deployment of these systems in clinical practice \cite{rajpurkar2017chexnetradiologistlevelpneumoniadetection}?
+\item What ethical principles must guide the integration of AI into diagnostic workflows to ensure accountability and trust?
+\end{itemize}
+\section{Approach: Objectives and Expected Outcomes}
+\minisec{Objectives:}
+\begin{itemize}
+\item Investigate the diagnostic accuracy and reliability of computer vision-based AI in skin cancer detection compared to human experts \cite{Esteva2017-ESTDCO}\cite{jpm13060951}.
+\item Analyze the legal and ethical issues associated with liability, data bias, and the reduction of human involvement in critical decision-making [2]\cite{rajpurkar2017chexnetradiologistlevelpneumoniadetection}.
+\item Propose ethical and regulatory guidelines for the safe and effective implementation of AI in dermatology.
+\end{itemize}
+\minisec{Expected Outcomes:}
+\begin{itemize}
+\item Comprehensive insights into the technical and ethical barriers of AI in dermatology.
+\item Recommendations for addressing these barriers, including alternative regulatory models and ethical oversight mechanisms.
+\item A framework that integrates AI into clinical workflows without undermining patient safety and trust.
+\end{itemize}
+\section{Approach: State of the Art and Literature Review}
+Computer vision AI models, particularly convolutional neural networks (CNNs), have achieved impressive accuracy in image-based diagnostics, including skin cancer detection. Studies like Esteva et al. (2017)\cite{Esteva2017-ESTDCO} have shown these models outperforming dermatologists in certain scenarios. However, despite their technical prowess, the deployment of such systems is limited due to legal ambiguities, including unclear fault attribution in case of errors, and ethical concerns such as data privacy and algorithmic bias \cite{rajpurkar2017chexnetradiologistlevelpneumoniadetection}. \\
+The literature also highlights the growing demand for frameworks that ensure both accountability and patient trust in AI-driven healthcare. Existing studies have examined these issues in other medical domains but rarely focus on dermatology, creating a gap this research seeks to address \cite{zhou-etal-2024-llm}\cite{jpm13060951}.
+\section{Approach: Methodology}
+\minisec{Quantitative Analysis: Systematic Review}
+\begin{itemize}
+    \item Conduct a systematic review of studies on AI’s diagnostic capabilities in dermatology, focusing on performance metrics like accuracy, sensitivity, and specificity \cite{Esteva2017-ESTDCO}\cite{rajpurkar2017chexnetradiologistlevelpneumoniadetection}.
+    \item Sources: PubMed, IEEE Xplore, Google Scholar.
+    \item Purpose: Identify key strengths and gaps in current AI-based diagnostic research.
+\end{itemize}
+\minisec{Approach: Qualitative Analysis: Semi-Structured Interviews}
+\begin{itemize}
+    \item Interview stakeholders, including:
+    \begin{itemize}
+        \item Dermatologists to understand clinical challenges.
+        \item AI developers to explore technical limitations.
+        \item Legal experts to discuss regulatory barriers.
+    \end{itemize}
+    \item Focus: Ethical concerns such as data bias, liability, and patient autonomy \cite{rajpurkar2017chexnetradiologistlevelpneumoniadetection}.
+\end{itemize}
+\minisec{Case Studies}
+\begin{itemize}
+    \item Analyze institutions that have piloted AI tools for skin cancer diagnosis and examine outcomes, challenges, and lessons learned in their implementation efforts \cite{zhou-etal-2024-llm}\cite{Esteva2017-ESTDCO}.
+\end{itemize}
+\minisec{Data Triangulation}
+\begin{itemize}
+    \item Synthesize findings from the systematic review, interviews, and case studies to provide a holistic understanding of the barriers to AI adoption in dermatology.
+\end{itemize}
+\section{Structure and Timeline}
+Month 1 -- Conduct literature review and identify research gaps. \\
+Month 2 -- Data collection: Interviews and case studies. \\
+Month 3 -- Analyze collected data and synthesize findings. \\
+Month 4 -- Draft guidelines and integrate feedback from supervisors. \\
+Month 5 -- Final revisions, proofreading, and submission. \\
+(1 month as buffer for possible sickness/vacation)
+\section{Ethical Considerations}
+This research will adhere to ethical guidelines by:
+\begin{itemize}
+    \item Ensuring informed consent from all interview participants.
+    \item Safeguarding the confidentiality of sensitive data.
+    \item Addressing the ethical implications of AI-driven decision-making, including algorithmic transparency and patient autonomy \cite{jpm13060951}.
+\end{itemize}
+\section{Conclusion}
+This study will contribute to the responsible integration of AI into dermatological practice, balancing its diagnostic potential with ethical accountability. By addressing legal and societal barriers, the research aims to unlock the life-saving capabilities of AI while safeguarding the principles of medical ethics.
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,64 @@
+The student's code has a logic error in how it generates numbers with exactly three 1s in their binary representation. The approach of generating all possible sums of three distinct powers of two is correct, but the way the powers are generated and stored leads to missing some valid combinations.
+
+**BUG LOCATION: Lines where `flg` is generated and used**
+**CODE:**
+```python
+a=1
+flg=[]
+while a < 10**18:
+    flg.append(a)
+    a*=2
+
+s=set()
+l=len(flg)
+for i in range(l):
+    for j in range(l):
+        for k in range(l):
+            if i != j and i != k and j != k:
+                if flg[i]+flg[j]+flg[k] <= 10**18:
+                    s.add(flg[i]+flg[j]+flg[k])
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The nested loops iterate over all possible triplets of indices, but this approach does not cover all combinations where three distinct powers of two sum up to a number ≤ N. Specifically, the code misses cases where the same power is used more than once or in different orders.
+**FIX:** Instead of using three nested loops with index checks, generate all combinations of three distinct powers of two and compute their sums directly. This can be done efficiently by iterating through all possible triplets without worrying about order.
+
+Here's a corrected version of the code:
+
+```python
+import sys
+from bisect import bisect_right
+
+def generate_numbers():
+    powers = []
+    a = 1
+    while a <= (1 << 60):  # Generate up to 2^60 which is larger than 1e18
+        powers.append(a)
+        a <<= 1
+    
+    s = set()
+    n = len(powers)
+    for i in range(n):
+        for j in range(i+1, n):
+            for k in range(j+1, n):
+                sum_val = powers[i] + powers[j] + powers[k]
+                if sum_val <= (1 << 60):  # Ensure we don't exceed the limit
+                    s.add(sum_val)
+    return sorted(s)
+
+# Precompute all valid numbers
+valid_numbers = generate_numbers()
+
+def sol(n):
+    idx = bisect_right(valid_numbers, n)
+    if idx == 0:
+        return -1
+    else:
+        return valid_numbers[idx-1]
+
+T = int(sys.stdin.readline())
+for _ in range(T):
+    n = int(sys.stdin.readline())
+    print(sol(n))
+```
+
+This corrected code efficiently generates all numbers with exactly three 1s in their binary representation by iterating through combinations of three distinct powers of two, ensuring that all valid numbers are included.

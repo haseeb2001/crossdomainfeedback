@@ -1,0 +1,16 @@
+Your approach to tracking the scores and their counts is a good start. However, there's a critical issue in how you're processing the events.
+
+The bug lies in lines 5-13 of your code. You're incorrectly looping over `n` players instead of processing each of the `T` events. This means you're not handling all the updates correctly, leading to incorrect counts of unique scores after each event.
+
+Conceptually, you misunderstood how the events should be processed. Each event corresponds to a specific time step where only one player's score changes. Your code incorrectly treats each event as if it's updating all players' scores, which is why the results are wrong.
+
+To fix this, you need to process each of the `T` events sequentially. For each event:
+1. Update the score of the specified player.
+2. Adjust the count dictionary by removing the old score and adding the new one.
+3. Print the number of unique scores after each update.
+
+Here's how to correct your code:
+- Change the loop to iterate over `range(t)` instead of `range(n)`.
+- For each event, read `A_i` and `B_i`, adjust the player's score, and update the count dictionary accordingly.
+
+This approach ensures that you correctly track the unique scores after each event. Keep up the good work, and let me know if you need further clarification!

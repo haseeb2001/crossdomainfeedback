@@ -1,0 +1,109 @@
+# abc317_c
+Source: https://atcoder.jp/contests/abc317/tasks/abc317_c
+
+
+## Problem Statement
+
+A region has N towns numbered 1 to N, and M roads numbered 1 to M.
+
+The i-th road connects town A_i and town B_i bidirectionally with length C_i.
+
+Find the maximum possible total length of the roads you traverse when starting from a town of your choice and getting to another town without passing through the same town more than once.
+
+
+## Constraints
+
+  - 2 ≤ N ≤ 10
+  - 1 ≤ M ≤ \frac{N(N-1)}{2}
+  - 1 ≤ A_i < B_i ≤ N
+  - The pairs (A_i,B_i) are distinct.
+  - 1≤ C_i ≤ 10^8
+  - All input values are integers.
+
+
+## Input
+
+The input is given from Standard Input in the following format:
+
+```
+N M
+A_1 B_1 C_1
+\vdots
+A_M B_M C_M
+
+```
+
+
+## Output
+
+Print the answer.
+
+
+## Sample Input 1
+
+```
+4 4
+1 2 1
+2 3 10
+1 3 100
+1 4 1000
+
+```
+
+
+## Sample Output 1
+
+```
+1110
+
+```
+
+If you travel as 4\to 1\to 3\to 2, the total length of the roads you traverse is 1110.
+
+
+## Sample Input 2
+
+```
+10 1
+5 9 1
+
+```
+
+
+## Sample Output 2
+
+```
+1
+
+```
+
+There may be a town that is not connected to a road.
+
+
+## Sample Input 3
+
+```
+10 13
+1 2 1
+1 10 1
+2 3 1
+3 4 4
+4 7 2
+4 8 1
+5 8 1
+5 9 3
+6 8 1
+6 9 5
+7 8 1
+7 9 4
+9 10 3
+
+```
+
+
+## Sample Output 3
+
+```
+20
+
+```

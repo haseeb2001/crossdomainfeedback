@@ -1,0 +1,17 @@
+BUG LOCATION: 53-59
+CODE: 
+```java
+		for (int i=n; i>=1; i--) {
+			if (dp[i-1][now - a[i]] == true && now >= a[i]) {
+				now -= a[i];
+				ans.append('H');
+			}
+			else {
+				now -= b[i];
+				ans.append('T');
+			}
+		}
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The backtracking logic assumes that if the 'H' (front) condition is not met, the 'T' (back) condition must be valid, but it fails to verify if `dp[i-1][now - b[i]]` is actually true before subtracting `b[i]`, which can lead to accessing invalid indices or constructing an incorrect path when `a[i]` and `b[i]` are equal or when only one option was valid.
+FIX: Add an explicit check `if (now >= b[i] && dp[i-1][now - b[i]])` in the `else` block (or restructure to an `if-else if` chain) to ensure the chosen path was actually reachable before updating the state.

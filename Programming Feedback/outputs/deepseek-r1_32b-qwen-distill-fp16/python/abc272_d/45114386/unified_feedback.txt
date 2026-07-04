@@ -1,0 +1,9 @@
+Great effort! You're on the right track with using BFS to solve this problem. However, there's a critical issue in how you generate the possible moves (`dir`). Let me explain:
+
+The main bug is in the loop where you calculate `x` and `y`. You're iterating `i` from 0 to M, but for each `i`, you compute `y` as the integer square root of `M - i`. This approach doesn't correctly find all pairs `(x, y)` such that \(x^2 + y^2 = M\). For example, if `M=5`, this method would miss some valid combinations like (1, 2) and (-1, 2), etc.
+
+The conceptual misunderstanding here is assuming that iterating `i` up to `M` will cover all possible values of `x`. However, since both `x` and `y` can be positive or negative, and their squares must sum to `M`, you need a different approach. Instead of looping through `i`, you should loop through possible values of `x` from 0 to \(\sqrt{M}\), compute the corresponding `y^2 = M - x^2\), and check if `y` is an integer.
+
+To fix this, replace the current method of generating directions with a nested loop that iterates over all possible `x` values (both positive and negative) and computes the valid `y` values. This will ensure you capture all possible moves correctly.
+
+Once you generate the correct list of directions, your BFS implementation should work as intended. Keep up the good work!

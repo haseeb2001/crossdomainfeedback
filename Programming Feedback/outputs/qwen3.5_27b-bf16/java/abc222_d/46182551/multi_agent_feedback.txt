@@ -1,0 +1,7 @@
+You have correctly identified the dynamic programming approach and implemented the prefix sum optimization to handle the non-decreasing constraint efficiently, which is the core of this problem.
+
+However, there is a logic error in your inner loop boundaries within lines 23 to 29. Your current loop condition `j < 3000` stops the iteration before reaching the value 3000, effectively ignoring the maximum possible value allowed by the problem constraints. Since the input values can be exactly 3000, your DP table fails to compute the necessary states for this upper bound, leading to an incorrect final count.
+
+The conceptual misunderstanding here involves the difference between array indexing and value ranges. While your array size of 3001 correctly allocates space for indices 0 through 3000, your loop logic prematurely terminates at index 2999. This means that if a valid sequence requires a value of 3000 at any position, your algorithm never calculates or propagates the counts for that specific state, causing the solution to miss valid sequences.
+
+To fix this, simply change the loop condition from `j < 3000` to `j <= 3000`. This small adjustment ensures that your iteration covers the entire valid range of values up to the maximum constraint, allowing the DP table to be fully populated and the final answer to be calculated correctly.

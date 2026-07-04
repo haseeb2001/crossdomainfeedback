@@ -1,0 +1,27 @@
+BUG LOCATION: 23-38
+CODE: 
+```java
+        var d = 0L;
+        var ans = Long.MAX_VALUE;
+        for (int i = 0; i < 2 * N; i++) {
+            var j = i;
+            d = An[j % N];
+            while (true) {
+                if (i % N == (j + 1) % N) {
+                    ans = Math.min(ans, sum - d);
+                    break;
+                }
+                if (An[j % N] == An[(j + 1) % N] || (An[j % N] + 1) == An[(j + 1) % N]) {
+                    d += An[(j + 1) % N];
+                    j++;
+                } else {
+                    ans = Math.min(ans, sum - d);
+                    break;
+                }
+            }
+            i = j;
+        }
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code fails to handle the modular wrap-around condition `(X + 1) % M` correctly, specifically missing the case where the current card is `M-1` and the next card is `0`, and it incorrectly assumes a linear sequence in the sorted array can represent the cyclic chain without checking the modulo condition.
+FIX: Replace the condition `(An[j % N] + 1) == An[(j + 1) % N]` with `((An[j % N] + 1) % M) == An[(j + 1) % N]` to correctly account for the transition from `M-1` to `0`.

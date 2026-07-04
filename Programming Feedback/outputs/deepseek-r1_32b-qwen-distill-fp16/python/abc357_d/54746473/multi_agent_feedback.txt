@@ -1,0 +1,9 @@
+Your approach to solving the problem is creative, and you've made an effort to implement matrix exponentiation for handling large numbers. However, there's a critical issue in your implementation that needs addressing.
+
+The bug lies in how you're calculating the arithmetic sequence sum using matrix exponentiation. Specifically, the function `Arithmetic_Sequence_Sum` incorrectly applies matrix operations to compute the sum of a geometric series. This approach is unnecessary and leads to incorrect results because it doesn't properly handle the modular arithmetic required for large exponents.
+
+The conceptual misunderstanding here is that you're trying to use matrix exponentiation for a problem that can be solved more efficiently with a direct formula. The correct way to calculate the sum of a geometric series modulo 998244353 is by using the formula `(first_term * (pow(common_ratio, N, mod) - 1) // (common_ratio - 1)) % mod`. This formula avoids the complexity and potential errors of matrix operations while providing the correct result.
+
+To fix this issue, you should replace the `Arithmetic_Sequence_Sum` function with a direct implementation of the geometric series sum formula. This change will ensure that your solution is both efficient and accurate for large values of N up to 10^18.
+
+Keep up the good work, and remember that sometimes simpler approaches can be more effective in solving complex problems!

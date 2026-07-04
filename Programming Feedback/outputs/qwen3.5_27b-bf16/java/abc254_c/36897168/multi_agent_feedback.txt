@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of the core strategy by recognizing that the array can be divided into independent groups based on index modulo K, and your use of sorted sets to compare value multisets is an excellent approach.
+
+However, your code contains a logic error in the conditional block starting at line 33 where you branch based on whether N divided by 2 is greater than or equal to K. This condition is unnecessary and incorrect because the problem's operation allows swapping elements at distance K regardless of the total array length, meaning the array is always partitioned into exactly K independent chains based on indices modulo K.
+
+The conceptual misunderstanding here is assuming that the relationship between N and K changes how the elements can be rearranged. In reality, every element at index i can only ever move to positions i, i+K, i+2K, and so on, creating K distinct groups that never interact with each other. Your current logic incorrectly attempts to handle "remaining" elements separately when K is large, which breaks the invariant that every single element belongs to one of the K modulo groups.
+
+To fix this, remove the entire if-else structure that checks N / 2 >= K and replace it with a single unified loop. Always initialize K sets, distribute every element from both the original and sorted arrays into these sets based on their index modulo K, and then verify that the sets match for all K groups. This ensures you correctly validate that every element can reach its sorted position within its specific chain.

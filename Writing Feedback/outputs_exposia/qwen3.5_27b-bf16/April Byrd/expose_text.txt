@@ -1,0 +1,98 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+\title{Holographic AI Assistants in Museums: Simulating Historical Personalties}
+\subtitle{Enhance museum experiences by providing real-time, immersive interactions with historical personalities}
+\author{April Byrd}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2616065}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+"The modern museum has multiple purposes - to curate and preserve, to research, and to reach out to the public. They challenge us and ask us to question our assumptions about the past or the world around us." \cite{kate_williams} This quote by Kate Williams, a renowned British historian, author and television presenter, captures the essence of museums. But espacially the part about reaching out to the public doesn't hold truth nowadays. Since the COVID-19 pandemic, museums worldwide have faced a dramatic decline in visitor numbers, highlighting the need for more engaging and innovative approaches to attract audiences. Despite their efforts to adapt many institutions still rely on traditional methods of interaction, by simply showcasing an object and additional information written on text panels.
+
+While some museums already started using holograms, these typically serve as  representation of objects and animals. Holographic AI assistants, trained to emulate historical personalities and reproduce contextual information, could transform the entire museum experience. These assistants provide new and interactive ways for visitors to engage with them and present information based on their interest. 
+
+\textbf{Research questions}:
+
+\underline{RQ1} How can holographic AI assistants be trained and implemented in museums to enhance the visitor experience?
+\begin{itemize}
+	\item \underline{Sub-RQ1.1} What technical requirements are necessary to model historical personalities in holographic AI assistants, including the use of authentic data sources, large language models and holographic visualization?
+	\item \underline{Sub-RQ1.2} What ethical and data privacy challenges arise from training holographic AI assistants to accurately represent historical personalities in museums?
+	\item \underline{Sub-RQ1.3} How do museum visitors respond to the visual representation and interactivity of holographic AI assistants?
+\end{itemize}
+
+\chapter{Approach}
+
+Digitalization requires museums to implicate new thought provoking and immersive ways to interact with its content. Holographic AI assistants which allow context based communication, might be the solution for enhancing visitor engagement.  They enable dynamic dialogues between visitors and representations of historical personalities, enriching educational experiences and making history more captivating and accessible. Scientific papers already show the use of cutting edge visualization via holograms \cite{bunzl_holograms_2003, caggianese_discovering_2020} with additional gesture control and first attempts at implementing AI in museums by providing heritage chatbots \cite{caggianese_discovering_2020}. This study will analyze the possibility of synergistically combing both holography and AI assistants to enable immersive and historically accurate interactions between museum visitors and virtual personalities.
+
+To understand the need for AI assistants to have a physical presence, especially in museums, it is important to look at how people prefer to engage in deep conversations to gain insights and derive lasting values from them. John Short, Ederyn Williams, and Bruce Christie introduced the social presence theory in 1976 in their book "The Social Psychology of Telecommunications". This theory refers to the perceived presence of the other participant in a conversation. It concludes that different communication media result in varying psychological perceptions of presence \cite{cui_building_2013}. For instance, mediums like videoconferencing offer a higher sense of social presence compared to e-mail. Giving the AI assistant a context-based personality and physical presence could enhance the visitors' perception of it. The holograms might be able to replicate human emotion and behavior leading to more engaging conversations. The social presence theory helps to understand the need for both physical and contextual parts in incorpating AI assistants in such an environment.
+
+The methodology of this work combines qualitative observations, expert interviews, and technological prototype development.
+
+First of all, a literature research will be conducted to identify existing ways of implementing needed functionalities. The focus will be the deployment of holograms in an open space, combing holograms with AI assistants and training large language models in a historical context. Also, it is important to understand the difficulties and capacities of each key objective. This helps both the holographic AI assistant's creator and the user to understand specific needs and challenges of its process and deployment (Sub-RQ1.1).
+
+Additionally, expert interviews will be conducted to gain futher information about the integration requirements and specifically human interactions. Among these experts are individuals who have experience with digital museum exhibits and six PhD students from Technische Universität Darmstadt which specialize in either machine learning and artifical intelligence or computer vision and human-computer interaction. These are equally distributed. The interview will be semi-structured combing open-ended and closed questions. This approach results in more flexibility in responses while still focusing on the specific areas of interest (Sub-RQ1.1 and Sub-RQ1.3).
+
+Next, a small-scale prototype will be developed and evaluated. AI will rely on a pre-trained natural language model and training data will be sourced from publicly available historical papers and articles. The holographic rendering will take place in Unreal Engine, allowing for an adaptation into a physical holographic setup
+\cite{girish_holographic_nodate} (Sub-RQ1.1).
+
+After that, a testing phase is crucial to gain feedback and evaluate the assistant's performance. Testing will take place in a controlled environment like a classroom in university and it will contain five to ten participants who will simulate museum visitors. Each participant has the opportunity to interact with the holographic AI assistant for around ten to fifteen minutes, asking questions within the historical scope and playing different scenarios. The whole scene will be recorded and notes will be taken. The focus will be to evaluate the holographic AI assistant's natural behavior, the acurracy of its answers and its intuitiveness. After this, each participant will be asked to write down new insights they have gained and suggestions for improvement (Sub-RQ1.3).
+
+It is especially important to bring our attention to ethical challenges and the use of faulty datasets that arise with the development and use of holographic AI assistants in museums. The main key that needs to be fullfilled is to guarantee historical accuracy and cultural awareness. This must be adhered to in order to ensure that no false or biased information is conveyed. Moreover, using AI to simulate historical figures raises ethical questions about representing deceased individuals, especially if their views are misrepresented. Furthermore, visitors' privacy must be guaranteed by ensuring that data generated during an interaction is anonymized (Sub-RQ1.2).
+
+Despite these risks, the combination of research interviews, development and user feedback allows for detailed evaluation of the usuage of holographic AI assistants. Both technical and ethical requirements are considered, which is crucial to ensure that the system is not only functional but also culturally and morally responsible. This lays the foundation for future developments in the domain, promoting a responsible and effective integration of AI and holography in museums, enhancing interactive and immersive learning experiences for visitors.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|l|p{10cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan and identifying key objectives \\ 
+1 & 2-3 & Literature Search & Searching for relevant literature in the fields of holographic application and large language models trained in historical contexts \\ 
+1 & 4 & Literature Evaluation & Critical review of literature by evaluating challenges and focusing on ethical and technical limitations \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework (Social Presence Theory) and methodology documentation and approach\\ 
+2 & 7 & Concept Development & Drafting an interview guide with focus on the integration of holography and AI in museums \\ 
+2 & 8 & Initial Interviews & Conducting interviews with experts (individuals with experience in digital exhibits, human-experience interaction and machine learning) to validate theories \\ 
+\hline
+3 & 9 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+3 & 10-11 & Prototype Development & Developing basic version of the holographic AI assistant for future testing and interaction \\ 
+3 & 12 & Prototype Refinement & Buffer and refining prototype based on initial interview questions \\ 
+\hline
+4 & 13 & Scenario Planning & Designing simulation scenarios for participants with focus on user interaction and feedback \\ 
+4 & 14 & Recruitment & Selecting participants for prototype testing \\ 
+4 & 15& Prototype Testing & Conducting testing phase using the prototype to gather feedback on intuitiveness and usability \\ 
+4 & 16 & Data Analysis & Reviewing feedback and test results, focus on missing functionalities and ethical principles \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific and ethical context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading by an uninvolved individual, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}

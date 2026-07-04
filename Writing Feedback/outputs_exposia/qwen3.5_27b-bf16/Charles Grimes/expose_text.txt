@@ -1,0 +1,101 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Effective personalized learning with Large Language Models}
+\subtitle{Improving intent selection of the StratL Algorithm with Artificial Intelligence methods}
+\author{Charles Grimes}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2314406}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Effective tutoring is characterized by the so-called "2 Sigma Problem" \cite{bloom19842}. Bloom found that the average student performs about two standard deviations better when being tutored one-to-one, in contrast to conventional methods. Obviously, pairing each student worldwide with a one-to-one teacher is not feasible. A classroom in public schools normally consists of a teacher and more than 20 students. Creating personalized learning paths for all students is a very difficult task for teachers. Furthermore, learners benefit greatly from feedback on their work \cite{Schartel_2012}. Again, teachers do not have the time to provide feedback on every exercise a student performs.\\
+State-of-the-art large language models (LLMs) can solve questions in several subjects \cite{wang2024largelanguagemodelseducation} and achieve scores similar to those of students on standardized tests \cite{openai2023gpt}. Using them as tutors would offer a solution to the 2 Sigma Problem. However, they are optimized for human preferences \cite{ouyang2022training}, normally fast answers to their queries. This is counterproductive to the object of learning. \\
+For education, LLMs should be adjusted so that they do not give the answer directly, but rather help students find it themselves. The conservative approach to tutoring is called "Direct Instruction" \cite{adams2003direct}. In contrast, Kapur \cite{kapur2008productive} suggests that maximum learning is achieved by Productive Failure (PF). PF describes confronting learners with the problem first, letting them try finding a solution themselves. Only afterwards are they presented with the possible solution.\\
+Implementing PF into a LLM tutor should be the objective. A LLM tutor would be accessible to nearly every student. So it could leverage the positive effects of one-to-one tutoring and offer personalization. Combined with the maximized learning from PF, it would optimize learning to a great extend. Puech \emph{et. al.} attempted to do exactly this and developed "StratL", an algorithm to strategically prompt an LLM \cite{puech2024pedagogicalsteeringlargelanguage}. StratL showed promising results in terms of students producing Representation and Solution Methods (RSMs). It classifies the current state of the student. Based on this classification it chooses a tutor intent from a transition graph. This way, the LLM can give hints personalized for the user. This personalization follows the goal of maximum learning in a PF manner. Still, there is room for improvement, as reports of the field study suggest suboptimal classification at times \cite{puech2024pedagogicalsteeringlargelanguage}. Intent selection is the key to a PF-based LLM-tutor.\\
+In my thesis, I am going to adress the following \underline{research question}:
+
+\textbf{RQ1}: How can the classification of the students state of the StratL algorithm be improved?\\
+\renewcommand{\labelitemi}{}
+\begin{itemize}
+    \item \textbf{RQ1.1}: Can a k-Nearest-Neighbor approach improve the StratL classification algorithm?
+    \item \textbf{RQ1.2}: Can a Decision Tree improve the StratL classification algorithm?
+    \item \textbf{RQ1.3}: Can a fine-tuned LLM improve the StratL classification algorithm?
+\end{itemize} 
+
+\chapter{Approach}
+
+\textbf{State of the Art}\\
+Wang \emph{et. al.} describe the current state of LLMs in education \cite{wang2024largelanguagemodelseducation}. They write about the nearly perfect ability of LLMs to solve questions \cite{openai2023gpt}. Other areas, such as error correction, content generation and giving feedback are very advanced as well. In Knowledge Tracing, there are also active developments being made \cite{wang2024largelanguagemodelseducation}. The application of LLMs as Intelligent Tutoring Systems (ITS) are explored. To my knowledge, there is no further work on the implementation of Productive Failure into LLMs other than the paper on StratL \cite{puech2024pedagogicalsteeringlargelanguage}. \\
+Integrating Artificial Intelligence into education is an objective nearly everyone agrees on. That is always paired with the fear of raising plagiarism. Most work in this area is based on the problem of how to tune LLMs to switch from answering questions to being an effective tutor. Answering questions raises plagiarism concerns, while an effective tutor supports students in finding the answer themselves. 
+
+My work is going to further investigate if the StratL Algorithm \cite{puech2024pedagogicalsteeringlargelanguage} can provide a solution to this. Right now, it successfully makes students produce Representation and Solution Methods (RSMs), which can be seen as a metric for how well it follows the PF approach. However, there are deficits in terms of the classification of the students state. This state is essential, as on its basis the intent of the agent is selected. If students are misunderstood, the agent tries to help them with problems they do not even have. Puech \emph{et. al.} managed to develop an agent that gives answers in a PF manner. If this agent further achieves to classify all its users correctly, it will be the most efficient learning tool.
+
+\textbf{Theoretical Framework}\\
+In order to help students gain maximum knowledge, the concept of Productive Failure plays a key role \cite{kapur2008productive}. The more conservative approach to learning is called "Direct Instruction" \cite{adams2003direct}. In this approach, teachers show students a way to tackle a specific problem, going through every necessary step to find the solution. Afterwards, the students are presented problems of the same type. They are expected to solve them using the same steps they were presented beforehand. \\
+Learning has shown to be more effective when students are not directly presented with the solution. Confronting students with the problem first, without showing them how to solve it is beneficial. Before revealing the possible solution, they try to find their own way. That is known as Productive Failure (PF) \cite{kapur2008productive}. The aim of this approach is not that students find the right way to the solution themselves, but rather that they fail in the first place. This way, learning is maximized when they are presented with the solution afterwards. It is proven to be superior to Direct Instruction in terms of learning effects. \\
+StratL is an algorithm introduced by Puech \emph{et. al.} \cite{puech2024pedagogicalsteeringlargelanguage} that tries to implement PF into a LLM tutor. To what extend the tutor accomplishes this is measured by the number of Representation and Solution Methods (RSM) produced by its student. These RSMs can be seen as partial solutions that the students came up with. They motivate further search for the solution and thereby display participation in PF. Furthermore, a PF score is used for evaluation. This PF score is higher if the students find more crucial reasoning steps themselves, which can be associated with their learning. The algorithm returns a student state, that is further used to prompt a Large Language Model. Previously, the same LLM has been prompted with initial PF instructions that for example prohibit giving the answer directly. \\
+Deciding on the current state of the student is integral to the effectiveness of tutoring. Providing students with hints that asked for a definition does not enhance their learning or worse, makes them lose confidence in the abilities of the tutor. At the moment, there is no Artificial Intelligence being used when it comes to the student state tracing in StratL. When a field study was run, participants reported problems. Particularly, they described that answers of the tutor did not match their query.
+I want to investigate whether it is possible to reach a better classification with machine learning techniques. There is a dataset provided by the developers of StratL. This dataset can be used to evaluate the performance of an altered version in terms of how good it follows PF.
+
+\textbf{Methodology}\\
+In order to improve the StratL algorithm, I will have to acquire the source code first. It is intended to be released as open source, but cannot be accessed right now. My first step is to get in contact with Romain Puech over the code. \\
+The same holds for the dataset. This dataset consists of 20 unique problems that require multiple interactions to be solved. Based on these problems, a tutor with a changed StratL algorithm can be evaluated. For evaluation, the rubrics of RSMs and PF score can be used. Students can be simulated with GPT-4. This quantitative approach can be a foundation for further studies. It is to be noted that both of the scores have to be counted manually, which can be time-intensive. Still, this approach is useful as changes can be made and tested simultaneously. The changes themselves will be made using the Hugging Face and PyTorch frameworks. For \underline{RQ1.1} and \underline{RQ1.2}, I will adjust the hyperparameters. Comparing with the results the simulated student and the dataset problems deliver, they will be adjusted more coarse- or fine-grained. To answer \underline{RQ1.3}, I aim to leverage Low-Rank Adaptation \cite{hu2021lora} in order to fine-tune a LLM. The schedule for finding a good solution is the same as for the other parts, although this will probably take more time. Additionally, the resulting algorithm has to be checked in terms of time. If it manages to classify the students state better, but takes too much time it might be more feasible to use a different approach. Too much time in this context refers to the resulting answer time the whole system needs or the time it needs to fine-tune it.\\
+In order to really address the potential improvements real-world studies have to be done. The classification problems of StratL only became clear with real students in the first place. Ideally, a group of students is recruited that participates in quantitative as well as qualitative studies. Quantitive in a sense that the interactions are evaluated based on the same metrics used with the simulated student interactions. Qualitative here means interviews on overall experience with emphasis on how well they felt understood by the tutor. The qualitative methods should be prioritized, as they more directly address the classification problem. These students can be of any school age, as Productive Failure applies across all domains. 
+
+\textbf{Difficulties}\\
+There are some problems that could occur during the implementation of these ideas. First, there is the obvious obstacle of the missing code. I consider it unlikely as \cite{puech2024pedagogicalsteeringlargelanguage} suggests the author's intent of publishing it. If by the comence of this project, the code is not yet published and I am not able to acquire it, I will have to reverse-engineer it to a possible extend. As Puech \emph{et. al.} describe the algorithm in detail and the used prompts are given, this should be a feasible task. Student State Tracing is the main part anyway. If there was no dataset, I would have to generate problems for myself, guided by the description of two of them in the paper. \\
+The next problem could emerge if I find no students for the study. I still keep good relations with many of my school teachers and work at an elementary school, so I hope to find participants there. As I work as a tutor myself, I could also do the study on my tutor students. \\
+For the qualitative method, there is to be considered that students mistake the answers of the LLM tutor as not fitting to their intent. If you are not familiar with PF or await a quick answer to the question, the answers in PF manner can cause frustration. This frustration could lead them to the conclusion that the tutor wrongly classified them. However, this can be intercepted and a precise questionnaire can bring differentiation.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Organizing source code & getting in contact with StratL developers \\ 
+1 & 2-3 & Code \& Literature review & Searching for more relevant literature, understanding the code \\ 
+1 & 4 & Code \& Literature Evaluation & Writing the background part, describing part that is changed \\ 
+\hline
+2 & 5-8 & Development & developing and tuning the algorithms with the dataset \\ 
+\hline
+3 & 9 & Intermediate Results & track \& write about intermediate results\\
+3 & 10 & Interview Design & Formulating questions for the qualitative study \\ 
+3 & 11 & Recruitment & Contacting schools, acquiring students \\ 
+3 & 12 & Data Collection & Study implementation \\ 
+\hline
+4 & 13 & Study Buffer & more time for studies, first analysis of data\\
+4 & 14 & Quantitative Analysis & Evaluating quantitative results from student study \\ 
+4 & 15-16 & Qualitative Analysis & Evaluating qualitative results from student study \\ 
+\hline
+5 & 17 & Writing Methodology & Explaining the exact implementation and study process \\ 
+5 & 18 & Writing Main Part & Writing about the results obtained, comparison with StratL\\ 
+5 & 19 & Discussion \& Significance & Revising and finalizing the methodology \\ 
+5 & 20 & Revision \& Proofreading & Proofreading \& meeting with supervisor \\ 
+\hline
+6 & 21-24 & Buffer time & buffer time for unforeseen challenges in coding or studies \\ 
+\hline
+\end{tabular}

@@ -1,0 +1,242 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3chttps://sharelatex.tu-darmstadt.de/project/67373a4e9e45bacc974a1250
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage[sorting=none]{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+% Multirow support used to display multiples lines besides one month cell
+\usepackage{multirow}
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Engaging Learning Paths in LLM-Based Personalized Adaptive Tutors}
+\subtitle{Investigating the Impact of Gamification on Student Engagement and Learning Outcomes}
+\author{Michael Anderson}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2791524}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+Student engagement is a crucial factor for achieving positive learning outcomes \cite{GamificationSurvey2} but remains a challenge, even in the emerging field of interactive \textit{Large Language Model (LLM)} based adaptive tutoring systems that offer personalized learning paths \cite{EngagementInITS,StudentModelling}.
+Gamification, with its proven potential to enhance engagement in various educational scenarios \cite{GamificationSurvey2,framework,GamificationEffects}, offers a promising approach to address this challenge \cite{GamificationNeed,GamificationNeed2}.
+
+This work focuses on addressing the challenge of maintaining engagement with \textit{\textbf{LLM}-based \textbf{P}ersonalized \textbf{A}daptive \textbf{T}utors (\textbf{LLM-PAT}s)} for higher education, through gamification. These innovative educational tools leverage interactive LLMs to provide personalized learning paths for students via a chat-based virtual tutoring assistant \cite{GamificationNeed,HomeworkTutor}. LLMs have the potential to assist with complex learning tasks in higher education \cite{LLMHigherEducation}, but they often face challenges, such as hallucinations \cite{hallucination}, bias \cite{llmbias,llmbiasframework} and inadequate personalization to diverse user needs \cite{personalization1,personalization2}, all of which can negatively impact student engagement.
+
+Despite the potential of gamification to enhance student engagement and ultimately improve learning outcomes, its application in LLM-PATs remains underexplored. Previous research has highlighted engagement as a challenge in these systems \cite{StudentModelling} and proposed gamification as a possible strategy for improvement \cite{GamificationNeed}. However, studies on gamification in educational contexts report mixed results, with many scenarios showing insignificant and some even negative outcomes from the use of gamification strategies \cite{framework,GamificationSurvey1}.
+
+Investigating the impact of gamification strategies on engagement with LLM-PATs could result in valuable insights for the design of more engaging and effective educational tools. This work aims to help in understanding how gamification influences engagement and learning outcomes in the context of LLM-PATs for higher education, with the following research question and sub-questions outlining the objectives of this study.
+
+\paragraph{Research Question (RQ)}
+How does the use of gamification strategies influence engagement and learning outcomes among students with diverse user characteristics when using LLM-PATs?
+\begin{itemize}
+    \item \textbf{Sub RQ1:} How are cognitive, emotional, and behavioral engagement (as defined by \cite{framework}) affected by the implementation of gamification elements in LLM-PAT environments for higher education?
+    \item \textbf{Sub RQ2:} How does encouraging university students to learn specific concepts through visual point- and level-based progress tracking influence their learning outcomes in LLM-PAT environments?
+    \item \textbf{Sub RQ3:} How does the use of gamification strategies affect engagement differently among students with distinct user characteristics in LLM-PAT environments for higher education?
+\end{itemize}
+
+
+
+
+\chapter{Approach}
+\paragraph{State of the Art (SOTA)}
+LLM-based \textit{Intelligent Tutoring Systems (ITS)} have demonstrated their potential in diverse educational scenarios by providing personalized and adaptive learning paths, tailored to the learner's current needs \cite{GamificationNeed,HomeworkTutor,KGTutor,edupllp}. However, challenges such as the potential to offload academic work \cite{acceptance}, insincere student responses \cite{StudentModelling} and biases in the training data of LLMs \cite{llmbias,llmbiasframework} can lead to a lack of sustained student engagement with LLM-PATs, which persists as a critical challenge \cite{EngagementInITS,challenges}.
+
+Gamification strategies have been explored as an approach to enhance engagement and learning outcomes in various educational contexts \cite{GamificationSurvey2,GamificationSurvey1,GamificationHigherEdu}. Studies have demonstrated that game elements such as points, badges, or leaderboards can positively influence engagement \cite{framework,interventions}. However, some studies also report negative effects of gamification on learning outcomes \cite{framework,GamificationSurvey1}, suggesting that its overall impact may not be universally positive and requires further investigation, particularly in the context of LLM-PATs.
+
+Although the effects of gamification have been extensively studied in established educational technologies, such as e-learning platforms \cite{GamificationELearning} and educational games \cite{SeriousGames}, its application in ITS and, more specifically, LLM-PATs remains largely unexplored. Only a few recent studies suggest that gamification could enhance the capabilities of LLM-based ITS by sustaining engagement over time \cite{EngagementInITS,interventions}.
+
+This work combines research on gamification and LLM-PATs to investigate their underexplored yet promising intersection. By conducting a controlled user study with students, it examines how specific gamification strategies, particularly points and levels, affect engagement and learning outcomes in the context of LLM-PATs. The findings are expected to provide actionable insights for educators, researchers, and designers, contributing to the development of more engaging and effective systems and advancing research in educational technologies.
+
+\paragraph{Theoretical Framework}
+
+To understand how game elements can influence student engagement in the context of LLM-PATs, we use the framework on gamification for learning \cite{framework}. This framework provides a robust theoretical structure to examine the relationship between gamification strategies (e.g. points, levels, leaderboards, ...) and their effects on engagement, which in turn can impact learning outcomes (e.g. exam scores, knowledge acquisition, ...). It categorizes engagement into three dimensions:
+\begin{itemize}
+    \item \textbf{Behavioral engagement}: Refers to active participation and involvement in learning activities.
+    \item \textbf{Emotional engagement}: Addresses the valence, arousal, and endurance of evoked affective states, such as interest, enjoyment, or boredom.
+    \item \textbf{Cognitive engagement}: Focuses on the learner's psychological investment in learning, including understanding, active reflection, and critical thinking.
+\end{itemize}
+
+This theoretical framework extends the previously discussed potentials of gamification to LLM-PATs, by outlining structured approaches for assessing student engagement.
+
+
+\paragraph{Methodology}
+This work combines a quantitative user study followed by a qualitative interview.
+
+A systematic literature review is conducted to address user characteristics that could confound results, as suggested by the framework, and to better situate this work within the current state of the art.
+
+Students from various departments of the \textit{Technische Universität Darmstadt} are recruited and split into two groups: one executes a learning task with a baseline LLM-PAT without gamification, and the other uses a gamified LLM-PAT with points and levels as gamification strategies. All participants are required to sign a consent form, and all collected data is treated anonymously.
+
+The LLM-PAT system for this work generates a learning path through prompting, similar to \cite{edupllp}, by suggesting the three most suitable concepts to learn next, based on the participant's current knowledge. These concepts, curated by human experts, are assigned point values that get visualized in the gamified LLM-PAT. Progression is visualized through levels which increase as participants accumulate points by learning the chosen concepts.
+
+Participants in both groups complete the same learning task within a controlled environment to minimize external distractions. Participants first complete a short quiz to assess their prior knowledge of the learning topic. 
+After a short introduction to the LLM-PAT, participants independently learn about the topic using the LLM-PAT for a fixed amount of time. Following this learning session, participants retake the quiz to evaluate knowledge acquisition and complete the \textit{Game Experience Questionnaire (GEQ)} \cite{questionnaire}, which evaluates user experiences with gamified systems. The experiment concludes with a semi-structured interview to assess user characteristics that may influence differences in engagement, such as motivation and satisfaction with the LLM-PAT environment (\textbf{Sub RQ3}), while also exploring additional relevant aspects.
+
+The independent variable (IV) is the use of gamification strategies (none, or points and levels). \\
+The dependent variables (DVs) are student engagement, measured across cognitive, emotional, and behavioral dimensions (DV1), and learning outcomes (DV2).
+
+Engagement is assessed across its three dimensions (\textbf{Sub RQ1}): Emotional and cognitive engagement are assessed by mapping the results of the GEQ according to the framework \cite{framework}, while behavioral engagement is assessed using log data (e.g. number, length and types of messages written). \\
+Learning outcomes are assessed using pre- and post-learning quiz score differences and by judging the degree of knowledge acquisition based on summaries of the interactions with the LLM-PAT (\textbf{Sub RQ2}).
+
+The framework highlights moderator variables that challenge result validity by potentially confounding the relationship between IV and DVs: \\
+\textit{User characteristics}, such as gender \cite{gender}, gaming mentalities \cite{GamingMentalities}, or knowledge about LLMs are collected through a questionnaire during recruitment (\textbf{Sub RQ3}). Participants with certain characteristics, particularly advanced experience with LLMs or high gaming frequency, may be excluded to avoid introducing bias. \\
+\textit{Task characteristics}, for instance usability, difficulty \cite{badges} or possibilities to cheat \cite{cheating}, are addressed through pre-testing, which also helps to identify and mitigate practical hurdles such as technical difficulties or logistical constraints. Using a niche learning topic that is approachable and unrelated to the curriculum of the participants further reduces bias. To mitigate the risk of LLM-generated hallucinations, biases, and irrelevant outputs, reference material and rules can be integrated to guide the model's responses \cite{KGTutor}.
+
+The scope is reduced to a short term task, points and levels as gamification strategies, and university students as target audience, to ensure feasibility within a bachelor thesis. One limitation is the reliance on a specific underlying LLM, as using multiple models would require additional experimental groups and increase complexity. Using quantitative metrics offers objective insights, behavioral engagement metrics however may be open to interpretation, and findings may not generalize beyond the chosen target audience and game strategies.
+
+
+\chapter{Schedule}
+
+\bgroup\def\arraystretch{1.2} % increase table padding to improve readability
+\begin{table}[h!]
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month}     & \textbf{Week}                                                    & \textbf{Task}                                                       & \textbf{Description}                                                                                                                                                                                                                                                             \\ \hline
+\multirow{4}{*}{1} & 1                                                                & Planning                                                            & Creation of detailed work plan, coordination with supervisor                                                                                                                                                                                                                     \\ \cline{2-4} 
+                   & 2                                                                & Literature Review                                                   & \begin{tabular}[c]{@{}l@{}}Search, initial analysis and pre-selection of literature about\\ - LLMs, learning paths, education, gamification\\ - Relevant user characteristics for gamification in education\end{tabular}                                                         \\ \cline{2-4} 
+                   & 3                                                                & Literature Evaluation                                               & \begin{tabular}[c]{@{}l@{}}Critical literature review and in-depth analysis\\ Selection of relevant literature\\ Selection of relevant user characteristics\end{tabular}                                                                                                         \\ \cline{2-4} 
+                   & 4                                                                & Theoretical Framework                                               & \begin{tabular}[c]{@{}l@{}}Development of theoretical framework\\ Documentation of methodology and experiment procedure\end{tabular}                                                                                                                                             \\ \hline
+\multirow{3}{*}{2} & 5                                                                & Interview Development                                               & \begin{tabular}[c]{@{}l@{}}Implementation of GEQ \cite{questionnaire} (Sub RQ1)\\ Development of interview questions (Sub RQ3)\end{tabular}                                                                                                                                         \\ \cline{2-4} 
+                   & 6                                                                & Learning Task                                                       & \begin{tabular}[c]{@{}l@{}}Selection of learning task topic with available experts\\ Collection of relevant concepts for the topic\end{tabular}                                                                                                                                  \\ \cline{2-4} 
+                   & \begin{tabular}[c]{@{}c@{}}7\\ 8\end{tabular}                    & Software Core                                                       & \begin{tabular}[c]{@{}l@{}}Implementation of the experiment software core\\ - Communication with LLM API, prompt engineering\\ - Suggestion of next concepts from reference material\\ - Learning summary creation prompt (Sub RQ2)\\ - Logging mechanism (Sub RQ1)\end{tabular} \\ \hline
+\multirow{4}{*}{3} & 9                                                                & UI \& Gamification                                                  & Implementation of UI and gamification strategy in software                                                                                                                                                                                                                       \\ \cline{2-4} 
+                   & \multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}10\\ 11\end{tabular}} & Recruitment                                                         & \begin{tabular}[c]{@{}l@{}}Implementation of recruitment questionnaire (Sub RQ3)\\ Acquisition and selection of suitable participants\end{tabular}                                                                                                                                 \\ \cline{3-4} 
+                   &                                                                  & \begin{tabular}[c]{@{}c@{}}Pre-Testing\\ (in parallel)\end{tabular} & \begin{tabular}[c]{@{}l@{}}Software refinement, validation and prototype finalization\\ Pilot testing and refinement of experiment procedure\end{tabular}                                                                                                                        \\ \cline{2-4} 
+                   & 12                                                               & Data Collection                                                     & Conduct experiments and interviews                                                                                                                                                                                                                                               \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[]
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month}     & \textbf{Week}                                                    & \textbf{Task}                                                       & \textbf{Description}                                                                                                                                                                                                                                                             \\ \hline
+\multirow{3}{*}{4} & 13                                                               & Data Preparation                                                    & Organization, pre-analysis and cleaning of collected data                                                                                                                                                                                                                        \\ \cline{2-4} 
+                   & \begin{tabular}[c]{@{}c@{}}14\\ 15\end{tabular}                  & Quantitative Analysis                                               & \begin{tabular}[c]{@{}l@{}}Analysis of GEQs and log data (Sub RQ1)\\ Analysis of quiz score differences (Sub RQ2)\\ Evaluation and rating of knowledge acquisition (Sub RQ2)\end{tabular}                                                                              \\ \cline{2-4} 
+                   & 16                                                               & Qualitative Analysis                                                & Detailed analysis of the Interviews (Sub RQ3)                                                                                                                                                                                                                                    \\ \hline
+\multirow{4}{*}{5} & 17                                                               & Results                                                             & Writing of the results chapter based on the data                                                                                                                                                                                                                                 \\ \cline{2-4} 
+                   & 18                                                               & Discussion                                                          & Interpretation of results in a scientific context                                                                                                                                                                                                                                \\ \cline{2-4} 
+                   & 19                                                               & Theory \& Methodology                                               & Finalization of theoretical part and methodology                                                                                                                                                                                                                                 \\ \cline{2-4} 
+                   & 20                                                               & Full Revision                                                       & Editing and reviewing all chapters                                                                                                                                                                                                                                               \\ \hline
+\multirow{2}{*}{6} & 21                                                               & Final Editing                                                       & Final proofreading, stylistic and formal adjustments                                                                                                                                                                                                                             \\ \cline{2-4} 
+                   & \begin{tabular}[c]{@{}c@{}}22\\ 23\\ 24\end{tabular}             & Finalization                                                        & \begin{tabular}[c]{@{}l@{}}Addressing final feedback\\ Buffer time for unforeseen delays\\ Printing and final submission\end{tabular}                                                                                                                                            \\ \hline
+\end{tabular}
+\end{table}
+
+
+\egroup
+
+
+\printbibliography
+
+% AI Use Disclosure is required due to faculty guidelines regulating the use of AI tools
+% For more info see https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/infos_dozenten/20240126_KI_Hilfsmittel.de.pdf
+
+\paragraph{AI Use Disclosure}
+This work was independently researched and composed through iterative drafting. GPT-4 was utilized to enhance clarity and readability, by rephrasing the drafted sections. All AI-generated content was carefully reviewed and edited to ensure accuracy and maintain the integrity of the work.
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

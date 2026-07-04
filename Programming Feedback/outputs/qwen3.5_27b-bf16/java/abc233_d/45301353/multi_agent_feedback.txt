@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of the prefix sum technique and correctly identified that a hash map is the right tool for efficiently counting subarray sums. Your approach to precomputing cumulative sums is exactly what is needed to solve this problem within the time limits.
+
+However, there is a critical logic error in your loop where you process the map. Specifically, you are looking for `sum[i] + k` instead of the correct target `sum[i] - k`, and you are overwriting the map values with `1` rather than incrementing the existing count. This causes the algorithm to miss valid pairs and fail to count multiple occurrences of the same prefix sum correctly.
+
+The core misunderstanding lies in the mathematical relationship required for the subarray sum. To find a subarray ending at index `i` with sum `K`, you need a previous prefix sum `S` such that `current_sum - S = K`, which means you must look for `S = current_sum - K`. Additionally, since multiple indices can share the same prefix sum value, your map must store the frequency of each sum, not just a binary flag.
+
+To fix this, change your lookup logic to search for `sum[i] - k` and update your map insertion to increment the count for that key instead of setting it to one. By correcting the subtraction logic and properly tracking frequencies, your solution will accurately count all valid contiguous subsequences.

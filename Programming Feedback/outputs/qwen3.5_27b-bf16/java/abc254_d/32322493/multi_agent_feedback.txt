@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of number theory by correctly identifying that every integer can be reduced to a square-free core to find valid pairs, and your sieve implementation for primes is efficient.
+
+However, there is a critical logic error on line 33 within your binary search condition. The code attempts to detect integer overflow by checking if the product is less than the original counter, but this approach fails because Java's integer arithmetic wraps around silently. When the product exceeds the maximum integer value, it becomes negative or small, triggering your false condition and causing the search to terminate prematurely. This results in missing valid pairs where the product is mathematically correct but overflows the 32-bit integer limit.
+
+The conceptual misunderstanding here is relying on the result of an overflowed calculation to make logical decisions. Instead of trying to detect the overflow after it happens, you must prevent it from occurring in the first place by using a larger data type for the multiplication.
+
+To fix this, remove the overflow check entirely and cast the operands to long before multiplying. Change the condition to simply check if the long product exceeds N. This ensures the calculation remains accurate for all valid inputs up to the problem constraints without triggering false negatives due to data type limitations.

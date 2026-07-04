@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of optimization techniques by correctly identifying that the cost function is convex and implementing a ternary search to find its minimum efficiently. This approach is mathematically sound for continuous variables and shows you understand how to handle large input ranges without brute force.
+
+However, there is a logic error in your final output statement where you round the continuous result directly. The bug occurs because the problem requires the number of operations to be an integer, meaning the gravity value $g$ must also be an integer. Your code treats the optimal gravity as a real number and simply rounds it, which can lead to selecting a suboptimal integer if the true minimum lies closer to a different integer neighbor.
+
+The conceptual misunderstanding here is assuming that rounding the continuous minimum always yields the optimal integer solution. In discrete optimization, the integer minimum might be at the floor or the ceiling of the continuous minimum, and rounding blindly ignores the possibility that one of these neighbors produces a strictly lower total time. You must evaluate the function at both candidate integers to be certain.
+
+To fix this, calculate the total time for both the floor and ceiling of your found optimal gravity value, ensuring neither is less than one, and then print the smaller of the two results. This ensures you are comparing the actual valid integer scenarios rather than relying on a rounded approximation of a continuous variable.

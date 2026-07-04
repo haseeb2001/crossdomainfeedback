@@ -1,0 +1,15 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 2 | MO7: 1
+AP1: 1 | AP2: 2 | AP3: 2 | AP4: 1 | AP5: 1 | AP6: 2 | AP7: 1
+BI1: 1 | BI2: 2
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 0 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 0
+LA1: 2 | LA2: 2
+
+FEEDBACK:
+The proposal demonstrates a strong foundation in the problem space and research question, with clear articulation of the challenges in applying SMPC to healthcare GenAI. The motivation is well-structured, highlighting the importance of data privacy and the limitations of existing solutions. The theoretical framework provides a solid overview of SMPC protocols, and the literature review effectively identifies gaps in current frameworks like MP-SPDZ.
+
+However, there are areas for improvement. The research question could be more sharply defined to better align with the specific contributions of the proposed framework. Additionally, while the methodology section outlines the approach, it lacks detailed explanations of how potential challenges will be addressed and how the framework's performance will be rigorously evaluated against existing solutions.
+
+The proposal would benefit from a clearer target group definition and a more comprehensive discussion of the practical implications of the research. Including specific metrics for evaluating the framework's performance and addressing potential limitations upfront would strengthen the methodology section.
+
+Overall, the proposal shows promise with its focused scope and clear structure. Refining the research question, enhancing the methodology details, and clarifying the target audience will further enhance its academic rigor and feasibility as a Bachelor's thesis.

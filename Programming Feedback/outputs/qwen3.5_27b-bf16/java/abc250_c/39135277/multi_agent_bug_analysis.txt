@@ -1,0 +1,6 @@
+BUG LOCATION: 27-28
+CODE: int next_point = (point != N ? point + 1 : point - 1);
+int next_value = va.get(next_point);
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly swaps the elements in the `po` and `va` arrays using the values `point_value` and `next_value` as indices, whereas the problem requires swapping the balls at the physical positions `point` and `next_point`.
+FIX: Change the swap operations to `Collections.swap(po, point, next_point);` and `Collections.swap(va, point, next_point);` to swap the contents at the calculated positions instead of using the values as indices.

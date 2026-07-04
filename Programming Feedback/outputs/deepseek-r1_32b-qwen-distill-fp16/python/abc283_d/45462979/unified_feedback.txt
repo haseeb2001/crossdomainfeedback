@@ -1,0 +1,11 @@
+Great effort! Let's dive into the issue.
+
+The main problem lies in how you're handling the stack of operations when encountering a closing parenthesis `)`. Specifically, your code removes all elements from the current scope by iterating over `a[-1]` and removing each element from `t`, but this approach is flawed. 
+
+When processing a `)`, you need to remove **all** balls added in the corresponding matching substring (from `j` to `i`). However, your current logic only removes elements from the most recent scope (`a[-1]`), which doesn't account for nested scopes properly. This can lead to incorrect removal of balls that were added in outer scopes.
+
+For example, consider a string like `(a(b)c)`. When processing the closing `)` at position 5, you should remove all balls added from position 2 to 5 (`a`, `b`, and `c`). However, your code would only remove `c` (the most recent scope), leaving `a` and `b` in the box, which is incorrect.
+
+To fix this, you need to track the scopes correctly using a stack. Each time you encounter a `(`, push a new list onto the stack to represent a new scope. When you encounter a `)`, pop the top of the stack (the current scope) and remove all its elements from `t`. This ensures that nested scopes are handled properly.
+
+This change will ensure that when processing a closing parenthesis, all balls added in the corresponding matching substring are removed correctly, preventing duplicates from remaining in the box.

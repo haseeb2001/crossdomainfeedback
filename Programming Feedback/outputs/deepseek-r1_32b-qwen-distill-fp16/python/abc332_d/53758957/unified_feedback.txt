@@ -1,0 +1,9 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're generating permutations for rows and columns separately. By permuting rows and columns independently, you're not accounting for the fact that row swaps affect the entire grid, including the columns you've already permuted. This leads to incorrect state transitions and an overestimation of the minimum operations required.
+
+The conceptual misunderstanding here is that row and column permutations are interdependent. Swapping rows changes the relative positions of elements in a way that affects subsequent column swaps, and vice versa. Your current approach treats them as independent steps, which isn't valid for this problem.
+
+To fix this, you need to consider all possible sequences of row and column swaps together, rather than separately. This means generating permutations for both rows and columns simultaneously and checking each combination to see if it transforms A into B. While this increases the computational complexity, given the small constraints (H, W ≤ 5), it's feasible.
+
+Additionally, your current method uses sorting to compare grids, which doesn't account for the exact positions of elements after permutations. Instead, you should directly compare the transformed grid with B after each permutation sequence.
+
+By addressing these issues, you can ensure that all possible transformations are considered accurately, leading to the correct minimum number of operations or determining if it's impossible.

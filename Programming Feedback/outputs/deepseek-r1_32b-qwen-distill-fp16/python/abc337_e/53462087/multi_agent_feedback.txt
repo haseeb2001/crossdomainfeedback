@@ -1,0 +1,17 @@
+Your approach to solving the problem is creative, and you correctly identified that a binary representation could be used to determine which friends receive which bottles. However, there's a critical issue in how the binary digits are being mapped to the friends.
+
+The bug lies in lines 35-40 of your code. The logic error occurs because you're using the binary representation of the bottle index (i) instead of the bottle number itself. This misalignment causes an incorrect distribution pattern, leading to an inaccurate mapping between the bottles and their corresponding friends. As a result, the binary string returned by the judge doesn't correctly identify the spoiled bottle.
+
+The conceptual misunderstanding here is that each bottle should be assigned to friends based on its own unique identifier (its number), not its index in the list of bottles. By using the bottle's number instead of its index, you ensure that each bottle is mapped to the correct set of friends according to its binary representation.
+
+To fix this issue, modify the loop so that it uses the bottle number (i+1) instead of the index (i). This way, each bottle will be correctly assigned to friends based on its own unique identifier. The corrected code should look like this:
+
+```python
+for i in range(N):
+    num = i + 1
+    for j in range(M):
+        if (num >> j) & 1:
+            A[j].append(num)
+```
+
+This change ensures that each bottle is mapped to the correct friends, allowing the binary result from the judge to accurately identify the spoiled bottle. Keep up the good work, and remember to carefully review how you're mapping indices and values in future problems!

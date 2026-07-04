@@ -1,0 +1,20 @@
+The primary bug in the student's code is related to how the indices are handled when using `bisect_left`. The code incorrectly calculates the `left_index` by passing a range instead of the array, which leads to incorrect results.
+
+**BUG LOCATION:** Line where `left_index = bisect.bisect_left(range(i+1, N), 10**8, key=lambda x:A[i] + A[x])`
+
+**CODE:**
+```python
+left_index = bisect.bisect_left(range(i+1, N), 10**8, key=lambda x:A[i] + A[x])
+```
+
+**ERROR TYPE:** Logic Error
+
+**ROOT CAUSE:** The `bisect_left` function is being used incorrectly. It expects an array to search in, but the student passed a range object instead of the sorted list `A`. This results in incorrect index calculations.
+
+**FIX:** Replace `range(i+1, N)` with `A[i+1:]` and adjust the key function accordingly to correctly find the first element where `A[i] + A[j] >= 10^8`.
+
+```python
+left_index = bisect.bisect_left(A[i+1:], (MOD - A[i]) % MOD)
+```
+
+This change ensures that we are searching within the correct portion of the array and using the right condition to find the split point.

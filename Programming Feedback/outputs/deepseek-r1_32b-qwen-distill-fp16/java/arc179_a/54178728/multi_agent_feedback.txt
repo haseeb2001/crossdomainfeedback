@@ -1,0 +1,9 @@
+Your approach shows a good understanding of sorting and cumulative sums, which is a solid foundation for solving this problem. However, there's a critical flaw in how you handle the case when K is negative.
+
+The bug lies in lines 14-23 of your code. When K is negative, you sort the array in descending order and then check if the total sum is non-negative. This logic is incorrect because it doesn't ensure that all cumulative sums less than K appear before those not less than K. For example, even if the total sum is non-negative, some intermediate cumulative sums might still violate the condition.
+
+The conceptual misunderstanding here is that simply sorting in descending order and checking the total sum isn't sufficient to guarantee a valid sequence. The problem requires that every cumulative sum less than K must come before any cumulative sum that's not less than K. This means you need to carefully construct the sequence such that all elements contributing to sums below K are placed first, followed by those that push the sum above or equal to K.
+
+To fix this, instead of relying on sorting alone, you should compute the cumulative sums after rearrangement and verify that they meet the condition. One effective approach is to separate the elements into two groups: those that keep the cumulative sum below K and those that bring it to or above K. Then, arrange these groups appropriately while ensuring the overall sequence satisfies the problem's constraints.
+
+Keep up the good work, and remember to always validate your assumptions with test cases!

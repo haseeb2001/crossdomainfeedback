@@ -1,0 +1,15 @@
+The primary bug in the student's code is related to how the direction vectors are generated. The current approach only considers pairs where one component is zero or positive, but it fails to account for all possible combinations of x and y that satisfy \(x^2 + y^2 = M\). This results in missing some valid moves, leading to incorrect distances being calculated.
+
+**BUG LOCATION: Lines 13-16**
+```
+for i in range(M+1):
+    x,y = i,int((M-i)**0.5)
+    if x**2 + y**2 == M:
+        dir.append([x,y])
+        dir.append([-x,y])
+        dir.append([x,-y])
+        dir.append([-x,-y])
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The loop only iterates over `i` from 0 to \(M\), which misses some valid direction vectors where both x and y are non-zero and satisfy the equation.
+**FIX:** Generate all possible pairs (dx, dy) such that \(dx^2 + dy^2 = M\) by iterating through all possible values of dx and computing dy accordingly.

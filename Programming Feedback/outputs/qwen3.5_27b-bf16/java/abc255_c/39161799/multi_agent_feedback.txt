@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of algorithmic optimization by correctly normalizing the arithmetic progression and using binary search to efficiently locate the nearest term within the sequence.
+
+However, there is a logic error in your boundary handling for the case where the target value X is greater than the largest term in the sequence. Specifically, in the second conditional block, you calculated the difference as the last term minus X, which results in a negative number when X is larger. Since the problem requires the minimum number of operations, the result must always be a non-negative absolute distance.
+
+This mistake stems from a misunderstanding of the distance formula when the target lies to the right of the sequence. When X is greater than the maximum value, the distance is simply X minus that maximum value, not the reverse. Your current code fails to account for the sign of the difference in this specific scenario, leading to incorrect negative outputs for valid inputs.
+
+To fix this, you should change the calculation in that specific block to subtract the last term from X instead. Alternatively, you can wrap the entire subtraction in an absolute value function to ensure the result is always positive regardless of the order. This small adjustment will ensure your solution correctly handles all edge cases where X falls outside the range of the generated numbers.

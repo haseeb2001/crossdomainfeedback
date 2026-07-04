@@ -1,0 +1,9 @@
+Great effort! You're tackling a challenging problem, and your approach using a segment tree is promising. However, there's a critical issue in how you're handling the range queries and updates.
+
+The main bug lies in how you're updating the segment tree. Specifically, when you call `seg.update(A[i], t+1)`, you're directly updating the value at position `A[i]` to be `t+1`. This is incorrect because the segment tree should store the maximum length of subsequences ending with each possible value up to that point. Instead, you should update the value at `A[i]` to be the maximum between its current value and `t+1`.
+
+This mistake arises from a misunderstanding of how dynamic programming (DP) works in this context. The segment tree is meant to keep track of the best possible subsequence length for each value as you process the array. By directly setting `A[i]` to `t+1`, you're potentially overwriting previous maximum values that could have been larger than `t+1`.
+
+To fix this, modify the update step to compare the current value at `A[i]` with `t+1` and store the maximum of the two. This ensures that the segment tree always holds the optimal subsequence length for each value.
+
+This adjustment will correctly propagate the best possible lengths through the segment tree, allowing you to compute the correct maximum subsequence length. Keep up the good work!

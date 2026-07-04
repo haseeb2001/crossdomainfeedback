@@ -1,0 +1,5 @@
+BUG LOCATION: 43
+CODE: for(int i=0;i<n-i;i++){
+ERROR TYPE: Logic Error
+ROOT CAUSE: The loop condition `i < n - i` incorrectly limits the iteration count to roughly half of N (specifically `i < N/2`), causing the code to skip checking the adjacency condition for the second half of the string sequence.
+FIX: Change the loop condition to `i < n - 1` to ensure all adjacent pairs from index 0 to N-2 are checked.

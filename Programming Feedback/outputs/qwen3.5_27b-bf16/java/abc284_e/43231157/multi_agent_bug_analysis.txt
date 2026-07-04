@@ -1,0 +1,5 @@
+BUG LOCATION: 33
+CODE: pw.println(Math.min(MAX,ans));
+ERROR TYPE: Logic Error
+ROOT CAUSE: The problem requires printing the minimum of the count and 10^6, but the code uses a constant MAX of 10^7 (1e7) for the comparison.
+FIX: Change the constant MAX to 1000000 (1e6) or replace MAX with 1000000 in the print statement.

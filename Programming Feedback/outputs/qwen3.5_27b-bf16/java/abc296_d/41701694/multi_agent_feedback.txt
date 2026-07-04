@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of the core algorithm by efficiently iterating through potential factors up to the square root of M, which is the correct approach for handling the large constraints.
+
+However, there is a logic error in your early termination check at lines 43-44. Your current condition attempts to verify if the smallest required factor exceeds N, but this calculation is flawed and does not accurately represent the problem's limits. Specifically, it fails to correctly identify cases where M is simply too large to be formed by any pair of numbers up to N.
+
+The conceptual misunderstanding lies in how you determine impossibility. The only scenario where no solution exists is when the target value M is strictly greater than the maximum possible product, which is N multiplied by N. Your current formula incorrectly flags some valid cases as impossible or misses the true boundary condition, leading to incorrect outputs for certain inputs.
+
+To fix this, replace your complex division check with a direct comparison: if M is greater than N times N, print -1 immediately. This simple change ensures you only reject cases where the target is mathematically unreachable, allowing your main loop to correctly find the smallest valid product for all other scenarios.

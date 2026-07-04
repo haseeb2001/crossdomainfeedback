@@ -1,0 +1,107 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Generative AI in Healthcare: A Promising Yet Imperfect Tool for Medical Diagnostics}
+\subtitle{How reliable is generative AI in terms of improving the accuracy and efficiency of medical diagnosis?}
+\author{Jaime Horn}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2466260}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+There are several cases where diagnostic errors in healthcare, such as pneumonia, cancer, heart failure, which led to death and disabilities. They are considered as the "most dangerous of medical mistakes" (Tehrani, 2013), contributing not only to adverse health outcomes but also to a decline in patients' trust in their physicians \cite{suzuki_association_2022}. Additionally, diagnostic errors were the leading type of malpractice claim, constituting 28.6\% of all claims analyzed \cite{tehrani_25-year_2013}.
+
+Traditional approaches to addressing this problem rely on extensive data collection and analysis, processes that are often time-consuming and prone to redundancy. Achieving perfect diagnoses remains a challenge \cite{balogh_overview_2015}. As a result, more research has to be conducted to prevent even more patients from losing their lives. 
+
+Generative AI offers a promising solution by leveraging neural networks to identify patterns and structures within existing data, generating new insights that can enhance diagnostic processes. This technology has the potential to significantly improve both the accuracy and efficiency of medical diagnoses. By automating data analysis, generative AI can streamline the diagnostic process, reducing the time required and enabling healthcare professionals to focus more on patient care. 
+
+\underline{RQ1}\\
+How reliable is generative AI in terms of enhancing the accuracy and efficiency of medical diagnosis?
+
+\underline{Sub-RQ 1.1}\\
+Which medical specialties benefit the most from generative AI models, and what factors contribute to this performance?\\
+\underline{Sub-RQ 1.2}\\
+How does the diagnostic accuracy of generative AI models compare to that of human physicians in current clinical settings?\\
+\underline{Sub-RQ 1.3}\\
+What limitations and biases are inherent in generative AI models used for medical diagnosis, and how do these affect their reliability? 
+
+\chapter{Approach}
+Generative AI has demonstrated significant potential in generating synthetic patient data \cite{article}, allowing medical professionals and researchers to focus on more complex and high-value activities. Techniques such as Generative Adversarial Networks (GANs) are highly effective in synthesizing diverse data types, improving image quality, and facilitating easier disease detection. GAN is a deep learning architecture, which trains two neural networks to compete against each other to generate more authentic new data from a given training dataset. These advancements contribute to the overarching goal of enhancing diagnostic accuracy and efficiency. 
+
+For instance, the use of synthetic data for augmenting medical image datasets has demonstrated significant performance improvements in scenarios with limited data availability. A study on liver lesion classification reported an approximately 7\% improvement in diagnostic accuracy using synthetic augmentation compared to classic augmentation techniques \cite{frid-adar_gan-based_2018}. This advancement is especially critical as the "cost of healthcare will likely rise over the years" \cite{russo_impact_2022} as the "healthcare is highly labor-intensive" \cite{russo_impact_2022} and increasing patient loads.
+
+However, challenges remain. One major issue is the risk of inaccurate medical diagnosis caused by poor or biased training data \cite{chen_generative_2024}. For example, generative AI models trained on datasets lacking diversity may under-perform in real-world scenarios, potentially exacerbating healthcare inequalities. Ensuring the quality and representativeness of training data is, therefore, critical to avoid such pitfalls.
+
+This research aims to explore how generative AI can improve diagnostic accuracy and efficiency by examining its current capabilities, limitations, and practical applications in clinical settings. Unlike existing studies, which predominantly focus on technical capabilities, this research emphasizes patient engagement and personalization. These aspects are crucial for improving adherence to treatment plans and fostering trust in AI-assisted healthcare systems. 
+
+To understand the potential of generative AI in medical diagnostics, it is necessary to comprehend the foundational concepts that underpin this technology. One of the most crucial concepts is machine learning, a technology that provides insights into structures and patterns within large datasets. Machine learning algorithms create predictive models by learning from existing data, enabling them to forecast outcomes and behaviors based on new inputs \cite{rebala_machine_2019}.
+
+Traditional diagnostic processes differ significantly from those employed with generative AI. Traditional diagnostic processes involve " a complex, patient-centered, collaborative activity that involves information gathering and clinical reasoning with the goal of determining a patient's health problem" \cite{balogh_diagnostic_2015}. In  contrast, "AI algorithms are capable of processing vast amounts of data expeditiously" \cite{article}.
+
+By integrating generative AI technologies with the expertise of healthcare professionals, medical diagnosis can benefit significantly. Generative AI has the potential to accelerate the diagnostic process by analyzing vast amounts of medical data, identifying patterns, and generating insights that may not be immediately apparent to human clinicians. This synergy allows healthcare providers to make more informed decisions, ultimately leading to faster and more accurate diagnoses.
+
+In this study, the sub-research questions (RQs) will be addressed through a combination of qualitative interviews and quantitative analysis. This mixed-method approach ensures a comprehensive understanding of generative AI's role in healthcare. 
+
+The research will involve interviews with ten participants. Six physicians who actively work with generative AI models in hospitals and four doctoral candidates specializing in machine learning. These participants were selected to provide diverse perspectives on the practical applications and technical aspects of generative AI.
+
+The first phase of data collection will focus on qualitative interviews with doctors who use generative AI in their daily clinical practice. These interviews will explore their experiences with the technology, offering insights into the extent to which generative AI is integrated into real-world medical workflows. Additionally, the interviews will examine doctors' perceptions of AI-generated responses and their views on whether they might rely solely on AI for diagnostic purposes in the future. This phase aims to provide a detailed understanding of the practical applications and limitations of generative AI in clinical settings. (RQ 1.2) 
+
+Using a mixed-method approach, quantitative data will be collected from existing resources, such as datasets and prior studies, along with insights from interviews with physicians. This data will be analyzed to evaluate whether there are specific fields in which generative AI demonstrates higher accuracy or efficiency. By identifying trends and performance patterns across various specialties, the analysis will highlight areas where generative AI excels and those that require further optimization. (RQ 1.1)
+
+To investigate the limitations and biases inherent in generative AI, an extensive experiment will be conducted. This will involve processing sample medical data through generative AI models to assess their performance in different specialties. The findings will help identify the factors contributing to the models' strengths and weaknesses, providing deeper insights related to RQ 1.1, which explores why the model performs best in certain medical specialties. (RQ 1.3)
+
+As generative AI becomes increasingly integrated into medical decision-making, it brings risks such as over-reliance on AI outputs without sufficient human oversight. To mitigate this, human involvement will remain integral to the diagnostic process. Additionally, ensuring that data is not biased and of high quality is critical. To achieve this, cross-validation techniques will be employed to verify data quality and reliability, ensuring accurate medical diagnosis. 
+
+By leveraging the extensive research involved in the analysis and the professional expertise of participants, a qualitative assessment will be conducted to provide a thorough evaluation of generative AI's role in healthcare.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{10cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination with supervisor\\ 
+1 & 2-3 & Literature Review & Searching for relevant literature, initial analysis regarding generative AI, risks, limitations, challenges, etc. \\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework and methodology \\ 
+2 & 7 & Interview prep & Drafting an interview + prepare questions\\ 
+2 & 8 & Scenario Planning & experiments: Gather data from existing resources (datasets, prior studies) \\ 
+\hline
+3 & 9-10 & Recruitment & Selecting and acquiring participants (RQ 1.1 + RQ 1.2)\\ 
+3 & 11 & Data Collection & Conducting interviews (RQ1.1 + RQ 1.2) or experiments (RQ 1.3) \\ 
+3 & 12 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & Evaluate interviews \\ 
+4 & 15-16 & Quantitative Analysis & Evaluate experiment results \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on interview and experiments conducted \\ 
+5 & 18 & Discussion & Interpretation of experiment + interview data in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing methodology section\\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters, make sure to ask for a second read over thesis \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, final submission \\ 
+\hline
+\end{tabular}

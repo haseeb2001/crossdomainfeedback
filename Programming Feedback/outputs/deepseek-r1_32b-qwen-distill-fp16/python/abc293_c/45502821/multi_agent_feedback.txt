@@ -1,0 +1,7 @@
+Your approach to generating all possible paths using permutations is a good start. However, there's a critical issue in how you're tracking visited cells.
+
+The bug is in the way you're checking for duplicates. You're storing coordinates in the `visited` set and comparing them, but the problem requires ensuring that the values on the path are unique. This means you should be tracking the values from the grid, not their positions.
+
+Conceptually, you misunderstood what needs to be checked for uniqueness. The problem isn't about visiting the same cell twice (which is impossible in this movement pattern), but rather about encountering the same value more than once along the path.
+
+To fix this, change `visited` to store the values from `field` instead of coordinates. For each step, check if the current cell's value is already in `visited`. If it is, mark the path as invalid and break out of the loop. Update the code accordingly to track values instead of positions.

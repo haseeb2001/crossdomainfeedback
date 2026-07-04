@@ -1,0 +1,11 @@
+Great effort! You're on the right track with using a Union-Find (Disjoint Set Union) data structure to solve this problem. However, there's a critical issue in your code that needs fixing.
+
+The main problem lies in how you're handling the indices for the `black` array and the Union-Find operations. Specifically, the way you're calculating the index using `2002*X + Y` is incorrect because it doesn't properly map the 2D grid to a 1D array. This leads to overlapping or incorrect indices, causing some cells to be incorrectly grouped together or not at all.
+
+The conceptual misunderstanding here is that the formula `2002*X + Y` does not account for the fact that both X and Y can range from -1001 to 1001 (after shifting by 1001). This results in an incorrect mapping, where different cells might end up with the same index or indices go out of bounds. For example, if X is large, `2002*X` could exceed the size of your array, leading to unexpected behavior.
+
+To fix this, you should use a unique and correct way to map each (X, Y) pair to an index in the 1D array. A better approach would be to calculate the index as `(X + 1001) * 2003 + (Y + 1001)`, which ensures that all valid X and Y values are mapped correctly without overlap or out-of-bounds issues.
+
+Additionally, you should initialize the `black` array with a size large enough to accommodate all possible indices. Using `(2*1001 + 1)^2 = 4012049` as the size would be more appropriate since X and Y can range from -1001 to 1001 after shifting.
+
+By addressing these issues, your code should correctly identify connected components in the hexagonal grid. Keep up the good work!

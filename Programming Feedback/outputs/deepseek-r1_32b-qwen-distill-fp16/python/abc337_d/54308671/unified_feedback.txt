@@ -1,0 +1,9 @@
+Great effort! You're on the right track, but there's a critical issue in your approach. The main problem lies in how you handle the sliding window for both rows and columns. Specifically, when checking for consecutive cells, you're not correctly resetting or reinitializing the `chk` array between row-wise and column-wise checks.
+
+In your code, after processing all rows, you reuse the same `chk` array for columns without resetting it. This leads to incorrect counts because the values from the previous row operations carry over into the column checks. For example, if a row had some `.`, those counts might still be present when you start checking columns, causing your calculations to be off.
+
+Another issue is that you're not properly handling cases where `H < K` or `W < K`. In such cases, certain directions (horizontal or vertical) are impossible, but your code doesn't skip them correctly. For instance, if `H < K`, there can't be any vertical sequences of length `K`, so you should avoid processing columns in that case.
+
+To fix this, you need to separate the row-wise and column-wise checks into distinct loops with their own `chk` arrays. Additionally, ensure that you only process rows when `W >= K` and columns when `H >= K`. This way, each direction is handled independently without interference from previous calculations.
+
+By addressing these issues, your code will correctly compute the minimum operations required for both horizontal and vertical sequences separately, leading to the correct answer. Keep up the good work!

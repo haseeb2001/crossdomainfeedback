@@ -1,0 +1,198 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{An Ethical Dilemma: AI Models Facing Restrictions in MDD Diagnosis}
+\subtitle{The influence of varying levels of ethical restriction policies on AI models' accuracy in diagnosing major depressive disorder.}
+\author{Jennifer Olsen}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2947705}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+%-What makes your work interesting? The why!-
+% \textbf{Hook} - Catch the reader's interest by setting an entry point, for example:
+% \begin{itemize}
+  %  \item \textit{Concrete} - Quote, Example, or Event from a broader discussion, debate, problems, or concerns (e.g., societal, academic, political)
+   % \item \textit{Helpful} - Information or tips that provide value or assistance to the audience, making them want to learn more.
+   % \item \textit{Convincing} - A statement or fact that persuades the audience by presenting a compelling argument or evidence.
+    % \item \textit{Shocking} - Revealing an unexpected result or discovery in research that challenges existing beliefs.
+   % \item \textit{Personal} - Providing a personal narrative about a scientist's journey or a real-world application of their work.
+   % \item \textit{Understandable} - Connecting complex scientific concepts to everyday experiences or common knowledge.
+%\end{itemize}
+ \ Major Depressive Disorder (MDD) is not just a state of fleeting sadness, rather, it is a pervasive and life-altering condition that disrupts daily functioning, relationships, and the very essence of one’s identity. An estimated 5\% of adults suffer from major depression disorder. MDD can manifest itself through a variety of symptoms, including  persistent sadness, loss of interest in activities, changes in sleep patterns like insomnia or excessive sleeping, decreased energy, feeling tired or "slowed down" almost everyday. In addition to these symptoms the studies has shown that mental health disorders, especially the major depressive disorder is one of the main causes of suicide \cite{suicidemdd}. According to World Health Organization more than 700.000 lives were lost through suicide globally in 2019, making it the fourth leading cause of death among 15 - 29 year olds \cite{WHO-Suicide}. Therefore, the extraordinarily high and over time growing prevalence of MDD is a concerning public health problem. 
+ %\textbf{Anker} - Stage the problem and prepare ground for approach within \underline{limited space}:
+% \begin{itemize}
+  %  \item In what \textit{discipline}, \textit{field} or \textit{domain} is the problem situated?
+   % \item How was it \textit{dealt with} the problem \textit{so far}?
+    %\item Which \textit{relevance} has the problem in current academic research or discussion?
+    %\item What \textit{deficits} and %\textit{points of criticism} can be found in existing literature?
+% \end{itemize}
+
+\ Luckily, Generative AI models, especially 
+ the Large Language Models
+ have proven themselves useful in assisting mental health professionals by detecting the symptoms of mental health problems \cite{LLM-Mental}. It has been shown that, LLMs can enhance mental health care with their ability to analyze and generate huge volumes of textual information \cite{hua2024largelanguagemodelsmental}.
+ However, despite their potential, these models are often restricted by ethical filtering rules which filter out some inputs or responses involving sensitive topics, like suicidal thoughts and indications of physical violence. An existing research has shown that LLM models presented lower performance in detecting MDD relative to detecting some other mental diseases such as schizophrenia, autistic spectrum disorder and attention-deficit hyperactivity disorder \cite{LLM-Mental}.
+This study discusses that one possible explanation to this contrasting success rates of symptom identification might be the high prevalence of MDD or the media filter rules of these models. There is also another study that might support the latter assumption, reporting that human reviewers perform better in terms of identifying suicidal ideation compared to AI models \cite{suicidality}.
+
+%\textbf{Teaser} - Identify the gap and position your research
+
+%\textbf{Research Questions} - What should be found out (concrete, precise, limited)?
+%\begin{itemize}
+ %   \item Break down main question into sub questions (Each sub RQ must contribute to main RQ!)
+  %  \item Pay attention to the terminology (if not defined in literature → provide definition)
+   % \item Set clear boundaries (What is absolute necessary for the study?)
+% \end{itemize}
+
+\ Current study focuses on the impact of filtering rules on Generative AI models' capability to diagnose MDD accurately. It is aimed to leverage the efficacy of these models by examining how these restrictions influence the ability to detect critical symptoms, enabling Generative AI models to diagnose the MDD more accurately and create better treatment plans by answering the research questions below: 
+\begin{itemize}
+    \item How do filtering rules in Generative AI models affect the detection and reporting of MDD symptoms?
+    \item How can filtering policies be adjusted to improve MDD diagnosis while maintaining ethical safeguards?
+\end{itemize}
+
+\chapter{Approach}
+
+% How do you want to tackle the problem?
+
+\textbf{SOTA} % - State of the art in existing relevant work
+
+% \textit{Position your RQs against existing research and clearly outline your contribution to existing work}
+
+\ Generative AI has demonstrated its potential to support mental health research by identifying language patterns in social media posts and electronic health records. These advancements have shown promise in early detection of mental health conditions. However, studies indicate that AI systems underperform in identifying Major Depressive Disorder (MDD) compared to other conditions. This may stem from the complex and nuanced nature of MDD symptoms, which often overlap with other mental health conditions. Additionally, filtering rules designed to block sensitive content, such as mentions of suicidal ideation or hopelessness, might inadvertently hinder the accurate identification of MDD patterns. To fully understand the extent of this limitation, further research is needed using AI models that are less constrained by such ethical filtering rules
+\cite{hua2024largelanguagemodelsmental} 
+\cite{suicidality}.
+ In order to determine how these filtering rules impact the current mental health research, another research has to be done using models which apply less strict filtering policies.
+ 
+
+%\begin{itemize}
+ %   \item Refer to existing work in the thematically closer research area
+  %  \item Point out research deficits and points of criticism
+   % \item Combine (potentially unrelated) different traditions of addressing the issue and relevance
+% \end{itemize}
+
+\textbf{Theoretical Framework} % - Theories and concepts you will use
+
+% \textit{Theoretical framework connect your work and your thinking 
+%to existing knowledge}
+
+%\begin{itemize}
+ %   \item Introduce a theory that you use (if it is a new theory, do it more properly)
+  %  \item Explain concepts and definitions from that theory relevant to your topic
+   % \item Describe the need for certain approaches or concepts, contribution to understanding the RQs
+% \end{itemize}
+
+% \underline{Note:} Theories do not need to follow SOTA but should be related to it
+\ Current research is designed based on health communication theory and computational ethics, aiming to investigate how filtering policies impact language models' accuracy in diagnosing MDD symptoms.
+
+\ Health communication theory highlights the significance of precise language interpretation in healthcare, since it has a major effect on both diagnostic and therapeutic outcomes \cite{communication-health}. Because it has nuanced and subjective symptoms, generative AI models must notice the subtle linguistic patterns specifically in the context of MDD. However, filtering rules, designed to block sensitive content, may disrupt this process, potentially leading to exclusion of several diagnostic criteria. 
+
+\ Computational ethics focuses on balancing harm prevention with system performance \cite{Binns}. Although filtering mechanisms are crucial for ethical safeguards, they often block discussions of suicidal ideation and hopelessness, which are critical indicators of MDD. Especially in contexts requiring sensitive analysis of language, this compromise between safety and precision may decrease the success rates of MDD symptom detection of AI's.
+
+\ Together, these theories underscore the need for adaptive filtering approaches that maintain ethical safeguards while enabling accurate detection of MDD symptoms, directly informing the research questions on improving AI-assisted mental health diagnostics.
+
+ 
+
+\textbf{Methodology} % - How will you answer the RQ(s)?
+
+%Select the method you will use: 
+%\begin{itemize}
+ %   \item Quantitative Methods (e.g., Surveys, Experiments, ...)
+  %  \item Qualitative Methods (e.g., Interviews, Case studies, ...)
+   % \item Source Research (i.e., identifying, analyzing, and evaluating existing literature or data
+   % \item Mixed Methods (i.e., combination of different methods)
+ %   \item ...
+%\end{itemize}
+
+%And describe usage in more detail:
+% \begin{itemize}
+  %  \item Target population (Define the group or subjects you intend to study or collect data from)
+   % \item Data source (Availability of appropriate materials and data, e.g., pre-existing empirical studies, interviews, or primary documents)
+   % \item Declarations of intent and agreements (e.g., with archives, laboratories, cooperation partners)
+   % \item Address potential difficulties (issues that could arise) (e.g., ethical concerns, data access issues, unforeseen technical difficulties)
+    % \item Possibilities/Limitations of certain methods (e.g., analytic and pragmatic limitations)
+    % \item Explain the relevance and further thematic delimitation
+    % \item Explain how they allow you to access certain dimensions of key concepts/issues
+   % \item Describe connections to similar/different approaches
+    % \item Explain relationships among the different variables you identify in the problem
+    % \item Details on the practical realization of the method (e.g., input/output documents, software used, number of people you are planning to include, i.e., not only target population but also helpers)
+    % \item Clarify the epistemic goals of the research (i.e., what knowledge or understanding the study aims to produce)
+    %\item If you are building on previous w ork, present the current state of preparation and highlight the most important results so far.  
+% \end{itemize}
+\ This research employs a mixed-methods approach, integrating quantitative experiments with extensive literature analysis.
+
+\ A comprehensive review of existing research and empirical data in this area will be carried on. Studies exploring the impact of AI filtering on mental health diagnostics will be examined to identify key patterns and knowledge gaps.
+
+\ Based on the findings from the literature, experimental designs will be developed to assess the diagnostic accuracy of models with different degrees of filtering. This process will be supported by the reexamination of already existing datasets by using alternative models with fewer sensitive content limitations.
+
+\ For confirmation of the findings, collaborations will be formed with either psychology researchers or healthcare institutions from which anonymized patient reports will be accessed. These reports will provide a basis for testing AI models' ability to detect MDD patterns.
+
+\ Generative AI models with varying degrees of content filtering (e.g., OpenAI's GPT with ethical filters versus unrestricted variants) will be used. Their performance will be compared to determine the impact of filtering rules on identifying MDD-related language patterns.
+
+\ Quantitative metrics such as sensitivity, specificity, and false-positive/false-negative rates will be used to evaluate model performance. Insights will also be contextualized within ethical and practical considerations, balancing diagnostic accuracy with the necessity of safeguards against misuse. 
+
+%Literature example: \cite{balzertetall2011}
+
+\chapter{Schedule}
+
+%(Graphic) tabular schedule from start to completion in chronological order
+
+%Tips:
+%\begin{itemize}
+ %   \item Sit down → think what needs to be done
+  %  \item Be realistic and build checkpoints
+   % \item Go into details (don’t pick headlines “literature review”)
+    %\item Plan for unexpected events → buffer (sickness, vacation)
+    %\item Weekly schedule for small projects, monthly for larger ones (several small work steps within these units)
+    %\item Consult someone experienced
+% \end{itemize}
+
+\begin{tabular}{|c|c|c|p{9cm}|}
+\hline
+\textbf{Month} & \textbf{Week(s)} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed research plan and defining milestones. \\ 
+1 & 2-3 & Literature Research & Identifying and collecting relevant literature on MDD, filtering rules, and AI ethics. \\ 
+1 & 4 & Literature Evaluation & Reviewing, annotating, and organizing findings critically. \\ 
+\hline
+2 & 5-6 & Framework Development & Developing the health communication theory and computational ethics framework. \\ 
+2 & 7 & RQ Refinement & Finalizing research questions based on literature insights. \\ 
+2 & 8 & Experiment Design & Designing experiments and selecting models/datasets for testing. \\ 
+\hline
+3 & 9-10 & Data Prep & Establishing partnerships, anonymizing reports, and accessing datasets. \\ 
+3 & 11 & Data Collection & Gathering and formatting data for AI model use. \\ 
+3 & 12 & Model Selection & Configuring generative AI models with varying filtering rules. \\ 
+\hline
+4 & 13-14 & Experimental Analysis & Running experiments with selected AI models. \\ 
+4 & 15-16 & Quantitative Evaluation & Calculating metrics (e.g., sensitivity, specificity). \\ 
+\hline
+5 & 17 & Comparative Analysis & Comparing performance across models with different filtering rules. \\ 
+5 & 18 & Writing Results & Drafting the results chapter, focusing on key findings. \\ 
+5 & 19 & Discussion Draft & Linking results to theory and research questions. \\ 
+5 & 20 & Full Review & Reviewing all sections for coherence and accuracy. \\ 
+\hline
+6 & 21 & Preliminary Revision & Editing chapters for content clarity and structure. \\ 
+6 & 22 & Final Proofreading & Ensuring grammar, formatting, and consistency. \\ 
+6 & 23-24 & Submission & Buffer time for delays and submission. \\ 
+\hline
+\end{tabular}

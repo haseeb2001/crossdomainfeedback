@@ -1,0 +1,16 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're handling the operations and tracking visited states.
+
+The bug is in the way you're using `numSet` to track visited numbers and their minimum moves. Currently, you're initializing `numSet` with a very large value (`10^5`) for all possible numbers up to `10^7`, which is unnecessary and inefficient. Moreover, your recursive approach might not explore all possible paths correctly because it doesn't prioritize shorter paths effectively.
+
+The conceptual misunderstanding here is that you're treating this as a problem where recursion can efficiently find the shortest path, but in reality, this is a classic shortest-path problem on a graph where each node represents a number and edges represent operations. For such problems, Breadth-First Search (BFS) is the optimal approach because it explores all nodes at the current depth before moving to deeper levels, ensuring that the first time you reach a node is via the shortest path.
+
+To fix this, you should switch from a recursive DFS approach to an iterative BFS approach. Here's what needs to be done:
+
+1. Replace the recursive `numSrch` function with a queue-based BFS.
+2. Use a dictionary or array to track the minimum number of moves required to reach each number, initializing all values to -1 (unvisited).
+3. Start from the target number `N` and work backwards towards 1, applying the inverse operations:
+   - If the current number is divisible by `a`, divide it by `a`.
+   - Check if rotating the digits can lead to a valid previous state.
+4. Use BFS to explore all possible paths level by level until you reach 1 or exhaust all possibilities.
+
+This approach ensures that you find the shortest path efficiently and correctly, avoiding the pitfalls of recursion and ensuring all states are explored optimally.

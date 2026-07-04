@@ -1,0 +1,306 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+\usepackage{xltabular} 
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Rendering the Future: Photorealistic AI Avatars}
+\subtitle{A Metric-driven Analysis of Classical and Neural Methods }
+\author{Brett Turner}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2811310}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+If the current development and adoption of AI and the Metaverse continues, holographic artificial intelligence assistants will likely be present in most of our lives. They will need to be very natural to interact with, which means they also need to look natural for the interaction not to feel artificial. 
+
+One possible approach to achieve this is photorealistic avatars, which combine different domains like AI with computer graphics. These are however very difficult to create with current technology.
+While we have been able to create near photorealistic humans for some time, adapting this progress to real-time rendering, necessary for AI assistants, has been a bigger challenge. If realistic avatars are imperfect, communicating with the assistant may always feel artificial, despite a perfect AI driving the conversation. This is due to the uncanny valley effect\cite{mori2012uncanny}, where avatars that resemble humans, but fall short of full realism, can elicit discomfort.
+
+Currently, there are many classical rendering methods for displaying the assistant and trying to climb out of the uncanny valley. However, one relatively new and promising area of research has been neural rendering, utilizing artificial neural networks to create images, which can appear more natural.
+
+In this research, I will investigate the neural rendering approaches used to render realistic AI avatars and compare them the the state of the art classical approaches. The focus will be on identifying the specific cases where neural rendering outperforms traditional approaches in terms of efficiency, realism, and ease of implementation.
+
+\iffalse
+What makes your work interesting? The why!
+
+\textbf{Hook} - Catch the reader's interest by setting an entry point, for example:
+\begin{itemize}
+    \item \textit{Concrete} - Quote, Example, or Event from a broader discussion, debate, problems, or concerns (e.g., societal, academic, political)
+    \item \textit{Helpful} - Information or tips that provide value or assistance to the audience, making them want to learn more.
+    \item \textit{Convincing} - A statement or fact that persuades the audience by presenting a compelling argument or evidence.
+    \item \textit{Shocking} - Revealing an unexpected result or discovery in research that challenges existing beliefs.
+    \item \textit{Personal} - Providing a personal narrative about a scientist's journey or a real-world application of their work.
+    \item \textit{Understandable} - Connecting complex scientific concepts to everyday experiences or common knowledge.
+\end{itemize}
+
+\textbf{Anker} - Stage the problem and prepare ground for approach within \underline{limited space}:
+\begin{itemize}
+    \item In what \textit{discipline}, \textit{field} or \textit{domain} is the problem situated?
+    \item How was it \textit{dealt with} the problem \textit{so far}?
+    \item Which \textit{relevance} has the problem in current academic research or discussion?
+    \item What \textit{deficits} and \textit{points of criticism} can be found in existing literature?
+\end{itemize}
+
+\textbf{Teaser} - Identify the gap and position your research
+
+\textbf{Research Questions} - What should be found out (concrete, precise, limited)?
+\begin{itemize}
+    \item Break down main question into sub questions (Each sub RQ must contribute to main RQ!)
+    \item Pay attention to the terminology (if not defined in literature → provide definition)
+    \item Set clear boundaries (What is absolute necessary for the study?)
+\end{itemize}
+
+How do you want to tackle the problem?
+
+\textbf{SOTA} - State of the art in existing relevant work
+
+\textit{Position your RQs against existing research and clearly outline your contribution to existing work}
+
+\begin{itemize}
+    \item Refer to existing work in the thematically closer research area
+    \item Point out research deficits and points of criticism
+    \item Combine (potentially unrelated) different traditions of addressing the issue and relevance
+\end{itemize}
+Theoretical Framework} - Theories and concepts you will use
+
+\textit{Theoretical framework connect your work and your thinking 
+to existing knowledge}
+
+\begin{itemize}
+    \item Introduce a theory that you use (if it is a new theory, do it more properly)
+    \item Explain concepts and definitions from that theory relevant to your topic
+    \item Describe the need for certain approaches or concepts, contribution to understanding the RQs
+\end{itemize}
+
+\underline{Note:} Theories do not need to follow SOTA but should be related to it
+
+Methodology - How will you answer the RQ(s)?  
+
+And describe usage in more detail:
+\begin{itemize}
+    \item Target population (Define the group or subjects you intend to study or collect data from)
+    \item Data source (Availability of appropriate materials and data, e.g., pre-existing empirical studies, interviews, or primary documents)
+    \item Declarations of intent and agreements (e.g., with archives, laboratories, cooperation partners)
+    \item Address potential difficulties (issues that could arise) (e.g., ethical concerns, data access issues, unforeseen technical difficulties)
+    \item Possibilities/Limitations of certain methods (e.g., analytic and pragmatic limitations)
+    \item Explain the relevance and further thematic delimitation
+    \item Explain how they allow you to access certain dimensions of key concepts/issues
+    \item Describe connections to similar/different approaches
+    \item Explain relationships among the different variables you identify in the problem
+    \item Details on the practical realization of the method (e.g., input/output documents, software used, number of people you are planning to include, i.e., not only target population but also helpers)
+    \item Clarify the epistemic goals of the research (i.e., what knowledge or understanding the study aims to produce)
+    \item If you are building on previous work, present the current state of preparation and highlight the most important results so far.  
+\end{itemize}
+
+Literature example: \cite{balzertetall2011
+
+(Graphic) tabular schedule from start to completion in chronological order
+
+Tips:
+\begin{itemize}
+    \item Sit down → think what needs to be done
+    \item Be realistic and build checkpoints
+    \item Go into details (don’t pick headlines “literature review”)
+    \item Plan for unexpected events → buffer (sickness, vacation)
+    \item Weekly schedule for small projects, monthly for larger ones (several small work steps within these units)
+    \item Consult someone experienced
+\end{itemize}
+
+Example:
+
+\fi
+
+\chapter{Approach}
+
+\textbf{SOTA} 
+
+Neural rendering is a relatively new part of Computer graphics, but there has been immense progress in recent years \cite{Tewari2022}. With many different ways in which it is used, from Neural Radiance Fields(NERFS) and Gaussian Splatting \cite{Qian2024} to more novel approaches like Codec avatars from Meta Platforms, Inc.\cite{Shugao2021}. In comparison, the development of classical human head rendering has been more gradual, with less big breakthroughs in the last couple of years. Instead, older techniques traditionally used in offline applications have increasingly been adopted to a real-time environment. 
+A big example of this is ray tracing, which imitates real light by tracing rays through the scene. In recent years it has been able to be displayed in many modern video games in real-time\cite{deng2017toward}, through the use of hardware acceleration.
+
+It is customary that the novel neural approaches are compared to their classical counterparts \cite{remondino2023critical}, but there has been a lack of research comparing the different methods when it comes to photorealistic avatars. The comparisons that do exist are often secondary aspects of papers that primarily focus on introducing new techniques. 
+This research aims to provide a broader perspective on the subject, with a bigger focus on the strengths and weaknesses of both approaches.
+
+
+
+\textbf{Theoretical Framework} 
+
+I have identified three different metrics, which are important to be evaluated when choosing a rendering approach for realistic AI avatars. 
+
+The first is efficiency, which evaluates the performance one can expect when implementing the given method. This is crucial for all real-time applications such as AI avatars, where rendering must occur within tight time constraints.
+
+The second metric is realism. It describes how far away the resulting image is from a real picture of a person, a ground truth. I will use the Structural Similarity Index measure (SSIM)\cite{wang2004image}, which measures how similar two images appear for humans, to get a more accurate evaluation.
+
+The last one is adaptability, which assesses how easy it is to implement and adapt the given method. I will evaluate how much experience is necessary for the implementation of the technique and how easily it is adapted to ones needs.
+
+Evaluating and comparing these metrics allows one to robustly compare the different approaches and draw an accurate conclusion on which methods work best for each use case.
+
+\textbf{Methodology} 
+
+The methodology will combine source research and quantitative methods.
+
+The first step will be to extensively research, analyse and evaluate the most relevant papers on neural rendering and classical rendering relevant to photorealistic avatars. This means I will focus mostly on papers by computer graphics and AI researchers. Presentations by developers, held during conferences like the Game Developers Conference will also be relevant. Once I have an overview I can select comparable methods on both sides. This allows me to apply my theoretical framework to directly compare the approaches.
+
+After having chosen the methods, I will start with my implementation. 
+For the approaches where the creation is based on real pictures, I will use my personal DSLR camera to capture a high-quality scan of a fellow student's head. For the more manual methods, I will try to match the look of the head to the already scanned head.
+
+During this phase, I will take note of any difficulties that arise and will take note of the time it takes to implement. This allows me to better judge the adaptability of each method.
+To test efficiency I will benchmark each method on the Lichtenberg Cluster. This means I will request the Hochschulrechenzentrum(HRZ) of the TU Darmstadt for access. I will use the latency in milliseconds as a unit for measurement. 
+
+After having gathered all the results in a single table in Microsoft Excel, I can move on to evaluate the realism. I will run the resulting image of each method through my implementation of the Structural Similarity Index measure in Python and compare each of them with a ground truth, which I already captured with my DSLR.
+After this phase is over I will go through each method and look at the efficiency, realism and my notes on adaptability, which will allow me to then make a final evaluation and conclusion of each method
+
+In some neural rendering techniques like NeRFs \cite{gao2023nerf}, only the creation of the scene involves a neural network. The actual rendering is done using traditional volume rendering techniques. 
+This will make simple comparisons more difficult because I will also need to take the creation of the classical scene into account. This distinction needs to be made on a case-by-case basis for the most fair comparison.
+Another problem is that the metrics laid out in the framework don't cover everything. An example of this is the amount of data required, which is typically a lot higher on the neural side. I will need to identify issues like these individually as well.
+
+Thus, the theoretical framework should only be taken as a basis for the comparison. Because of this, the final assessment, while based on objective metrics, will be somewhat subjective.
+
+
+
+
+\chapter{Schedule}
+
+\begin{xltabular}{\textwidth}{|c|c|c|X|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+\endfirsthead
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+\endhead
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Search for Appropriate Methods & Searching for relevant literature, initial analysis \\ 
+1 & 4 & Literature Evaluation and Selection & Critical review and selection of literature to implement \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Further developing the theoretical framework and methodology \\ 
+2 & 7 & Creating the Basis for Measuring the Metrics & Creating a benchmark for testing latency and implementing the Structural Similarity Index \\ 
+2 & 8 & Capturing Ground Truth & Capturing initial images/scans using a DSLR \\ 
+\hline
+3 & 9-10 & Implementing Classical Methods & Implementing selected classical rendering methods \\ 
+3 & 10-12 & Implementing Neural Methods & Implementing selected neural rendering methods \\ 
+\hline
+4 & 13-14 & Benchmarking Efficiency & Testing the latency of all methods \\ 
+4 & 15-16 & Benchmarking Realism & Testing the realism of all methods using the SSI \\ 
+\hline
+5 & 17 & Analysis and Results Writing & Analyzing results for the metrics efficiency, realism, and adaptability \\ 
+5 & 18-19 & Discussion & Writing an interpretation for each method's results and identifying use cases for each method \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{xltabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

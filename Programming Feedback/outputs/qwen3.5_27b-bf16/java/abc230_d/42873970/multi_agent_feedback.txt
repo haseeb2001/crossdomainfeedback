@@ -1,0 +1,7 @@
+You demonstrated strong skills in input handling and sorting the wall intervals, which are essential first steps for solving this problem efficiently. However, your solution contains a critical logic error in the greedy strategy used to determine punch placement.
+
+The bug occurs in your loop where you decide whether to punch and where to place that punch. Specifically, when a new wall is not covered by the previous punch, you increment your answer count but incorrectly set the punch's rightmost reach to the current wall's end coordinate. This approach fails because it does not maximize the punch's potential to cover future walls.
+
+The conceptual misunderstanding lies in how you define the optimal punch position. To minimize the total number of punches, whenever you must punch a new wall, you should align the punch so it starts exactly at that wall's left edge. This ensures the punch extends as far to the right as possible, covering the maximum range of subsequent walls. By setting the reach to the wall's end instead, you are effectively wasting the punch's potential range on the left side.
+
+To fix this, simply change the line where you update the reach variable. Instead of assigning the wall's right coordinate, assign the wall's left coordinate plus the punch width minus one. This adjustment ensures your greedy choice is optimal and will correctly calculate the minimum number of punches required.

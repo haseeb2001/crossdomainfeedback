@@ -1,0 +1,9 @@
+Great effort! You're on the right track, but there's a critical issue in your approach. The main problem lies in how you determine the size of each cross. Specifically, your `check` function incorrectly assumes that if all four diagonal cells at distance `size + 1` are `#`, then the cross can grow by one. However, this doesn't account for the fact that a larger cross must also satisfy all previous conditions up to its maximum size.
+
+For example, consider a cross of size 2: it needs to have valid cells not just at distance 2 but also at distances 1 and 0 (the center). Your current logic only checks the next layer without ensuring that all previous layers are intact. This can lead to overestimating the size of crosses.
+
+Additionally, your code doesn't handle cases where a cross might be limited by grid boundaries correctly. For instance, if a cross is near the edge of the grid, it should stop growing when it hits the boundary, but your current condition might not capture this accurately.
+
+To fix this, you need to restructure the `check` function to verify all layers from 1 up to the maximum possible size for each potential center. For each candidate center `(i,j)`, iterate through possible sizes starting from 0 and check if all four diagonal cells at that distance are `#`. The largest valid size where this condition holds for all previous distances will be the size of the cross centered at `(i,j)`.
+
+This approach ensures that you correctly count only those crosses that meet all the problem's requirements, including proper boundary handling and validation of all layers up to the maximum size.

@@ -1,0 +1,194 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage[
+    %backend=biber, 
+    natbib=true,
+    style=numeric,
+    sorting=none
+]{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Personalized Recovery in Action}
+\subtitle{Real-Time Generative AI and Wearable Data for Post-Surgical Rehabilitation in Total Knee Replacement Patients}
+\author{Gina Burns}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2791757}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+Rehabilitation plays a key role in a patient’s medical recovery, especially after major surgeries such as total knee or shoulder replacements. However, post-surgical rehabilitation often faces challenges that hinder optimal outcomes. Many rehabilitation programs follow standardized protocols that fail to account for individual differences, such as joint stiffness, muscle recovery, pain levels, and variations in physical condition, leading to slower recovery and increased reinjury risks. Traditional approaches also rely heavily on clinician assessments, providing limited real-time feedback to patients, which can result in misjudgments about progress or incorrect exercise execution. Without accurate and continuous monitoring, patients may overexert themselves or underperform, further increasing the risk of reinjury and unnecessarily prolonging hospital stays.
+
+Recent advancements in wearable technology and artificial intelligence (AI) have opened new avenues to address these challenges by enabling the real-time monitoring of a patient's progress. Devices such as smartwatches, sensors and wearable motion capture systems \cite{s23041856} can gather precise data on joint movement, muscle activity and pain levels. These kinds of devices are becoming increasingly affordable, making them more accessible than ever before. Coupled with AI, this data could be used to create personalized exercise plans that are adjusted dynamically based on the patient's needs. If such a system passes clinical trials, it could help relieve the burden on the healthcare system, which is currently facing ever increasing workforce shortages.
+
+\section{Research Question}
+The aim of this thesis is to determine how wearable data, combined with AI, can drive personalized mobility and flexibility exercises in real time for post-surgical rehabilitation patients (e.g., total knee replacement surgery), adjusting on parameters such as joint stiffness, muscle recovery and pain levels to improve recovery speed and reduce reinjury risk. This can be broken down into the following sub-questions.
+\begin{enumerate}
+    \item Examine the Role of Wearables in Post-Surgical Rehabilitation: Investigate the types of wearable devices available and how they capture critical data for rehabilitation.
+    \item Explore AI’s Potential for Real-Time Adaptation: Analyze how AI can process wearable data to adjust exercise programs in real time based on individual recovery parameters.
+    \item Assess the Impact on Recovery and Reinjury Prevention: Evaluate how personalized, adaptive rehabilitation programs affect recovery speed and reduce reinjury risks.
+\end{enumerate}
+
+\chapter{Approach}
+
+\section{State-of-the-Art (SOTA) Analysis}
+
+Wearable devices, such as motion sensors, inertial measurement units (IMUs), and gyroscopes, are widely used in healthcare to monitor post-surgical recovery \cite{s23041856}. While these devices can collect extensive data, their effectiveness in improving rehabilitation is limited without appropriate interpretation \cite{doi:10.1177/2055668318771816}. However, Fazio et al. (2023) \cite{s23041856} found that such data enables the definition of effective therapies and evaluation of patient progress. Similarly, the re.flex system by Ianuculescu et al. (2018) \cite{ianculescu2019smart} improved Oxford Knee Scores by 1.3 points for Anterior cruciate Ligament (ACL) reconstruction patients using IMU sensors for knee tracking.
+
+This raises the question of whether AI, particularly machine learning, can  process wearable data more effectively to autonomously provide insights and reduce reliance on human resources. Despite promising examples, such as Gholami et al.’s (2018) \cite{8487199} ML-based joint movement prediction, AI applications in rehabilitation remain underexplored. Mennella et al. (2023) \cite{10015010} emphasize that most studies conducted rely on data from healthy subjects, limiting applicability to pathological cases.
+
+This study aims to address these gaps by developing real-time, AI-driven rehabilitation solutions tailored to pathological cases, overcoming the limitations of current research.
+
+\section{Theoretical Framework}
+This theoretical framework combines concepts from generative AI, wearable technology, and rehabilitation science to create personalized and adaptive rehabilitation approaches for patients after knee surgery (Total Knee Replacement, TKR).
+
+Generative Artificial Intelligence (AI) refers to algorithms capable of generating new, useful outputs based on input data. Key subfields relevant to this research include machine learning models, such as decision trees and random forests, which can analyze patient data—such as age, BMI, pain levels, and mobility scores—to predict recovery timelines and determine optimal physical therapy interventions. Additionally, Reinforcement Learning (RL) focuses on optimizing decision-making by learning from patient feedback. In the context of rehabilitation, RL can dynamically adapt exercise regimens based on real-time patient progress, effectively enhancing recovery outcomes.
+
+The treatment plan developed by Enloe et al. (1996) \cite{doi:10.2519/jospt.1996.23.1.3} serves as the foundational exercise protocol for this research. It highlights key components that a comprehensive rehabilitation program should address, including treatment frequency, transfer training, gait training, structured exercises, and clearly defined discharge criteria, which should ensure a systematic and effective approach to recovery.
+
+\section{Methodology}
+This study will feature both quantitative and qualitative methods.
+\begin{enumerate}
+    \item Conduct a thorough review of existing research on wearable technology in rehabilitation, AI in healthcare, and personalized rehabilitation systems. This will assess the current state of knowledge, including the most effective AI architectures and the key physiological parameters influencing recovery outcomes.
+    \item Analyze real-world case studies where wearable devices and AI have been used for post-surgical rehabilitation, particularly in knee or shoulder surgeries. Evaluate the outcomes, challenges, and lessons learned from these cases.
+    \item Develop an AI model capable of adjusting and analyzing exercise regimens for individual patients in real time using wearable sensors. The algorithm will be tested in a controlled environment to assess its accuracy, reliability, and impact on rehabilitation outcomes.
+    \item Conduct a small-scale clinical trial using wearable devices with AI-driven real-time feedback for rehabilitation exercises. Patients recovering from TKR surgery will be monitored, and data will be collected on recovery speed, pain levels, and reinjury rates.
+    \item Address potential ethical issues, such as patient consent, data privacy, and the interpretation of AI-driven recommendations. This analysis will consider how to protect patient data and ensure that AI recommendations are transparent and understandable to patients and healthcare providers.
+\end{enumerate}
+
+\chapter{Schedule}
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1                                  & 1             & Planning              & Create a detailed plan, consult with supervisor.\\
+\hline
+1                                  & 2-3           & Literature Review     & Analyze existing research.\\
+1-2                                & 3-4           & Literature Analysis   & Make out key technologies for use in the rehab system.\\
+\hline
+2                                  & 4-6           & Excercise Regiment    & Create an exercise regiment.\\
+3                                  & 6-9           & Hardware Development  & Develop a system to capture the subject.\\
+3-4                                & 9-12          & Model Development     & Create an AI model that interprets parameters.\\
+\hline
+4                                  & 13            & Recruitment           & Recruit subjects\\
+4                                  & 13-14         & Clinical trials       & Collect data\\
+5                                  & 15-17         & Quantitative Analysis & Interpret data, compare with control group\\
+\hline
+5                                  & 18            & Final edits           & Revise all chapters, refine the algorithm.\\
+5-6                                & 19-20         & Proofreading          & Linguistic and formal review.\\
+6                                  & 21-24         & Buffer                & Account for delays. Print and handoff paper.\\
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

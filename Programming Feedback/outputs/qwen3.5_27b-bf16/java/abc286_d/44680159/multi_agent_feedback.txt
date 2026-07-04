@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of using a HashSet to track reachable sums, which is an efficient approach for this dynamic programming problem. However, there is a critical logic error in your input reading loop that prevents the program from processing all coin types correctly.
+
+The bug occurs when you modify the loop counter variable `N` inside the loop to skip coins with values greater than `X`. By decrementing `N` while the loop condition relies on it, you inadvertently shorten the loop's duration. This causes the program to stop reading input prematurely, leaving subsequent coin data unread and resulting in incorrect calculations for the remaining coins.
+
+The conceptual misunderstanding here is treating the loop bound as a dynamic filter rather than a fixed count of input lines. In competitive programming, you must always consume the exact amount of input specified, regardless of whether you intend to use that data later. Skipping a line without reading its full content desynchronizes your input stream, causing the next read operation to grab the wrong value.
+
+To fix this, remove the line that decrements `N` and simply ensure you read the `B` value for every coin, even if you decide not to use that coin type in your calculation. You can add a conditional check to skip adding the coin to your arrays if its value exceeds `X`, but you must still call `sc.next()` to consume the count `B` from the input stream. This ensures your loop runs exactly `N` times and processes the entire input file correctly.

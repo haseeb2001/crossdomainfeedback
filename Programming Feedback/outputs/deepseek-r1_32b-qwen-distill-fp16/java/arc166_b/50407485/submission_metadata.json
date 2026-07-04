@@ -1,0 +1,11 @@
+{
+  "task": "arc166_b",
+  "submission_id": "50407485",
+  "language": "Java",
+  "source_paths": {
+    "question": "./java_intermediate/arc166_b/question.txt",
+    "faulty_code": "./java_intermediate/arc166_b/Java/50407485/faultyVersion.java",
+    "correct_code": "./java_intermediate/arc166_b/Java/50407485/correctVersion.java",
+    "fault_location": "./java_intermediate/arc166_b/Java/50407485/faultLocation.txt"
+  }
+}

@@ -1,0 +1,15 @@
+The primary bug in the student's code is related to how the modulo operation is handled when removing elements from the front of the queue. Specifically, when a '2' query is processed, the code subtracts `front * mod_pow(10, len(queue)-1, MOD)` from `ans`, but this calculation does not correctly account for the fact that the remaining digits after removal form a number modulo 998244353. The issue arises because the subtraction can result in a negative value, which is then incorrectly handled by taking modulo again without ensuring it's positive.
+
+**BUG LOCATION: Line where `ans` is updated during '2' query**
+**CODE:**
+```python
+ans = (ans - front * mod_pow(10, len(queue)-1, MOD)) % MOD
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The subtraction can lead to a negative value, and taking modulo directly doesn't adjust it properly within the range [0, MOD-1].
+**FIX:** After subtracting, add `MOD` before taking modulo again to ensure the result is non-negative.
+
+The corrected line should be:
+```python
+ans = (ans - front * mod_pow(10, len(queue)-1, MOD) + MOD) % MOD
+```

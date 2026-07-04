@@ -1,0 +1,16 @@
+Great effort on tackling this problem! However, there's a subtle issue in your approach that needs to be addressed. The main problem lies in how you're handling state transitions when processing each character of the string S.
+
+The error occurs because your code doesn't correctly account for all possible ways to transition between states (Caps Lock on or off) while building the string. Specifically, when appending a character, you're considering only two actions: pressing 'a' alone or pressing Shift+'a'. However, there's another possibility—toggling Caps Lock and then pressing 'a', which could be more efficient in some cases.
+
+For example, if the current state is Caps Lock off (state 0) and the next character is 'A', your code currently only considers:
+1. Pressing Shift+'a' (cost Y).
+2. Toggling Caps Lock (cost Z) and then pressing 'a' (cost X).
+
+But it doesn't consider another valid option: toggling Caps Lock (cost Z), which changes the state to on, and then using the new state for subsequent characters without immediately pressing 'a'. This oversight can lead to suboptimal solutions because sometimes toggling Caps Lock once for multiple characters is cheaper than repeatedly using Shift.
+
+To fix this, you need to ensure that all possible transitions are considered at each step. Specifically, when processing each character, you should evaluate:
+1. The cost of typing the current character in the current state.
+2. The cost of toggling Caps Lock and then typing the character (if applicable).
+3. Any other combinations that might lead to a lower total cost.
+
+By expanding your state transitions to include these possibilities, you'll ensure that all potential paths are explored, leading to the optimal solution.

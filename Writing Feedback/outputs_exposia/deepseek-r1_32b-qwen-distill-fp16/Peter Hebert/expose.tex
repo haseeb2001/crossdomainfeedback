@@ -1,0 +1,210 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Beyond Personalization: Leveraging Generative AI to Transform Outbreak Response}
+\subtitle{Predictive Modeling as a Catalyst for Systemic Innovation}
+\author{Peter Hebert}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2529071}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+Artificial intelligence (AI) is quickly establishing itself as an essential tool in modern medicine, playing an important role in most aspects of the healthcare industry \cite{Ghebrehiwet2024}. From increasing predictive capabilities to identifying health risks with accuracy comparable to medical professionals, AI demonstrates the potential to bring about a revolution in how diseases are understood \cite{Chen}. Additionally, it streamlines a wide range administrative tasks, reducing the workload of healthcare providers and allowing them to focus more on patient care \cite{Chen}. As AI technology continues to improve, it looks not only to enhance the efficiency of current medical systems by automating routine processes and optimizing workflows \cite{Kaylor} but also to open the door for novel developments. These include innovative diagnostic methods \cite{hernandez2022synthetic} and highly personalized treatment plans fit for the unique needs of each individual patient. Thereby allowing for more effective and patient-centred care \cite{Nova_2023}.
+
+Building on the potential of AI in improving individual patient care and clinical efficiency, contemporary research mainly focuses on the development of micro-scale systems. These advancements are aimed at boosting healthcare delivery at the level of single patients, individual hospitals, or clinics, ensuring precise solutions and localized improvements \cite{10440330}. However, the applications of AI extend far beyond this domain. There is substantial under explored potential in macro-scale systems which utilize AI to address broader challenges in healthcare. For instance, AI can optimize resource allocation across regions, improve human resource management in large scale healthcare networks, and reinforce the response to widespread disease outbreaks by providing insights and coordination \cite{nianga2024leveraging}\cite{devyania2020strategic}\cite{Davies_2019}.
+
+Despite these opportunities, we face significant challenges. Large-scale implementations are often hindered by limited access to comprehensive data sets, further complicated by restrictive privacy policies. To overcome these obstacles, researchers are exploring innovative solutions such as data governance frameworks designed to ensure ethical and secure data sharing \cite{buajenaru2024leveraging}. Additionally, advancements in generative adversarial networks (GANs) offer a promising approach by enabling the creation of high-quality synthetic data which matches real-world data sets while preserving privacy \cite{DAmico}\cite{Khaled}. These tools open a path to unlocking AI's full capabilities, addressing systemic challenges and driving progress on a global scale.
+
+Disease outbreaks like COVID-19 and Ebola highlight the critical need for accurate, real-time modeling to guide public health responses. However, real-world data on these outbreaks is often incomplete, biased, or inaccessible due to privacy concerns. This limitation hampers efforts to create reliable models for policymakers and healthcare systems, which help them shape their decisions.
+
+% maybe use some more real estate for the research questions and add some / articulate the current ones however let's push that out to the final revision
+This research positions itself at the intersection of generative AI and healthcare systems modeling. By leveraging synthetic data generation, the study explores how modern AI technology can be used to improve the response to viral outbreaks. It seeks to explore how modern data synthesis techniques can be used to provide decision makers with models simulating the real world impacts of policy decisions. To achieve this the study will explore how reliable data can be synthesized from the limited available data on large scale disease outbreaks and which AI systems produce the most reliable information.
+
+\chapter{Approach}
+
+\paragraph{Leveraging GANs to Generate Synthetic Disease Outbreak Data}
+
+\begin{flushleft}
+Contemporary literature has extensively explored the efficacy of various machine learning (ML) architectures in generating synthetic data. These frameworks allow the exploration of AI applications in fields with a naturally limited data set. Using for example GANs or Bayesian networks, large synthetic data sets can be obtained. Thus allowing domain specific models to train on a vast set of data which maintains both representative qualities and data privacy.
+
+As this method of generating synthetic data has proven efficient in generating medical data on the scale of an individual, it follows that producing medical data on a larger scale should be considered. While it can't be directly inferred, the ability of GANs to synthesize data on disease outbreaks is a possible consequence. Thus, this study attempts to apply methods proven in previous experiments \cite{DAmico} in generating synthetic data on outbreak events and evaluates, if the capabilities of GANs can be extrapolated to data on larger scale systems.
+
+This study will focus on implementing different GAN-type models, evaluating different variations to determine which approach suits the underlying problem best. Generative adversarial networks are made up of two distinct neural networks, the generator and the discriminator. The generator is trained on the base data to produce synthetic outputs. The discriminator is then offered sample data, both from the real data set and the synthetic data set, and must decide which is the synthetically generated. The training then aims to reduce the discriminators success rate to 50\%, making it no better than random guessing and thereby maximizing the representative value of the data produced by the generator.\cite{DAmico}
+
+It should be considered that, as Emam \cite{Khaled} noted in his review of the study performed by D'Amico et al. \cite{DAmico}, there still needs to be a decently sized corpus of real world data to avoid over fitting. Therefore, this study will not be scoped purely on pandemic level outbreaks, but rather take its data corpus from a wider range of large scale disease outbreaks. A balance needs to be achieved between gathering enough data and keeping the data representative of large enough disease outbreaks, to warrant a response by healthcare officials.
+
+To effectively provide data for simulations and AI models to consume, the generative adversarial networks will need to generate a range of data points. These will include:
+
+\begin{itemize}
+    \item The count of infected patients over time
+    \item Links between infected patients, simulating infection chains
+    \item Mutations to the disease
+    \item Death and recovery rates
+    \item Healthcare responses and their effects
+\end{itemize} 
+
+As these individual datums are not independent but rather highly correlated, a central part of this study will be to evaluate the efficacy of GANs in generating highly correlated data.
+
+\end{flushleft}
+
+% Specify what data should be generated
+
+% Decide based on the data if we want to include generating visual simulations
+
+\paragraph{Assessing the Quality of Generated Synthetic Data}
+
+\begin{flushleft}
+For testing the performance of different models, an evaluation framework has to be created. This framework should allow judging the artificial intelligence systems on how realistic their data is when compared with a reference data set, separate to the training data. It should also evaluate privacy concerns, ensuring that no conclusions about  the training data can be inferred from a set of synthetic data. As we want to derive reliable conclusions from the testing framework it should be deterministic, not incorporating any artificial intelligence models.
+
+As mentioned above, evaluating the ability to generate high quality correlated synthetic data is a core part of the study. To facilitate this the evaluation framework needs to be architected to test not only the quality of each individual data point, but also the correct representation of their impact on each other. However, each individual data point should also be evaluated on their efficacy, specifically ensuring it doesn't drop below a certain threshold, disqualifying the model from consideration. When testing the quality of data in correlation to each other, a sufficient method has to be determined over the course of the study. While using methods equivalent to the analysis of uncorrelated data points might fulfill all requirements, more complicated methods might need to be adopted if not. A possible last resort might be to build a visualisation of the produced synthetic data and perform a study on the result.
+
+To ensure privacy concerns are met, a similar approach to the study performed by D'Amico et al. \cite{DAmico} will be taken. The generated synthetic data will be examined to identify exact matches with the training data. Minimizing this identical match share \cite{DAmico} should be a major factor in assessing model performance. While the underlying data is less personal and therefore less identifiable when compared to the information of rare disease patients, as was used in that study, the framework should still also take into consideration a distance variable. This relative distance between training and synthesized should not drop below a predefined threshold to ensure reconstruction of patient data is sufficiently difficult.
+\end{flushleft}
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Resource planning  & Acquiring access to sufficient compute capacities \\ 
+1 & 2 & Synthetic data literature research & \vtop{\hbox{\strut Compile and sight literature on state of the art} \hbox{\strut synthetic data generation (SYNDATGEN)}} \\ 
+1 & 3 & Synthetic data evaluation & \vtop{\hbox{\strut Evaluate which Synthetic data generation methods to} \hbox{\strut apply and compile data sets for model training }} \\ 
+1 & 4 & Disease outbreak research & Research disease outbreaks to inform synthetic data set \\
+\hline
+2 & 5-6 & Design evaluation framework & \vtop{\hbox{\strut Design an evaluation framework to later use} \hbox{\strut for determining the best AI model}} \\ 
+2 & 7-8 & Implement evaluation framework & Implement the previously designed evaluation framework \\ 
+\hline
+3 & 9-10 & Implement SYNDATGEN models & \vtop{\hbox{\strut Implement various AI model architectures} \hbox{\strut focused on generating synthetic medical data}} \\ 
+3 & 11-12 & Train SYNDATGEN models & Train the implemented models on the compiled data sets \\ 
+\hline
+4 & 13 & Generate synthetic data & Generate synthetic data using the SYNDATGEN models \\ 
+4 & 14-16 & Evaluate SYNDATGEN models & \vtop{\hbox{\strut Evaluate which models performs best when measuring} \hbox{\strut representation of the underlying data and privacy}}\\ 
+\hline
+5 & 17 & Documenting Methodology & \vtop{\hbox{\strut Write Methodology chapter based on training of various } \hbox{\strut models and the creation of the evaluation framework}} \\ 
+5 & 18 & Writing Discussion & Discuss results of model evaluation\\ 
+5 & 19 & Results Compilation & \vtop{\hbox{\strut Develop results chapter based on model training data} \hbox{\strut and the conclusions reached in discussion }} \\ 
+5 & 20 & Comprehensive  Revision & \vtop{\hbox{\strut Conduct a review of all chapters, addressing coherence} \hbox{\strut and completeness}} \\ 
+\hline
+6 & 21 & Peer review & Have the entire paper reviewed by peers \\ 
+6 & 22 & Implement peer review feedback & Adjust the paper based on peer review feedback \\ 
+6 & 23 & Final revision \& buffer & Apply some final touches and leave buffer \\ 
+6 & 24 & Finalization \& buffer & Buffer time and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

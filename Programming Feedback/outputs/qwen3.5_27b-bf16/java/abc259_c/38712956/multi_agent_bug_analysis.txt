@@ -1,0 +1,15 @@
+BUG LOCATION: 48-50
+CODE: char c = 0;
+        int cnt = 0;
+        for (char cc : s)
+            if (c == cc)
+                cnt++;
+            else {
+                list.add(new int[] {c, cnt});
+                cnt = 1;
+                c = cc;
+            }
+        list.add(new int[] {c, cnt});
+ERROR TYPE: Logic Error
+ROOT CAUSE: The loop initializes `c` to 0 and `cnt` to 0, causing the first character of the string to be skipped because the condition `c == cc` is false for the first iteration, and the `else` block adds an invalid entry `{0, 0}` to the list before processing the first character.
+FIX: Initialize `c` to the first character of the string and `cnt` to 1 before the loop, and start the loop from the second character (index 1).

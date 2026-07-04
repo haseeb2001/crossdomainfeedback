@@ -1,0 +1,7 @@
+BUG LOCATION: 4-6
+CODE: g = 0
+for i in range (n-1):
+  g = gcd(g,abs(a[i]-a[i+1]))
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code only calculates the GCD of differences between adjacent elements, but the optimal modulus M must divide the GCD of differences between *all* pairs of elements (which is equivalent to the GCD of differences between every element and the minimum element), not just adjacent ones.
+FIX: Sort the array first, then calculate the GCD of the differences between every element and the first (minimum) element to find the correct common divisor for all pairs.

@@ -1,0 +1,56 @@
+The primary bug in the student's code is that it does not correctly handle all dependencies and may miss some nodes when building the topological order. Specifically, the code uses a priority queue to select the smallest available node at each step but fails to process all required edges properly.
+
+**BUG LOCATION:** Lines 15-23
+**CODE:**
+```python
+que=list(que)
+heapq.heapify(que)
+
+answers=[]
+used=[0 for _ in range(N)]
+while que:
+    now=heapq.heappop(que)
+    answers.append(now+1)
+    for to in graph[now]:
+        if len(reversed_graph[to])==0:
+            heapq.heappush(que,to)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly assumes that a node can be added to the queue as soon as its reversed edges are empty, but it does not account for all dependencies. This leads to missing some nodes in the topological order.
+**FIX:** Instead of checking if `len(reversed_graph[to]) == 0`, we should decrement the in-degree of each node and only add a node to the queue when its in-degree becomes zero.
+
+Here is the corrected code:
+
+```python
+import heapq
+
+N, M = map(int, input().split())
+graph = [[] for _ in range(N)]
+in_degree = [0] * N
+
+for _ in range(M):
+    u, v = map(int, input().split())
+    u -= 1
+    v -= 1
+    graph[u].append(v)
+    in_degree[v] += 1
+
+heap = []
+for i in range(N):
+    if in_degree[i] == 0:
+        heapq.heappush(heap, i)
+
+result = []
+while heap:
+    node = heapq.heappop(heap)
+    result.append(node + 1)
+    for neighbor in graph[node]:
+        in_degree[neighbor] -= 1
+        if in_degree[neighbor] == 0:
+            heapq.heappush(heap, neighbor)
+
+if len(result) != N:
+    print(-1)
+else:
+    print(' '.join(map(str, result)))
+```

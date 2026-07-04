@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of the contribution technique by correctly precomputing the right-side counts and efficiently iterating through the string to calculate the answer in linear time.
+
+However, there is a logic error on line 43 where you decrement the count for 'X' characters in the left array. Specifically, the statement `left[1][a[i]]--;` is incorrect because it reduces the counter instead of increasing it as you process the sequence from left to right.
+
+This mistake stems from a misunderstanding of how the sliding window or prefix count should function. The `left` array is designed to accumulate the frequency of characters encountered so far, meaning every time you see an 'X', you must add to its count to ensure future 'E' positions can correctly multiply by the number of preceding 'X's. By subtracting, you are effectively ignoring valid 'X' characters or creating negative counts, which breaks the combinatorial logic required to sum the MEX values.
+
+To fix this, simply change the operation on line 43 from `left[1][a[i]]--;` to `left[1][a[i]]++;`. This small adjustment ensures that the left-side counts accurately reflect the number of 'X's seen up to the current index, allowing your final calculation to produce the correct result.

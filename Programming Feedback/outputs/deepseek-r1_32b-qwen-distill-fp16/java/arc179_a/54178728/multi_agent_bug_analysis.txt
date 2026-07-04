@@ -1,0 +1,21 @@
+The primary bug in the student's code is related to how they handle the case when K is negative. The logic for sorting and checking conditions is flawed, leading to incorrect outputs.
+
+**BUG LOCATION:** Lines 14-23
+**CODE:**
+```java
+if(k>0){
+    Arrays.sort(g);
+}else {
+    Arrays.sort(g, (a,b)->b-a);
+    for (int i = 0; i < n; i++) {
+        s+= g[i];
+    }
+    if(s<0){
+        out.println("No");
+        return;
+    }
+}
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly assumes that sorting in descending order when K is negative will always work, but it fails to properly check the cumulative sums and ensure all values less than K appear before those not less than K.
+**FIX:** Instead of simply checking if the total sum is non-negative, the code should correctly compute the cumulative sums after rearrangement and verify that all Y_i < K come before any Y_j >= K.

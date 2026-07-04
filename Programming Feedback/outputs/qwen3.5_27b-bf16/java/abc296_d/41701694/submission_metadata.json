@@ -1,0 +1,11 @@
+{
+  "task": "abc296_d",
+  "submission_id": "41701694",
+  "language": "Java",
+  "source_paths": {
+    "question": "./java_intermediate/abc296_d/question.txt",
+    "faulty_code": "./java_intermediate/abc296_d/Java/41701694/faultyVersion.java",
+    "correct_code": "./java_intermediate/abc296_d/Java/41701694/correctVersion.java",
+    "fault_location": "./java_intermediate/abc296_d/Java/41701694/faultLocation.txt"
+  }
+}

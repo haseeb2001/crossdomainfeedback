@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 1
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 1
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal presents a timely and relevant topic, effectively identifying the gap in standardized CS education and the potential of LLMs to bridge it. The motivation is strong, and the distinction between using LLMs as chatbots versus exercise generators is a valuable contribution. The inclusion of Bloom's taxonomy provides a solid theoretical anchor for categorizing tasks, and the mixed-methods approach is generally appropriate for your research questions.
+
+However, the research question needs refinement to be more precise and academically rigorous. Currently, "How good of a tool..." is too vague; consider framing it around specific metrics like "effectiveness in learning outcomes" or "perceived pedagogical quality." Additionally, the methodology contains a critical flaw: allowing participants to self-select their group introduces significant selection bias that will invalidate your comparative results. You must implement random assignment to ensure the groups are statistically comparable.
+
+The operationalization of "personalized" exercises also requires more detail. How exactly will the LLM adapt to individual student levels based on the entrance survey? Without a clear mechanism for this personalization, the study risks comparing a static hand-made sheet against a static LLM sheet, missing the core value proposition. Finally, the language contains several informal phrases and grammatical errors that should be polished to meet academic standards. Strengthening these methodological and linguistic aspects will significantly improve the viability of your thesis.

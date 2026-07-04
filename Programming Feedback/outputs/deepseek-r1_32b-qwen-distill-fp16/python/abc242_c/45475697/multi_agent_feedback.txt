@@ -1,0 +1,9 @@
+Your approach to solving the problem using dynamic programming is correct and shows a good understanding of how to model the constraints. However, there's an off-by-one error in your loop indices that affects the computation.
+
+The bug occurs in the outer loop where you iterate from `i` in `range(N-1)`. This means the loop runs only up to `N-2`, leaving the last row of the DP table (`dp[N-1]`) uninitialized. As a result, the final sum doesn't include all necessary transitions for the N-digit number.
+
+The conceptual misunderstanding here is about how many times you need to update the DP table. Since you're building the solution from the first digit to the Nth digit, you should iterate exactly `N` times (from 1 to N-1), ensuring each row is computed based on the previous one.
+
+To fix this, change the outer loop to run for `i` in `range(1, N)` instead of `range(N-1)`. This ensures that all rows up to `dp[N-1]` are correctly filled. The corrected code will compute the DP table properly and give the correct result modulo 998244353.
+
+Keep up the good work on applying dynamic programming, and be careful with loop indices in the future!

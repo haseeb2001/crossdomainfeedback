@@ -1,0 +1,13 @@
+The student's code has a bug in how it calculates the number of intersecting intervals. The issue lies in the way `bisect_right` is used and how the result is adjusted.
+
+**BUG LOCATION:** Line 13-14
+```
+j = bisect.bisect_right(left, A[i][1])
+res += j - 1 - 1
+```
+
+**ERROR TYPE:** Logic Error
+
+**ROOT CAUSE:** The code incorrectly subtracts `2` instead of `1` when counting the number of intervals that end after the current interval's start. This leads to an undercount of valid pairs.
+
+**FIX:** Change `j - 1 - 1` to `j - i - 1`. This correctly accounts for all intervals starting before or at the current interval's end, excluding the current interval itself.

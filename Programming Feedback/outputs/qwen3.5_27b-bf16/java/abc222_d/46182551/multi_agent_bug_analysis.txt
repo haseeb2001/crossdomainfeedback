@@ -1,0 +1,19 @@
+BUG LOCATION: 23-29
+CODE: 
+```java
+        for (int i = 0; i <N ; i++) {
+            int pre=0;
+            for (int j =a[i]; j <3000; j++) {
+                if (j>b[i]){
+                    dp[i+1][j]=dp[i+1][j-1];
+                    continue;
+                }
+                dp[i+1][j]=dp[i][j]+pre;
+                dp[i+1][j]%=mod;
+                pre=dp[i+1][j];
+            }
+        }
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The inner loop iterates up to `j < 3000` (exclusive), which excludes the value 3000, but the constraints allow `b_i` to be 3000, and the DP state for `j=3000` is required to correctly compute the final answer or propagate values for subsequent indices.
+FIX: Change the loop condition from `j < 3000` to `j <= 3000` to ensure the DP table is fully computed up to the maximum possible value of 3000.

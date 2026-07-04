@@ -1,0 +1,7 @@
+BUG LOCATION: 52-53
+CODE: if(!occ[x][y] || !vis[x][y]){
+            return;
+        }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The condition `!occ[x][y] || !vis[x][y]` incorrectly returns if the cell is not visited, preventing the DFS from marking the current cell as visited and exploring its neighbors.
+FIX: Change the condition to `if (!occ[x][y] || vis[x][y])` so that the function only returns early if the cell is not black or has already been visited, allowing unvisited black cells to be processed.

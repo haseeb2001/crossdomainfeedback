@@ -1,0 +1,7 @@
+You implemented the dynamic programming state transitions correctly to determine if the target sum is achievable, which is the most complex part of this problem. However, your solution contains a logic error in the backtracking phase where you reconstruct the specific card placements.
+
+The bug occurs in the loop where you iterate backwards from the last card to the first. Your current code assumes that if the front side (H) was not used to reach the current sum, the back side (T) must have been used. This assumption is flawed because it does not verify if the back side actually leads to a valid previous state. If both sides are valid or if the logic skips a necessary check, you might subtract an invalid value or construct a path that was never actually computed as reachable.
+
+To fix this, you must explicitly verify that the back side transition is valid before taking it. Instead of a simple if-else structure, use an if-else if chain. First, check if the front side is valid; if not, check if the back side is valid by confirming the index is within bounds and the previous DP state is true. Only then should you subtract the back value and append 'T'. This ensures you strictly follow a path that exists in your DP table.
+
+By adding this explicit validation, your reconstruction will accurately trace back the decisions made during the DP phase. This small adjustment guarantees that the output string corresponds to a real solution, preventing runtime errors or incorrect answers on edge cases.

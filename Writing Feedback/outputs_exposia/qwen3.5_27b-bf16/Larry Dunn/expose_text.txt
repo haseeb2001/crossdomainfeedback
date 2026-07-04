@@ -1,0 +1,130 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{The Holographic AI Assistant}
+\subtitle{enhancing augmented reality devices by providing a physical presence}
+\author{Larry Dunn}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2454829}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+\section{Overview}
+During delicate surgical procedures, surgeons often use augmented reality (AR) screens to provide important patient data on two-dimensional flat panels. Understanding 2D data in the context of 3D anatomical features can be challenging. Surgeons may experience slower reaction times and increased mental strain when converting critical data due to flat screens that limit depth perception. These constraints can negatively impair procedure success. This issue is not limited to health, but also affects engineering and education, which rely on real-time data. Conventional AR technologies and flat screens limit user participation to two dimensions. Users struggle to connect the digital and real worlds due to technology's lack of tangible presence.
+
+ Artificial intelligence has enabled clever conversational systems, but they still rely on speech or screens and lack the depth and immediacy required for emergency circumstances.
+
+\section{The Potential of Holographic Assistants}
+Using a holographic assistant could greatly enhance the overall experience in surgical procedures. Imagine a surgical aide that provides real-time information and responds to the surgeon's actions. This kind of support can lead to significant improvements in several areas:
+
+\begin{itemize}
+    \item \textbf{Enhanced Spatial Awareness:} Helps surgeons gain a better understanding of depth and presence, facilitating navigation through the 3D surgical landscape.
+    \item \textbf{Emotional Engagement:} Fosters better communication and responsiveness with intuitive, human-like interactions.
+    \item \textbf{Immersive Interaction:} Merges the digital and physical realms, resulting in a more engaging user experience.
+\end{itemize}
+
+Holographic assistants are poised to elevate professional practices and educational experiences by transcending the limitations of traditional two-dimensional displays.
+
+\chapter{Approach}
+
+\section*{Addressing the Challenge: Leveraging Holographic Assistants for Critical Real-Time Tasks}
+
+\section{Current Landscape and Challenges}
+Recent developments in augmented reality (AR), particularly in fields like education and medical imaging, have led to a rise in professional responsibilities. However, the constant use of two-dimensional interfaces limits efficacy in complex situations like surgery.
+
+\subsection*{Issues with User Interfaces in 2D}
+The following challenges are presented by 2D surfaces:
+\begin{itemize}
+    \item \textbf{Lack of Depth Perception:} Users have trouble comprehending flat overlays in three-dimensional situations.
+    \item \textbf{Ineffective Decision Making:} Delays arise when presented data and actual facts are incompatible.
+    \item \textbf{Limited Immersion:} Current AR systems struggle to integrate digital and real-world aspects.
+\end{itemize}
+
+\subsection*{Insufficient Research}
+Even though holographic aids can produce a real three-dimensional presence, they are still not commonly used. 
+
+Their potential to enhance crucial activities in engineering and medical domains is an exciting yet unexplored study subject.
+
+\section{Theoretical Framework}
+
+This study is supported by two main theories:
+\begin{itemize}
+    \item \textbf{Embodied Cognition:} According to this theory, three-dimensional representations serve to improve spatial cognition since physical interactions are necessary for cognitive operations.
+    \item \textbf{Multimodal Interaction:} Using both visual and audible input improves user engagement while minimizing cognitive burden.
+\end{itemize}
+
+\textbf{The Importance of 3D Graphics:}  
+The transition from two-dimensional to three-dimensional interfaces is predicted to greatly improve user experiences and reduce mental strain, especially in high-stakes situations.
+
+\section*{Research Design using a Mixed Methods Approach}
+
+The project will take a mixed-methods approach to solve the research topics listed below. The cognitive burden, response times, and task efficiency of the holographic and 2D AR interfaces will all be evaluated objectively.
+\begin{itemize}
+    \item \textbf{Qualitative Evaluation:} Experts will conduct user interviews and case studies to evaluate usability and user experience.
+\end{itemize}
+
+\subsection*{Information Sources and Intended Users}
+The target audience consists of engineers and clinicians who employ augmented reality technologies to do vital jobs.
+
+\subsection*{Sample Size}
+Thirty experts were allocated equally into two groups: experimental (holographic assistance) and control (2D AR).
+
+\subsection*{Data Sources}
+Data sources include existing augmented reality systems, organized participant feedback, and custom holographic help prototypes.
+
+\chapter{Schedule}
+
+\section*{Project Schedule}
+
+\renewcommand{\arraystretch}{1.5} % Adjust row height for readability
+
+\begin{longtable}{|p{1cm}|p{4cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{Week} & \textbf{Task/Objective} & \textbf{Details} & \textbf{Deliverables} \\ 
+\hline
+1-2 & Research Topic Refinement \& Proposal Draft & Narrow down scope, refine research questions, finalize objectives. Consult with advisors. & Finalized research proposal \\ 
+\hline
+3-4 & Literature Review & Identify and review relevant academic papers, books, and technical resources. Focus on holographic AI and AR technologies. & Annotated bibliography \\ 
+\hline
+5-6 & Concept Development \& Framework Design & Define key concepts, develop research framework, and sketch methodology. Discuss with stakeholders. & Framework outline \\ 
+\hline
+7-8 & Methodology Planning \& Tool Selection & Choose tools (e.g., software for holographic rendering), finalize study design. Prepare a technical feasibility report. & Methodology report \\ 
+\hline
+9-12 & Prototype Development & Build the holographic assistant prototype. Test initial technical components for rendering and interaction. & Basic prototype ready \\ 
+\hline
+13 & Internal Testing \& Evaluation & Conduct tests on the prototype. Gather feedback for improvements. & Test results report \\ 
+\hline
+14-16 & Refinement of Prototype & Address feedback, fix bugs, and improve performance. Ensure stability and functionality. & Finalized prototype \\ 
+\hline
+17-18 & Experiment Setup \& Pilot Study & Set up experiments to evaluate the holographic assistant in a controlled setting. Conduct a small-scale pilot study. & Pilot study report \\ 
+\hline
+19-22 & Full Study Execution & Perform the full user study. Collect and analyze data using qualitative and quantitative methods. & Raw data and initial analysis \\ 
+\hline
+23 & Data Analysis Completion & Finalize data analysis. Identify trends and results relevant to research questions. & Analysis report \\ 
+\hline
+24 & Final Documentation \& Thesis Writing & Write and refine the final thesis based on the research process and findings. & Final thesis draft \\ 
+\hline
+25-26 & Review, Editing, \& Submission & Review the thesis, perform editing, and incorporate advisor feedback. Submit final version. & Submitted thesis \\ 
+\hline
+\end{longtable}

@@ -1,0 +1,16 @@
+{
+  "input": "./selected_samples.json",
+  "model": "deepseek-r1:32b-qwen-distill-fp16",
+  "approach": "both",
+  "approaches_resolved": [
+    "unified",
+    "multi_agent"
+  ],
+  "limit": 200,
+  "timeout": 900,
+  "cleanup_every": 5,
+  "sleep_after_cleanup": 2.0,
+  "resume": true,
+  "timestamp": "2026-03-28T00:37:48.425757",
+  "n_selected_submissions": 200
+}

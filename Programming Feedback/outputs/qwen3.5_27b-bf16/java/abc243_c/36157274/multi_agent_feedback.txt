@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of the problem structure by correctly grouping people by their Y-coordinates using a TreeMap, which is the essential first step to isolating potential collision lines.
+
+However, there is a critical logic error on line 32 where you update the minimum X-coordinate for people facing right. The code currently reads `p.xr = Math.min(p.xl, X[i])`, which incorrectly compares the new position against the maximum X of the left-facing group instead of the existing minimum of the right-facing group. This is a wrong variable usage that breaks the collision detection logic.
+
+The conceptual misunderstanding here is failing to maintain independent state for the two opposing directions. When processing a person facing right, you must update the boundary of the right-facing group by comparing against the current right-boundary (`p.xr`), not the left-boundary (`p.xl`). By mixing these variables, the algorithm loses track of the actual range of right-moving people, leading to false negatives or incorrect collision checks.
+
+To fix this, simply change the variable inside the Math.min function from `p.xl` to `p.xr`. This ensures that `p.xr` correctly stores the smallest X-coordinate among all people facing right on that specific line, allowing the subsequent comparison `p.xl > p.xr` to accurately detect if the two groups have crossed paths.

@@ -1,0 +1,8 @@
+BUG LOCATION: 23-26
+CODE: if(x + d - 1 < p.a()) {
+                ans ++ ;
+                x = p.b();
+            }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The greedy strategy incorrectly places the punch at the end of the current wall (`p.b()`) instead of the optimal position (`p.a() + D - 1`), which fails to maximize the reach of the punch to cover subsequent walls.
+FIX: Change the assignment `x = p.b()` to `x = p.a() + d - 1` to ensure the punch covers the maximum possible range starting from the current wall's left edge.

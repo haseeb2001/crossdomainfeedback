@@ -1,0 +1,7 @@
+Great effort on structuring your solution with helper methods and handling large inputs efficiently. Your approach of considering different cases based on the number of elements is a good start, but there is a critical logic error in your nested loops that prevents the correct answer from being found.
+
+The bug is located in the `getMin` method that takes three parameters `a`, `b`, and `c`. Inside the innermost loop, you check `if(t1.get(i).i == t3.get(j).i) continue;`. This condition incorrectly compares the index from the first list with the index from the second list instead of the third. You should be comparing `t1.get(i).i` with `t3.get(k).i` to ensure the element chosen for `c` is distinct from the one chosen for `a`.
+
+This mistake stems from a copy-paste error where the variable `j` was used instead of `k` in the comparison. Because of this, the code might skip valid combinations where the indices for `a` and `c` are actually different, or it might fail to skip invalid ones where they are the same. This leads to calculating the cost using the same array element for multiple requirements, which is not allowed.
+
+To fix this, simply change the variable in that specific condition from `j` to `k`. Ensure that every pair of indices being compared corresponds to the two lists currently being checked for uniqueness. This will allow your algorithm to correctly evaluate all valid combinations of three distinct elements.

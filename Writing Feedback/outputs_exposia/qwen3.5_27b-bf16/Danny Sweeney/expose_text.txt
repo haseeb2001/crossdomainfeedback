@@ -1,0 +1,128 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Eye contact with an AI assistant}
+\subtitle{Examine the influences of facial expressions of a visual representation of an AI assistant in an AR environment on the human's trust in the AI.}
+\author{Danny Sweeney}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2835600}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+In the last couple of years, the market of AR (augmented reality) devices has increased, and the possibilities of this technology have gotten more of the public's focus. Companies like \textit{Meta} with the \textit{Orion AI Glasses}, \textit{snap Inc.} with the \textit{SPECTACLES} or \textit{Apple} with the \textit{Apple Vision Pro} have made high investments in AR devices. While previous Virtual Reality (VR) headsets were mainly for gaming, the new generation of products shifted the focus to more professional work environments. Realistically, AR technology is not yet widespread in society because of limitations in hardware aspects like battery life or software aspects like the available applications, but future enhancements may make AR more suitable for everyday work and will be established as an alternative to a static desktop setup.
+
+At the same time, Large Language Models (LLMs) showed what is possible with virtual assistants. As the number of \textit{chatGPT} users suggests \footnote{https://www.linkedin.com/news/story/chatgpt-hits-100m-weekly-users-5808204/ 4.12.24}, there is a high demand for easy-to-use and useful LLMs. In the future, we may see more advanced AI assistants controlled by voice and integrated into our everyday usage of devices.
+
+% Anker
+With the increased usage of AR headsets and AI assistants, AI assistants will also be integrated into AR environments. The market and technology of AI assistants in AR environments are relatively new and challenge old ways of human-computer interaction. While classic voice assistants do not and can not have a visual representation, AR enables the assistants to provide one. Voice assistants mostly display an abstract circle or sphere to show that the assistant is listening. The research emphasized that a virtual agent's visual representation and anthropomorphism influence how we interact with the assistant \cite{mostajeran_anthropomorphism_2022}. A paper showed that a body representation has a measurable influence on the confidence in the agent's ability to influence the real world \cite{kim_does_2018}. Another paper showed that female representations of chatbots are more commonly forgiven in case of mistakes compared to male ones \cite{toader_effect_2020}. Also, one paper found that participants had a higher level of faith in the assistant if the assistant matched their own gender \cite{lee_social_2021}. This illustrates the importance of virtual representation and is why we should do further research in this area. To further research the aspects of trust and acceptance, we propose to enhance the AR experience with a realistic-looking AI assistant with facial expressions and examine acceptance and trust compared to a more abstract visual representation.
+
+% teaser and research question
+In this paper, we will discuss the following research question: 
+\begin{itemize}
+    \item  RQ1: What are the influences of different anthropomorphic representations of human interfaces of an AI assistant on the trust and acceptance of AI in augmented reality? In particular, what influence do the assistant's facial expressions have on the assistant's trust and acceptance?
+\end{itemize}
+
+\chapter{Approach} %How do you want to tackle the problem?+
+
+The novelty of this paper is to use precise facial expressions for an AI assistant in an AR environment. We combine multiple already existing technologies to build a virtual assistant with facial expressions powered by a Large Language Model. 
+
+\textbf{State of the Art} % - State of the art in existing relevant work
+
+Currently, there is no working product with the same feature sets as planned in this paper. All existing work considered more general aspects of the visual appearance of AI in AR. The work of Kim et al. used a full-body representation in AR and investigated the impact of speech, gestures, and locomotion on the user's perception of the agent \cite{kim_does_2018}. While this is an important base for this research, we will examine a different aspect. We assume that the face and facial expression are the most important aspects of communication. Therefore, this paper will focus on these aspects and will not use a full body representation as this would increase the potential risk of falling into the uncanny valley.
+
+Multiple researchers have already done artificial generation of facial expressions in different domains. There are existing frameworks to generate this facial expression with a facial expression generator using machine learning and facial expression recognition \cite{rawal_exgennet_2022}. While they concentrate on generating facial expressions for physical robots, we will adopt the approach for using it in AR.
+
+\textbf{Theoretical Framework} %- Theories and concepts you will use
+
+In this paper, we need multiple theoretical frameworks and concepts we will apply to our research question.
+
+First of all, we need a metric to measure trust. We will use the metric scale Xinyu Huang and Fridolin Wild proposed in \cite{huang_new_2021}. With this metric, participants will rate their experience with the AI interaction within competence, integrity, benevolence, and compassion. 
+
+Another important concept we need to consider is the uncanny valley theory proposed by Masahiro Mori. The uncanny valley theory assumes that the affinity of a robot does not rise linearly with the degree of human likeness but falls into a negative valley if the robot is too human-like but does not react as we would expect \cite{mori_uncanny_2012}. We use this theory to avoid side effects and will consider this aspect in the design of our AI assistant. We will design the assistant intentionally with a nonhuman skin color.
+
+The last important concept is the theory that facial expressions are essential to human-to-human communication. Facial expressions are the most important part of non-verbal communication and affect the other's cognition and behavior \cite{sagliano_editorial_2022}.
+
+\textbf{Methodology} % - How will you answer the RQ(s)?
+
+To answer our research question, we will conduct a user study with three user groups, each with 10 participants. Every participant will be in the same virtual test environment. The test environment will be a neutral but friendly-looking room with discreet colors and simple properties. The aim is to create an environment that feels natural, unlike a laboratory.
+
+Every participant will have a 20-minute conversation with the AI assistant, in which they will have some questions for which they have to get an answer from the AI assistant. These questions cover many different areas of knowledge. After that, the participants have the opportunity to talk freely with the AI. Finally, every participant has to fill out a questionnaire to rate the overall trust in the answers and the trust level of every question. Here, we will use the trust metric Xinyu Huang and Fridolin Wild suggested in \cite{huang_new_2021}. 
+
+The composition of the participants is diverse. Each group will contain 10 participants of different ages and social backgrounds. The participants should be as representative as possible of our (European) society. We will have 30 participants and 600 minutes of interaction with the assistant. 
+
+We will devide the participants into the following scenarios: 
+
+\begin{enumerate}
+   \item Group 1 will interact with an AI assistant with a realistic face and emotional facial expression while speaking. We will only use a visual representation from the shoulders up to reduce complexity. The emotions are as human-like as possible. The voice and facial expressions are coordinated to give the best possible expression. To avoid the uncanny effect, the assistant will not have a human-like skin color. Instead, we will use a neutral grey color. 
+    \item Group 2 will interact with an AI assistant without a detailed face and emotions but with a more abstract representation of a human face.
+    \item Group 3 is the control group and will only interact with a voice assistant and will not see any visual representation of the assistant. 
+\end{enumerate}
+
+All assistants will use the same voice, and AI1 and AI2 will use the same skin color. 
+
+\textbf{Limitation and potential difficulties}
+
+Finding representative participants may be challenging. The results may not be generalizable if the selection does not represent society. It is also possible that our results do not provide enough evidence to answer the research question. In this case, more experiments are needed with more participants to get statistically relevant results. The limited scope of this research does not allow us to extend the number of participants.
+
+User studies always have difficulties controlling all parameters which could influence the results. As testing visual representations has many parameters that affect the perception of the AI consciously and unconsciously, we may have unwanted side effects. As seen in the motivation, parameters like the gender representation of the assistant play an important role in the interaction. In the scope of this paper, we can not conduct enough tests and cross-tests to ensure no side effects are affecting our results. Further research will be necessary to verify the results. 
+
+\chapter{Schedule}
+
+\begin{tabular}{|>{\centering\arraybackslash}m{0.06\linewidth}|>{\centering\arraybackslash}m{0.1\linewidth}|>{\centering\arraybackslash}m{0.2\linewidth}|>{\raggedright\arraybackslash}m{0.55\linewidth}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordinate the team\\ 
+1 & 2& Theoretical research& Searching for theoretical literature about facial expressions in robotics, LLMs in AI assistants, holographic visualization in AR, and other needed theoretical knowledge\\
+ 1& 3& Practical research&Search for practical implementation of the AI assistant in AR\\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2& 5 (d. 1-2)& Plan development& create a work plan to develop all necessary software for the study,  fine-tune methodology of experiment\\
+ 2& 5 (d. 3-5)& Start development&start the development of assistant with facial expressions\\
+ 2 & 6& AI development&further development\\ 
+2 & 7-8& AR Development& Build the AR environment to test the AI-assistant\\
+ 2& 8& Hardware setup and experiment environment&organize and first test of the AR hardware, organize experiment environment, create questionnaire\\ 
+\hline
+3& 9-10& Finish development & parallel to recruitment finish the development and test the system\\
+ 3 & 9-10 & Recruitment &Selecting and acquiring participants, check if participants represent society\\ 
+3 & 11 & Data Collection & Conducting experiments \\ 
+3 & 12 & Data Preparation & Preparing and pre-analyzing the collected data to get an overview of the results\\ 
+\hline
+4 & 13-14& Quantitative Analysis& Detailed analysis of quantitative data\\ 
+4 & 15-16 &  Qualitative Analysis& Analysis of qualitative results\\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time and final submission\\ 
+\hline
+\end{tabular}
+
+I hereby declare that the AI-based text tool Grammarly has been used in
+this work to improve sentence structure, word choice, grammar,
+and spelling. This was not further marked.

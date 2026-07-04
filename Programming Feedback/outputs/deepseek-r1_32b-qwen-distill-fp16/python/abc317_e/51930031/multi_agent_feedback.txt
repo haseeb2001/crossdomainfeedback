@@ -1,0 +1,9 @@
+Your approach to marking the lines of sight and using BFS for finding the shortest path is a good start. However, there's a critical issue in how you're handling the line-of-sight calculations.
+
+The bug lies in how you mark squares as blocked ('*') when they are actually passable. Specifically, your code doesn't correctly stop marking when it encounters obstacles or other people. For example, if a person is facing east and there's an obstacle to their right, your current logic continues marking all squares beyond the obstacle as blocked, which isn't correct.
+
+The conceptual misunderstanding here is that you're not properly simulating how lines of sight work in the problem. A line of sight should stop at the first obstacle or another person, not continue until the end of the grid. This means that your current approach over-blocks certain squares, making them inaccessible when they shouldn't be.
+
+To fix this, you need to modify the loops that mark lines of sight. For each direction (east, west, south, north), you should iterate through the cells and stop marking as soon as you encounter an obstacle ('#') or another person ('>', '<', 'v', '^'). This way, only the squares directly in line with a person's view until the first blocking element are marked as blocked.
+
+By addressing this issue, your code will correctly identify which squares are blocked by lines of sight and allow for accurate pathfinding. Keep up the good work, and let me know if you need further clarification!

@@ -1,0 +1,7 @@
+You have correctly implemented the event simulation logic using two priority queues to manage the queue of people and their return times, which is the core algorithmic challenge of this problem.
+
+However, there is a critical logic error on line 23 where you declared the `ans` array as `int[]`. This causes an integer overflow because the total amount of noodles a single person can accumulate exceeds the maximum limit of a 32-bit signed integer. Given that there are up to 200,000 events with each potentially adding up to 1 billion noodles, the sum can easily reach 200 billion, which far surpasses the roughly 2 billion limit of the `int` type.
+
+The conceptual misunderstanding here involves underestimating the potential magnitude of cumulative sums in competitive programming. While individual inputs fit within standard integer ranges, the aggregation of these values over many iterations often requires 64-bit integers to prevent data corruption. Your current code silently wraps around negative values when the limit is exceeded, leading to incorrect final outputs for large test cases.
+
+To fix this, simply change the declaration of the `ans` array from `int[]` to `long[]`. This ensures that the variable can safely store the large sums without overflow. Additionally, make sure to update the accumulation line `ans[u] += w` to handle the long type correctly, though Java handles the promotion automatically if the array is long. This small change will ensure your solution passes all test cases correctly.

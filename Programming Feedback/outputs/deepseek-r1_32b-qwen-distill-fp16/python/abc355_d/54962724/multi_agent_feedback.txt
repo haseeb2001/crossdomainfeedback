@@ -1,0 +1,7 @@
+Your approach to sorting the intervals and using binary search is a good start for efficiently counting intersecting pairs. However, there's a logic error in how you're calculating the number of valid pairs.
+
+The bug is in lines 13-14 where you use `bisect_right` and then subtract `2` from the result. This incorrectly reduces the count by one extra, leading to an undercount of valid intervals. The issue arises because you're not correctly accounting for all intervals that start before or at the current interval's end.
+
+The conceptual misunderstanding is in how you handle the indices after finding the position with `bisect_right`. You should subtract only `i + 1` instead of `2` to exclude the current interval and count all valid pairs up to that point.
+
+To fix this, change `j - 1 - 1` to `j - i - 1`. This adjustment ensures you correctly count all intervals starting before or at the current interval's end while excluding the current interval itself. Keep up the good work, and remember to carefully test edge cases when working with binary search!

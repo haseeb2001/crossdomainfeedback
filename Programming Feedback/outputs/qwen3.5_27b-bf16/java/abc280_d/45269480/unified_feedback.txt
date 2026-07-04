@@ -1,0 +1,7 @@
+Great effort on implementing a binary search solution combined with prime factorization; this is a sophisticated approach for this problem. However, there is a critical logic error in your Legendre's formula calculation that causes incorrect results for larger inputs.
+
+The bug is located in the inner `while` loop where you calculate the exponent of a prime factor. Specifically, the line `w*=l` will eventually cause an integer overflow because `w` grows exponentially. When `w` exceeds the maximum value a `long` can hold, it wraps around to a negative number or zero, causing the loop condition `i/w>=1` to behave unpredictably or loop infinitely. This is a classic overflow error that breaks the mathematical logic of counting prime factors.
+
+This mistake stems from a misunderstanding of how to safely compute powers in a loop without risking overflow. Instead of multiplying the divisor `w` by the prime `l` repeatedly, you should divide the number `i` by the prime `l` in each iteration. This approach avoids large intermediate values entirely and correctly counts how many times the prime divides the factorial.
+
+To fix this, replace the multiplication logic with a division loop. Instead of updating `w` by multiplying it, update the temporary variable representing the current number by dividing it by the prime factor. This ensures the loop terminates correctly and the count remains accurate even for the maximum constraints of the problem.

@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 1 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 0
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 1
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal presents a compelling and timely topic, effectively leveraging the decline in museum engagement post-pandemic to justify the need for immersive AI solutions. The integration of Social Presence Theory provides a solid theoretical anchor for your argument regarding the necessity of physical presence in digital interactions. Additionally, your mixed-method approach, combining expert interviews with prototype development, demonstrates a thoughtful strategy to address both technical and human-centric aspects of the problem.
+
+However, the scope of the project is currently too ambitious for a Bachelor's thesis. Developing a functional holographic AI assistant that accurately simulates historical personalities, handles ethical data constraints, and undergoes user testing within six months is unrealistic. The research question is also too broad, asking "how" to train and implement a complex system rather than investigating a specific aspect of the user experience or a particular technical limitation. You must narrow the focus to a specific, manageable component, such as evaluating the impact of holographic presence on perceived historical accuracy compared to a standard chatbot.
+
+Furthermore, the writing requires significant polishing to meet academic standards. There are frequent spelling and grammatical errors (e.g., "espacially," "implicate," "combing," "acurracy") that undermine the professionalism of the document. The literature review needs deeper synthesis; currently, sources are listed rather than critically analyzed to show specific gaps your work fills. Finally, the methodology lacks detail on how you will ensure historical accuracy in your training data, which is a critical ethical and technical hurdle you must address more concretely.

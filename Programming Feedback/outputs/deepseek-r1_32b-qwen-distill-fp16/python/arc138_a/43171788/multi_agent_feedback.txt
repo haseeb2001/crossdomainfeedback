@@ -1,0 +1,12 @@
+Your approach to solving the problem is creative, and you've made an effort to find a way to efficiently determine the minimum number of swaps needed. However, there's a critical issue in your logic that needs addressing.
+
+The bug lies in how you calculate the minimum number of operations (lines 13-17). Specifically, your code assumes that any larger element in R can be swapped into L to increase the sum, but this isn't always true. You're not verifying whether swapping such an element actually results in a higher sum or if it's even possible due to the constraints of adjacent swaps.
+
+The conceptual misunderstanding here is that you're treating all elements in R as potential candidates for increasing the sum, without considering their actual contribution when swapped into L. For example, swapping a larger element from R into L might not always lead to an increase in the total score if other elements in L are smaller or if the swap doesn't affect the first K elements correctly.
+
+To fix this, you need to modify your approach to:
+1. Identify valid swaps that actually increase the sum of the first K elements.
+2. For each valid swap, calculate the minimum number of operations required accurately.
+3. Ensure that no such swap is possible before returning -1.
+
+This requires a more precise way of tracking which elements in R can contribute to increasing the score and how many swaps are needed for each case.

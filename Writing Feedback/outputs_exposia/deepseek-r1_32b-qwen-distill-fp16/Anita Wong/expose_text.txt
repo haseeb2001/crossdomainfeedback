@@ -1,0 +1,123 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Enhancing Personalized Cancer Treatments Through AI-Driven Analysis of the Tumor Microenvironment}
+\subtitle{Generative AI in Healthcare}
+\author{Anita Wong}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2812539}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Cancer remains one of the most complex and devastating diseases, claiming nearly 10 million lives each year globally \cite{global_cancer_stats}. As we advance into an era of artificial intelligence (AI) and computers being smarter than their creators, AI has emerged as a transformative tool for designing individualized cancer treatment plans. AI-driven systems analyze genetic, imaging, and clinical data to identify optimal therapeutic approaches tailored to each patient \cite{indiv_treatment_ai}. However, a clear oversight persists: These models often neglect the tumor microenvironment (TME), one of the key determinants of tumor progression, immune evasion, and treatment response. What if AI’s computational power could extend beyond genomic and clinical data to comprehensively decode the TME and adjust treatment plans accordingly?
+
+The tumor microenvironment is a critical yet underutilized frontier in cancer research. It influences how tumors grow, spread, and respond to therapies, making it an essential target for personalized treatment strategies \cite{tme_general}. Yet, its inherent heterogeneity and multi-dimensional nature make it exceptionally challenging to study using traditional methods. Although machine learning has been applied to other areas of oncology, it has largely overlooked the TME’s complexity and it's impact on tumor growth and development. Existing models for individualized cancer treatment predominantly focus on genomic and molecular tumor markers \cite{cancer_targets_ai}, leaving TME-specific factors underexplored. This gap hinders the development of therapies that address the full biological landscape of a patient’s cancer.
+
+In the broader academic and clinical landscape, there is growing recognition of AI's potential to revolutionize oncology. AI excels in processing large, complex datasets, uncovering patterns that are invisible to human analysis. However, current AI models rarely incorporate the dynamic interplay within the TME, such as immune cell infiltration, stromal interactions, or extracellular signaling pathways \cite{tme_ai}. This omission limits their precision and applicability in real-world therapeutic settings, where TME factors can significantly alter treatment efficacy.
+
+This research addresses the critical gap in current AI-driven cancer research by integrating the impact of the tumor microenvironment into data analysis workflows for personalized treatment planning. 
+We will discuss the landscape of adapting current AI-enhanced data analysis to the importance of TME, address the limitations of current AI models in incorporating TME data and explore the anticipated improvement of personalized treatment prediction.
+By leveraging advanced AI techniques to model the heterogeneity of TME, this research aims to generate valuable insights that are both biologically meaningful and clinically useful, paving the way for more comprehensive and effective cancer therapies.
+
+\chapter{Approach}
+
+\section{State of the Art}
+
+AI applications in oncology have advanced genomics-based treatment selection, therapy targeting, and patient stratification. Deep learning models analyze genomic datasets to predict treatment responses, and machine learning aids in identifying molecular biomarkers for therapy selection \cite{cancer_targets_ai}. However, these approaches often overlook the tumor microenvironment (TME), a dynamic factor critical to cancer progression and treatment efficacy. While experimental studies have explored TME's biological functions, few leverage AI to analyze its complex, multi-dimensional nature.
+
+Key limitations in current methods include:
+
+\begin{itemize}
+    \item \textit{Limited TME Integration:} AI models often neglect cancer cell interactions with the microenvironment, focusing on genomic and proteomic data.
+    \item \textit{Scalability Challenges:} High-dimensional, heterogeneous TME datasets pose difficulties for traditional machine learning.
+    \item \textit{Lack of Personalization:} Few studies consider patient-specific TME characteristics essential for personalized treatment.
+\end{itemize}
+
+\section{Theoretical Framework}
+
+The theoretical foundation for this research is built on the interplay between AI-driven data analysis and Systems biology. 
+
+Although \textit{Artificial Intelligence} is a very broad concept, some of it's particular applications are already used. The concepts of Data Science, Semi-supervised and Reinforcement Learning algorithms have already been used to predict individualized treatment plan \cite{treatment_plan_pred} and complications of brain cancer \cite{ss_learning_predictions_cancer}. Both research findings hold exceptional potential for advancing the understanding of TME datasets and enhancing the accuracy of personalized treatment plan predictions.
+
+\textit{Systems biology} defines TME as a dynamic and multi-faceted system where interactions between cancer cells, immune cells and extracellular components drive tumor growth and response to treatment \cite{systems_bio_tme}. This approach focuses on capturing the cellular heterogeneity, the spatial organization of immune cells, and the interactions between stromal and tumor cells—factors that are critical to understanding cancer progression and therapeutic outcomes \cite{systems_bio_tme}. These aspects provide the foundation for computational models that can represent the complexity of the TME in a meaningful way.
+
+\section{Methodology}
+
+\subsection{General}
+
+Research will be conducted using mixed methods, combining quantitative modeling and data integration techniques.
+
+As analysing tumor microenvironment is pretty complex and it requires significant compute resources \cite{compute_res_analysis}, Generative Adversarial Networks (GANs) will be trained to "compress" essential features of TME into separate datasets for further analysis of TME's impact on personalized cancer treatment. Sequenced tumor microenvironments will be taken from public databases.
+
+The AI model from paper \cite{treatment_plan_pred} will be used as the basis for predicting cancer treatment plans. The model will be enhanced using the datasets retrieved above as training data.
+
+\subsection{Testing and Evaluation}
+
+The methodology leverages Generative Adversarial Networks for feature compression of the tumor microenvironment (TME) data, which is then used as input for the AI model to predict individualized treatment outcomes. Testing this approach involves evaluating both its conceptual soundness and practical effectiveness.
+
+The quality of the GAN's data compression will be assessed using metrics such as Mean Squared Error (MSE) and Structural Similarity Index (SSIM). These metrics will compare the GAN-generated features with the original TME data to determine whether essential biological information is preserved.
+
+The treatment plan predictive model's ability to use GAN-compressed TME data as input will be tested by comparing its predictive accuracy before and after integrating this data. Performance improvements will be measured using metrics such as accuracy, precision, recall, and F1-score. The performance of the AI model using GAN-enhanced TME datasets will be compared to baseline models. 
+
+The methodology will undergo evaluation by experts in both AI and Systems Biology. Their feedback will help assess whether the integration of these fields accurately reflects biological processes and if the model is suitable for clinical applications.
+
+\subsection{Limitations}
+
+While the model’s predictions will be tested against known treatment outcomes, real-world clinical validation is needed to confirm the model’s accuracy and efficacy in guiding actual treatment decisions. This requires extensive collaboration with healthcare professionals and integration with clinical workflows.
+
+The model’s ability to generalize to diverse patient populations is an important concern. The datasets used in training might not fully represent all demographics, potentially limiting the applicability of the model in clinical practice.
+
+Also, the use of GANs and large-scale TME datasets requires significant computational resources. This may limit the practicality of deploying the approach in resource-constrained environments, such as smaller healthcare facilities or in real-time clinical applications.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Review & Searching for relevant literature, initial analysis \\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework and methodology \\ 
+2 & 7 & Concept Development & Drafting an interview or analysis guide \\ 
+2 & 8 & Scenario Planning & Designing simulation scenarios or experiments \\ 
+\hline
+3 & 9-10 & Recruitment & Selecting and acquiring participants \\ 
+3 & 11 & Data Collection & Conducting interviews or experiments \\ 
+3 & 12 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & Detailed analysis of qualitative data \\ 
+4 & 15-16 & Quantitative Analysis & Analysis of quantitative results \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}

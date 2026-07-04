@@ -1,0 +1,7 @@
+You demonstrated strong initiative by implementing a sieve to generate primes and attempting to use binary search for efficiency, which is the correct high-level strategy for handling the large constraint of $N \le 10^{18}$.
+
+However, there is a critical logic error in your counting loop around lines 33-34. The condition `p * p * p * primes.get(mid) <= N` incorrectly calculates the value as $p^3 \times q$ instead of the required $p \times q^3$. Additionally, your binary search range allows `mid` to be less than or equal to the current index `i`, which violates the problem constraint that the prime $p$ must be strictly less than $q$.
+
+This mistake stems from a misunderstanding of the formula structure and the index relationship required to enforce $p < q$. Since you are iterating through primes where `primes.get(i)` is $p$, the candidate for $q$ must come from a later index in the list. Your current code effectively swaps the roles of the primes and fails to filter out cases where $p \ge q$, leading to an incorrect count.
+
+To fix this, update the condition to `p * primes.get(mid) * primes.get(mid) * primes.get(mid) <= N` to correctly represent $p \times q^3$. Furthermore, initialize your binary search upper bound `ng` to `i + 1` instead of `i` to ensure that the selected $q$ is always strictly greater than $p$. This adjustment will align your logic with the problem statement and produce the correct result.

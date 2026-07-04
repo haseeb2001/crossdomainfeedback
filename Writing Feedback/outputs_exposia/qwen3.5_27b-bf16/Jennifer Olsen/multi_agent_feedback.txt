@@ -1,0 +1,7 @@
+Your proposal effectively establishes the high societal relevance of Major Depressive Disorder and correctly identifies a critical tension between AI safety filters and diagnostic accuracy. The integration of health communication theory and computational ethics provides a promising conceptual foundation for exploring this ethical dilemma.
+
+However, the current scope is unrealistic for a Bachelor's thesis, particularly regarding the plan to access anonymized patient reports and compare restricted versus unrestricted commercial models. These tasks present significant legal, ethical, and technical barriers that are unlikely to be resolved within your timeline. You must immediately narrow your focus to a feasible dataset, such as publicly available social media text or simulated clinical vignettes, rather than relying on hospital partnerships.
+
+Additionally, your research questions need to be refined from broad inquiries into precise, testable hypotheses. The theoretical framework requires deeper analytical rigor to explicitly explain how specific filtering mechanisms disrupt linguistic patterns, rather than merely describing the theories. Finally, please address the frequent grammatical errors and awkward phrasing to ensure the document meets academic standards.
+
+By grounding your methodology in accessible data and sharpening your research questions, you can transform this ambitious idea into a rigorous and achievable study. I encourage you to revise the proposal to reflect these practical constraints while maintaining your strong ethical focus.

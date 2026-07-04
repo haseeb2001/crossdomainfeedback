@@ -1,0 +1,7 @@
+Great effort on structuring your input handling and attempting a bitwise solution. Your approach correctly identifies that the sum of bits in x and y must relate to s and a, but there is a critical logic error in your boundary condition check.
+
+The bug is in the line where you check if s is less than or equal to a. You currently print "No" if s <= a, but this is incorrect because x AND y = a implies that both x and y must have all the bits of a set. Therefore, the minimum possible sum x + y is exactly 2*a (when x = a and y = a). If s equals 2*a, a valid solution exists, yet your code rejects it because 2*a is greater than a, but if s were somehow equal to a (which is impossible for non-negative x,y unless a=0), the logic fails. More importantly, if s < 2*a, no solution exists, but your condition s <= a is too weak and misses cases where a < s < 2*a.
+
+The conceptual misunderstanding lies in the relationship between the bitwise AND and the arithmetic sum. Since x AND y = a, both x and y must contain the bits of a. This means x >= a and y >= a, so their sum s must be at least 2*a. Your current check only ensures s > a, which allows invalid cases where s is between a and 2*a. You need to verify that s is at least 2*a before proceeding to the bitwise check.
+
+To fix this, change your initial condition to check if s is less than 2*a instead of less than or equal to a. If s is smaller than twice a, immediately output "No". This ensures you only proceed to the bitwise validation when the sum is theoretically large enough to support the required AND value.

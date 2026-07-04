@@ -1,0 +1,34 @@
+The student's code has a logic error in how it checks whether the array can be sorted. The approach of grouping elements by their modulo with K and sorting each group is correct, but the way the final comparison is done is flawed.
+
+**BUG LOCATION:** Lines 13-15
+**CODE:**
+```python
+for i in range(n):
+    if asort[i] != aksort[i%k][i//k]:
+        print("No")
+        exit()
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly assumes that the sorted groups can be directly mapped to the sorted array by index, which doesn't account for how elements are swapped within their respective groups.
+**FIX:** Instead of comparing each element in the original and sorted arrays directly, we should reconstruct the array from the sorted groups and then compare it to the fully sorted array.
+
+Here's the corrected code:
+
+```python
+n,k=map(int,input().split())
+a=list(map(int,input().split()))
+asort=sorted(a)
+
+ak=[[] for _ in range(k)]
+for i in range(n):
+    ak[i%k].append(a[i])
+
+aks = []
+for group in ak:
+    aks.extend(sorted(group))
+
+if aks == asort:
+    print("Yes")
+else:
+    print("No")
+```

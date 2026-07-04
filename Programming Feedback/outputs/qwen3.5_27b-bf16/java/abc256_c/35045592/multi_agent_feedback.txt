@@ -1,0 +1,7 @@
+You have correctly identified the four independent variables needed to solve this grid problem and structured your nested loops to iterate through their possible values, which is a solid approach for this constraint size.
+
+However, there is a critical logic error in your final validation step on line 22. Your code currently checks if the calculated value for the bottom-right cell is positive when derived from the third row sum and also positive when derived from the third column sum. The issue is that you are treating these as two separate checks rather than verifying they represent the exact same number.
+
+The conceptual misunderstanding lies in how the grid constraints interact at the intersection of the last row and last column. Since the cell at position (3,3) is part of both the third row and the third column, the value calculated as `h3 - (c + d)` must be mathematically identical to the value calculated as `w3 - (a + b)`. Your current code counts a solution even if these two results are different positive integers, which violates the problem's requirement that a single number must be written in that specific square.
+
+To fix this, you need to add an equality check to your conditional statement. Instead of just ensuring both derived values are greater than or equal to one, you must also verify that `h3 - (c + d)` is exactly equal to `w3 - (a + b)`. This ensures that the single number placed in the bottom-right corner satisfies both the row and column sum requirements simultaneously.

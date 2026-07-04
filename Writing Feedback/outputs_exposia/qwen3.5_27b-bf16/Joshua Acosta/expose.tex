@@ -1,0 +1,201 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{From simulation to reality: Synthetic data in healthcare}
+\subtitle{An analysis of the validity of AI-generated data in clinical research}
+\author{Joshua Acosta}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2276159}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+Imagine conducting medical research without using real patient data, therefore ensuring privacy and confidentiality while utilizing technological innovation to achieve precise and reliable results.\\
+The use of artificial intelligence (AI) and machine learning (ML) in healthcare has seen massive growth in recent years. These technologies make more precise diagnoses possible, improve prediction models, and provide more efficient treatments by analyzing medical data. AI and ML depend heavily on the availability of high-quality datasets with versatile properties. Due to privacy concerns as well as restricted sharing policies such datasets aren’t readily available, which has led to the emergence of synthetic data generation. \cite{ibrahim2024generativeaisyntheticdata}\\
+\\
+Synthetic data is used in many fields of healthcare, for example in the development of medications, the creation of simulated scenarios in medical training, or in clinical studies in the form of generated patient data. A key driver for this progress is the continuous advancement in generative AI, which is one of the primary methods used in creating synthetic data.\cite{PEZOULAS20242892} Generative AI refers to AI models designed to analyze and learn from existing data to create new content which could be text, images, or other types of media. \cite{educsci14020172}\\
+\\
+Synthetic data consists of artificially generated data and is a tool to overcome the quality and privacy problems with real patient data \cite{math10152733}. Because synthetic data are not collected or measured like real data, they can be of much higher quality. At a conceptual level, synthetic data is not real data, but data generated from real data and has the same statistical properties as the real data.\cite{emam2020practical} To be effective synthetic data must be generated properly, and must be consistent with the distribution of the original data.\cite{math10152733}\\
+\\
+In addition, synthetic data significantly accelerates the data acquisition process as it provides fast and unrestricted access to extensive and diverse datasets, without regulatory hurdles or data protection delays. This is because synthetic data doesn't have privacy regulations so the researchers have access to an infinite amount of unrestricted data. They create a cost-effective alternative to real patient data, that serves as the basis for innovations in healthcare in a much shorter time frame. Even though synthetic data have a lot of advantages, there are also risks involved. A key concern is the risk that the generated data may reflect and increase existing biases from real datasets, potentially leading to incorrect conclusions in the models. Therefore, it is vital to ensure that synthetic data not only align with the original data but also realistically represent all relevant medical relationships and variables.\\
+\\
+This raises the question of the extent to which the use of synthetic data might impact the reliability and representativeness of clinical trial results, particularly in critical application areas where the accuracy of the data is crucial. Furthermore, concerns arise whether potential biases in the generated data could introduce risks or lead to potentially fatal misdiagnoses.
+
+
+\chapter{Approach}
+
+The current state of the art regarding synthetic data in healthcare generated through AI focuses on data generation through Generative Adversarial Networks (GANs) \cite{chakraborty2023yearsgenerativeadversarialnets}. Introduced in 2014 by Goodfellow and others \cite{goodfellow2014generativeadversarialnetworks}, GANs are a concept in ML that has been greatly refined since then. This concept involves two neural networks working against each other: A generator and a discriminator. In the training process, the networks compete in a zero-sum game, which means one player's win is the loss of the other player. In essence, the functions of the two networks are opposite to each other and they both have to optimize their goal. As the name suggests the generator generates data based on real datasets. The generated data has to be indistinguishable from the real data. The discriminator on the other hand has to differentiate the real data from the fake ones. After completing the training period, the GAN can produce new synthetic data based on the dataset it was trained with.\\
+\\
+This data is then utilized in healthcare for example in clinical studies and AI model training. Multiple studies investigate the usage of GANs to create synthetic patient data. In 2017, Choi and others created medGAN (medical GAN) to generate multidimensional and discrete patient data for a multitude of applications \cite{choi2018generatingmultilabeldiscretepatient}. In their work, they were able to achieve remarkable results regarding the advancement in the generation of synthetic healthcare data while improving patient privacy by creating realistic but anonymized data. In another study from 2018 conducted by Frid-Adaar and others \cite{fridadar2018syntheticdataaugmentationusing}, they used GANs to generate synthetic computed tomography (CT) images to improve a liver lesion classification model. The study showed an improvement of 7\% when using synthetic data CT images while comparing the results without and with using synthetic data \cite{fridadar2018syntheticdataaugmentationusing}. There are many other studies, that show similarly promising results, however, the biggest challenges currently include the lack of standards and validation methods, concerns around bias and fairness as well as insufficient guarantees for data protection. Without concise guidelines, there is no consistent way to determine if the data generated by GANs can be reliably used in clinical trials or medical research, potentially leading to inconsistencies in findings.\\
+\\
+The theoretical framework for this paper is based on two general concepts: Campbell and Stanley’s theory of validity published in 1963 \cite{campbell2015experimental} and the bias-variance decomposition theory \cite{inproceedings}.\\
+The theory of validity provides a structural comprehension of how to interpret study results and generalize those. This concept uses internal validity to analyze whether the results are caused by the experiment or by other uncontrollable factors. Furthermore, it also uses external validity to analyze the generalizability of the results on real patient data.\\
+The bias-variance decomposition in addition examines the impact that bias and variance have on the performance. Bias and variance tend to work against each other, which means that a reduced bias often increases the variance and vice versa. The goal is to minimize both. High bias is caused by strong and unrealistic assumptions about the data which cause inaccurate predictions. High variance is caused by high model sensitivity to minimal variations which means the model is only reliable for the training data and not applicable to other data. Bias and variance are used to evaluate the quality of synthetic data. If the synthetic data has a high bias, the resulting model predictions may be inaccurate. In the same way, if the data has high variance, it may perform well on the training dataset but disappoint in real-world scenarios.\\
+Those two theories together provide a foundation to evaluate the potential and limitations of synthetic data in healthcare.\\
+\\
+This research uses a mixed method approach, combining source research and qualitative interviews to determine the reliability and representativeness of trial results using synthetic data. This approach allows for an analysis of existing and objective data and combines the findings with knowledge and real-life experiences from experts in the field.\\
+\\
+The source research includes high-quality scientific articles, experimental documentation, case studies, and research papers that investigate the use of synthetic data in healthcare. To ensure the quality of the sources, a thorough review will be applied. Only articles published since 2020, pulled from renowned, peer-reviewed journals and academic databases are included. From the giant pool of available sources, those comparing synthetic data generated by GANs and real patient data in clinical trials and the ones evaluating the impact of synthetic data on reliability and representativeness have to be identified to be analyzed for this research. This provides an understanding of the effects synthetic data has in clinical trials and can be used to establish the different effects it has in different areas of application.\\
+\\
+The interviews will be conducted with about 10-20 researchers and experts in this field, who have previous experience using synthetic data in healthcare. This will help lay the foundation regarding the current state of using these technologies, especially considering the benefits and difficulties. When possible, the interviews are going to be conducted in person, and otherwise in the form of a self-administered questionnaire. The questions will inquire about the amount and form of synthetic data they used before and the difficulties they have encountered. The biggest focus will be on their experience with bias and variance and data validity, the effects the encountered problems caused, and their opinion on its advantages and disadvantages. Afterward, the results will be analyzed, and together with the source research, they deliver significant insight into the comparability of synthetic data and real patient data, and the effects of bias and variance on the validity of the results.\\
+\\
+A potential difficulty in this methodology is ensuring the quality of the sources. Since the sources are from other researchers the vetting process to ensure high-quality has to be very thorough and excessive. However, the biggest hurdle is getting experts with the required credentials to interview. Researchers are oftentimes very busy and it is very hard to get an interview appointment, which is why the interviews can also be conducted in the form of self-administered questionnaires. It is normally better to conduct interviews in person in case of follow-up questions and for a better understanding, nevertheless in cases when in-person interviews aren’t possible, self-administered ones suffice.\\
+\\
+The goal of this research is to analyze the effects of synthetic data on reliability and representativeness in clinical trials and the validity of the synthetic data, to analyze the risks and benefits, and to identify the areas it is best suited for. This methodology will help answer those questions and provide recommendations for the future use of synthetic data in healthcare to maximize the benefits.
+
+
+
+\chapter{Schedule}
+
+
+\begin{tabular}{|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{4.2cm}|m{9.6cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1-2 & Planning & Creating a detailed work plan, coordination, Formulating RQ(s), \\ 
+1 & 3-4 & Literature Research & Searching for relevant literature, evaluating the validity of the research (based on peer-reviews) \\ 
+1 & 4 & Concept & Developing a concept for the paper structure, creating a mind map on the ideas and possible implementations\\ 
+\hline
+2 & 5 & Theoretical Framework & Developing the theoretical framework, deciding on the theoretical foundation \\ 
+2 & 6 & Develop Methodology & Deciding on the methodology, which methods are best suited for this research, which are feasible \\ 
+2 & 7 & Find Interviewees & Contact a multitude of researchers and scientists to schedule possible interviews with them \\ 
+2 & 8 & Conduct source Research & Search all the databases and journals for relevant and recent papers, Evaluate the sources on their quality and Relevance for the RQs \\ 
+\hline
+3 & 9 & Design Interview & Create the first draft for the interview with all important questions \\ 
+3 & 10 & Interview revision & proofreading, have a neutral person test the interview and give feedback on the structure, rewrite the interview \\ 
+3 & 11-12 & Data Collection & Conducting interviews, collect all important data from the source research \\ 
+\hline
+4 & 13-14 & Analyze source research & detailed analysis on all the relevant source research, formulate the findings into the paper \\ 
+4 & 15 & Analyze interview results & detailed analysis on the results and integrate into all the other research \\ 
+4 & 16 & Buffer for delayed interviews & In case of timing issues with scheduling all the interviews \\ 
+\hline
+5 & 17 & Conclusion & Writing the conclusion for the paper \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Additional data + Last Changes & Revising all the data in case some results were missing \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Title+Subtitle & Come up with a compelling and fitting title and subtitle \\ 
+6 & 22 & Final Editing & Final proofreading, Letting someone else proofread, stylistic and formal adjustments \\ 
+6 & 23-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\vspace{7em}  % Optional: Abstands zwischen der Bibliographie und dem Disclaimer
+
+\textbf{Disclaimer:} This work was created independently and the language was revised with the help of ChatGPT.
+
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

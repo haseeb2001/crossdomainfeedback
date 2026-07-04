@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 0
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 0 | AP7: 0
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 1
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal addresses a timely and relevant problem regarding learning gaps caused by remote education, particularly in chemistry. The motivation is well-supported by recent data, and the idea of combining AI with Augmented Reality (AR) for virtual labs is innovative. You have successfully identified limitations in current asynchronous learning methods and existing AR studies, creating a logical gap for your research to fill.
+
+However, the scope of this project is currently unrealistic for a Bachelor's thesis. Developing a custom AR environment in Unreal Engine 5, integrating multiple OpenAI APIs, and conducting a controlled experiment with high school students involves significant technical and logistical hurdles. The timeline suggests a 6-month duration, which is insufficient for building a robust software prototype and securing school cooperation. Additionally, the research questions are phrased as yes/no inquiries rather than academic investigations, and the theoretical framework is missing a dedicated section to ground your approach in learning science.
+
+To improve, you must narrow the scope significantly. Consider using an existing AR platform or a simplified simulation rather than building a full engine from scratch. Reframe your research questions to focus on specific learning outcomes or user experience metrics rather than a broad comparison with human tutors. Finally, ensure your methodology includes a clear theoretical framework and a more detailed risk assessment regarding the recruitment of participants and technical failures. With these adjustments, your project could become a feasible and impactful thesis.

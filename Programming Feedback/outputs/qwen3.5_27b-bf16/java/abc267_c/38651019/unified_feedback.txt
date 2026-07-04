@@ -1,0 +1,7 @@
+Great effort on implementing a sliding window approach to solve this efficiently; your logic for updating the sum is on the right track. However, there is a critical logic error in how you initialize and update your answer variable that causes incorrect results for many inputs.
+
+The main bug lies in the initialization of your `ans` variable. You declare a static field `ans` but then immediately shadow it with a local variable initialized to `now_m` before the first window is even calculated. More importantly, you calculate the weighted sum for the first window but never compare it against your answer variable before entering the loop. Your loop starts checking from the second window, meaning if the optimal subarray is the very first one, your code will likely return an uninitialized or incorrect value.
+
+This stems from a misunderstanding of the sliding window lifecycle. You must evaluate the metric for the initial window (indices 0 to M-1) and set that as your baseline maximum before attempting to slide the window forward. By skipping this initial comparison, you effectively ignore the first possible candidate for the maximum value.
+
+To fix this, ensure you calculate the weighted sum for the first window and assign it to your answer variable immediately after the first loop. Then, inside your sliding loop, update the answer by comparing the newly calculated window sum with the current maximum. This guarantees that every possible contiguous subarray of length M is considered.

@@ -1,0 +1,11 @@
+Great effort! However, there's a critical issue in your approach that prevents it from working correctly. The main problem lies in how you're handling the subtree information during the DFS traversal.
+
+In your code, you're using a `SortedMultiset` for each node to store the top 20 values in its subtree. During the DFS, when processing a child node, you attempt to merge its sorted list into the parent's list by adding elements one by one and maintaining only the top 20. However, this approach is flawed because it doesn't correctly handle cases where multiple children contribute overlapping or higher values than those already in the parent's list.
+
+The conceptual misunderstanding here is that simply iterating through each element of a child's sorted list and conditionally adding it to the parent's list does not guarantee that you'll end up with the correct top 20 values for the subtree. This method can miss some elements or include incorrect ones, especially when multiple children have overlapping high-value elements.
+
+To fix this, you need to collect all the elements from a node and its entire subtree in a way that ensures you always keep track of the top 20 values efficiently. A better approach would be to use a priority queue (min-heap) for each node's sorted list. When merging child lists into the parent, you can combine all elements and then extract the top 20 using the heap structure. This ensures that you correctly maintain the largest K values without missing any.
+
+Additionally, during the DFS traversal, you should ensure that each node processes its children in a way that allows for proper accumulation of subtree values before finalizing its own sorted list. This means that after processing all children, you should merge their top 20 lists into your own and then trim down to keep only the top 20.
+
+By restructuring the DFS to use heaps and properly merging child lists, you can ensure that each node's sorted list accurately reflects the top 20 values in its subtree. This will allow you to answer the queries correctly by simply accessing the K-th largest value from the precomputed lists.

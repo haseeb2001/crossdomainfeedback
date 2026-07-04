@@ -1,0 +1,9 @@
+Your approach to solving the problem using a recursive search with memoization is a good start. However, there are some issues in your implementation that need to be addressed.
+
+The primary bug is in how you're handling the `numSet` array. You've initialized it with a size of \(10^7\), which is unnecessarily large and could lead to memory issues. Additionally, using an initial value of \(10^5\) doesn't correctly represent unvisited states because some valid move counts might be larger than this value.
+
+The conceptual misunderstanding here is that you're trying to track visited states with a fixed-size array, but the problem requires handling numbers up to \(N\), which can be as large as \(10^6\). Using an array of size \(10^7\) is inefficient and might not even cover all possible values. Instead, you should use a dictionary or a list that dynamically adjusts based on the maximum number encountered during the search.
+
+To fix this, replace the `numSet` array with a dictionary where keys are the numbers and values are their corresponding move counts. This will allow you to efficiently track visited states without wasting memory on unused indices. Additionally, initialize all entries as infinity (or a very large number) to represent unvisited states correctly.
+
+By making these changes, your code should handle larger inputs more efficiently and avoid unnecessary memory usage. Keep up the good work, and let me know if you need further clarification!

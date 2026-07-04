@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of the problem structure by correctly implementing binary search and efficiently sorting the input arrays to handle the large constraints.
+
+However, there is a logic error on line 24 where you initialize the upper bound of your search range. You set `ok` to `A[A.length - 1] + 1`, which assumes the answer must be close to the maximum selling price. This fails in cases where the condition is only satisfied at a price significantly higher than any seller's minimum requirement, such as when buyers are very scarce or have low budgets.
+
+The conceptual misunderstanding here is assuming the solution space is bounded by the maximum value in array A. In reality, the answer can be much larger if increasing the price reduces the number of buyers faster than it increases the number of sellers, eventually satisfying the condition at a high value. Your current code stops searching too early and misses these valid solutions.
+
+To fix this, change the initialization of `ok` to a sufficiently large constant like `2000000000` or `1000000001`. This ensures your binary search covers the entire possible range of integer prices, guaranteeing you find the correct minimum value even when it exceeds the maximum element in your input arrays.

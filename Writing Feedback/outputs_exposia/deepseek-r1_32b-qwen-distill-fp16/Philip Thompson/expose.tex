@@ -1,0 +1,235 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Streamlining Lesson Preparation with LLM-based Tools}
+\subtitle{Reducing Workload and Personalizing Lesson Materials with Artificial Intelligence}
+\author{Philip Thompson}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2279033}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+The teacher shortage is a pressing issue, with Germany expected to face a shortfall of 110k teachers in the upcoming years \cite{2030TeacherShortage}.
+
+Those shortages will be a real problem for the future generation and a big challenge for the current and upcoming teachers because they will have to handle large groups of learners and have little time for individual care. That could lead to a worse education level, and it will have the most impact on the learners with less support from home and a weaker social standpoint. Also, the education level is deeply connected with the prosperity and democracy of the society and could end in a weaker economy \cite{EducationAtGlance}.
+
+Currently, the primary short-term solution to the teacher shortage is for schools to hire non-studied people to fill the gaps in the teacher pool. They got criticism because they may lack the qualifications for the job  \cite{quereinstieg}.
+Current academic research and discussion focus on how teachers' jobs can be promoted and made more attractive to study. However, this will not cushion the teacher crises in the short term \cite{NationalEducationAssociation}.
+
+An essential part of addressing this crisis can be using Large Language Models (LLMs) to provide individual care for the students by having them chat with the model. Still, it is unclear if the models can work as teaching assistants in the current state, providing solid, accurate information with minimal bias for the students. Lawyers are also concerned about the models used directly in the school environment. Despite this, many students already use LLMs like ChatGPT or Gemini to write their homework or let them explain topics they did not get in the lessons \cite{BildungsexpertenChatGPTUnd2024}.
+
+Another way to mitigate the consequences of teacher shortages is to reduce teachers' workloads, giving them more time to care individually about the pupils.
+One possible approach for giving the teachers more time is to use LLMs to create and edit the teaching materials to reduce the time spent preparing for classes and creating or editing lesson materials. Thus, the teachers only need to check the model's outputs and do not need to concept and design the materials by hand. This way, we do not give the students direct access to the model, but we could still try to personalize the materials more to the students' education level in each subject to have more personalized learning.\\
+\textbf{RQ{:}}
+In which ways can Large Language Models (LLMs) be leveraged to create effective and practical teaching materials?
+\begin{itemize}
+    \item \textbf{Sub-RQ 1}:How do outputs generated by LLMs impact teachers' workflows, particularly regarding reducing or increasing their workload?
+    \item \textbf{Sub-RQ 2}:To what extent do LLM-generated materials reflect ethical or other biases, and how might these biases influence learners? 
+    \item \textbf{Sub-RQ 3}:What types of teaching materials (e.g., worksheets, online quizzes, or examinations) can be created by the model?
+    \item \textbf{Sub-RQ 4}:Is it possible to personalize the materials based on the student's skill level in each subject? 
+\end{itemize}
+\chapter{Approach}
+
+An approach to feeding the outcomes of the teacher crisis is needed to tackle the problem.   
+
+Here comes LLMs in the game. They could help the teachers by providing them with lesson plans and materials \cite{LessionPlanner} for the class automatically created by the LLM to reduce the teachers' workload. Moreover, LLMs could generate questions \cite{educationalquestionsgenerated} for daily use in the teaching environment, such as creating quizzes, which could lead ease teachers' burdens and help mitigate the effects of the teacher shortage.
+
+However, existing studies like \cite{LessionPlanner} \cite{educationalquestionsgenerated} do not fully exploit the LLMs' potential. While addressing the goal of reducing the workload to some extent, they could provide better individual care by satisfying the student's individual needs with personalized materials. Additionally, these approaches oversee the possibility of adjusting outputs like materials and quizzes to their student's skill level, learning speed, or styles for various learning groups.
+
+This paper investigates a hybrid approach, combining LLMs with student information (e.g., reading skills or learning speeds) to create custom materials for each student or specific student groups. By leveraging LLMs' ability to adapt alongside the teachers' expertise in the domain and pedagogical skills, we aim to increase efficiency and provide better individual care for all students.   
+
+Understanding the needs of teachers and pupils is essential to appreciating what LLMs can provide for them. To face challenges like teacher shortages and more diverse and inclusive classrooms, LLMs can provide more personalized and higher-quality learning materials while decreasing the workload of educators. Analyzing the interaction between technology and human needs is critical to provide these.
+
+Human-centred design (HCD) \cite{Zhang2009HumancentredDA} provides a suitable theoretical basis for this work. HCD describes a design emphasizing the importance of focusing on human needs, experiences, and capabilities. Additional feedback loops and constant stakeholder exchange are important parts of the design philosophy.
+
+HCD perfectly fits the education domain; in the learning process, a design based on human needs, experiences, and capabilities is necessary to motivate students and ensure they have fun while learning with the materials.
+
+That is why the lesson materials provided by the LLMs should follow an equivalent design philosophy to accommodate the needs of the learners and teachers. Also important is the teachers' experience when using the LLMs. The focus must be on a streamlined, intuitive, and easy experience.
+
+This theory helps set precise boundaries for what LLMs must achieve to help the teachers and ensure the best experience for the students using the materials.
+
+The methodology of this work combines qualitative interviews and quantitative analyses.
+
+At first, systematic literature research is carried out to identify what types of teaching materials LLMs can create, e.g., worksheets, online quizzes, or lesion planning (Sub-RQ 3). As a result, the LLMs could automate these materials and no longer need to be created and conceptualized by the teachers. The next step would be to fine-tune the models and achieve the possibility of giving references like learning material or books in the model, but also enable the input of personalized information like skill levels or reading speeds as solo input or as intervals to get personalized outputs (Sub-RQ 4). 
+
+Afterward, nine teachers will be recruited in cooperation with some or one school. The teachers will be divided into three groups focusing on the three primary school subjects in Germany: German, English, and Math. Each teacher needs at least three years of job experience in high school (German: gymnasium) and has studied the assigned subject group. On the other hand, we select three students with a minimum age of 16 from each teacher. 
+
+Then each teacher gets interviewed with opened and closed questions about their experience with automatic generation of teaching materials and how they changed their work flow (Sub-RQ 1).
+After that, we asked the students how they felt working with the learning materials and if they experienced bias or other influences in the materials (Sub-RQ 2).
+
+Furthermore, the teachers will be measured on how much time they need to prepare for classes with and without the generation tool to see if they can reduce the workload (Sub-RQ 1). Also, the effectiveness of the materials will be measured by comparing students' test results before and after the generation tool was used to create the materials.
+
+However, there should also be awareness about the problems or risks that come with the use of LLMs.
+For instance, models could have distortions provided by incorrect training data or other problems in the training process, which could lead to ethical or other biases in the learning materials. The bias could influence students' lives, for example, in political tendencies or stereotypes. Eventually, the regular use of LLMs as teachers could also make them blind to mistakes made by the model and only let them take the output without a double check.
+
+Some problems that are not limited to LLMs can occur.
+A weakness of the review method could be that different teachers have a wide variety of experiences with the LLMs, and there is, in the end, no apparent result. To encounter this problem, the teacher groups could be enlarged to get a broader picture. Another problem could also be that the teachers struggle with the fact that they have no skill in dealing with technology; this could also lead to no reduced workload or even an increase. This could be avoided by knowing the technical knowledge of each teacher selected for the interviews.
+
+One logistic issue that might arise is finding time slots for all interviews. This could be prevented by early planning and having a plan B, which includes the possibility that one or more teachers could bail out of the project.
+
+Awareness of these problems is important and should always be considered in the different processes. Despite that, the combination of literature research, interviews, time measurement, and comparing the test results is a wide-bandwidth approach that allows a comprehensive evaluation of the possibilities of LLMs in the generation of learning materials. 
+It also ensures that qualitative and ethical aspects are given equal consideration.
+
+\chapter{Schedule}
+
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, \\
+& & &  coordinate with supervisor\\
+1 & 2 & Searching for Related Work & Searching for relevant literature on LLMs and \\
+& & & learning materials \\
+1 & 3 & Analyze Papers on learning materials  & Analyze which learning materials\\
+& & &could be generator with LLMs (Sub-RQ 3) \\
+1 & 4 & Start writing Methodology & Developing the theoretical framework\\
+& & & (Human-centred design) and methodology,\\
+& & & start writing the paper \\
+\hline
+2 & 5 & Recruitment Teachers & Selecting and acquiring teachers\\
+& & & and/or find school as partners \\ 
+2 & 6-9 & Programming & Fine-tuning LLMs to be able to create personalized\\
+& & & learning materials \\
+& & & and get feedback from teachers (Sub-RQ 4)\\
+\hline
+3 & 10 & Concept Interview & Draft interview questions (Sub-RQ 1) \\ 
+3 & 11 & Design Time tracking & Designing time tracking for\\
+& & & lesson preparation with\\
+& & & generated materials and without \\ 
+3 & 12 & Interviews & Conducting interviews with teachers and\\
+& & & students (Sub-RQ 2) \\ 
+3 & 13 & Time Tracking & Perform time tracking with teachers\\
+\hline
+4 & 14-15 & Analysis Data & Analyse data from interviews and time tracking \\ 
+4 & 16 & Results & writing the results chapter based\\
+& & & on the interviews and time tracking \\ 
+\hline 
+5 & 17 & Discuss the Results & Interpretation of the results of the interview\\
+& & &and time tracking in a scientific context \\ 
+5 & 18 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 19-20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-23 & Buffer & Buffer to handle with unexpected problems or delays\\ 
+6 & 24 & Submit the paper & Printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\chapter*{AI Tools}
+This work was created independently and was linguistically revised with the help of Grammarly/ChatGPT.
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

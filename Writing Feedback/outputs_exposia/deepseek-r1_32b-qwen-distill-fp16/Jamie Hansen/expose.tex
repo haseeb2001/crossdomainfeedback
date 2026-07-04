@@ -1,0 +1,208 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+\usepackage[demo]{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Medi-SPDZ}
+\subtitle{Accessible Private Generative AI for healthcare via a fast and intuitive Secure Multi-Party Computation framework}
+\author{Jamie Hansen}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2993872}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+\chapter{Motivation}
+Generative Artificial Intelligence (GenAI) algorithms have already been incorporated into the daily workflows of a variety of companies and the adoption is only increasing \cite{capgemini-report}. These kinds of algorithms can be especially useful for the healthcare sector. Whether they are aiding the physicians at diagnosis, predicting the spread of diseases or customising treatment plans to the individual needs of a patient \cite{secinaroetal2021}, they are already able to complete many tasks faster, cheaper and sometimes even more reliable than their human counterparts. \par
+
+In order for these highly advanced algorithms to work accurately, they need to be trained on large amounts of real data. In our concrete example of the healthcare sector, this means that private patient data has to be collected on a very large scale, which naturally leads to concerns about data privacy and confidentiality. When it comes to the relationship between clinicians and their patients, trust plays an important role and must not be diminished by misuse of data or data breaches. Legal compliance also plays an important role as the regulators already enforce the protection of patients' private data with legislation such as the General Data Protection Regulation (GDPR) of the European Union. AI algorithm designers should therefore guarantee strict access control as well as security against a variety of potential attack vectors, such as Model Extraction Attacks, Adversarial Attacks or Re-Identification Attacks. \par 
+
+Various methods for data protection have already been proposed such as the use of Homomorphic Encryption (HE), Secure Multi-Party Computation (SMPC), Differential Privacy (DP) or Federated Learning (FL) \cite{sarkaretalHE} \cite{kumaretalSMPC} \cite{zilleretalDP} \cite{leeetalFL}. Using SMPC, the input data is simply masked or secret shared and distributed among different parties. The computation is then performed collaboratively on the obscured data, thereby ensuring full confidentiality of the input. While each party is unable to access the input data, the output of the function can still be reconstructed by combining the resulting shares in the end. \\
+While SMPC is a very versatile and secure technology, its cryptographic nature requires the engineers who want to use it to be highly educated about many different cryptographic concepts. Furthermore, there are a variety of different SMPC algorithms, with changes in security models, protocol structures and most importantly, changes in the tradeoff between security and runtime. The suitability and performance of each protocol variant depends on the concrete usage-scenario, which introduces further complexity. Widespread adoption of secure algorithms is prevented by these obstacles, potentially risking the loss of either the benefits provided by Generative AI algorithms or the patients' data privacy. \par
+
+Healthcare companies, engineers building secure GenAI algorithms, regulators and patients could all benefit from more clarity on how to use SMPC protocols to prevent data leakage and malicious attacks. A simple, easy to use framework, that provides implementations of the most useful protocol variants and is specifically designed to guarantee peak performance for the most relevant GenAI algorithms could achieve this. Developers could simply input their function as well as the desired security guarantees and everything else is handled by the framework. Such an implementation would also deliver concrete answers about tradeoffs between efficiency and security. Using these answers, we could also make recommendations for best practices. \par 
+
+\chapter{Approach}
+
+\textbf{State of the art} \\
+Hastings et al. have provided a system of knowledge about the most relevant existing SMPC frameworks and compilers in 2019 \cite{hastingsSMPCSurvey}. They conclude that although they are all secure, they lack documentation and therefore usability, their program executions are not always correct and their compiler quality is suffering from no rigorous approach to language design and verification. Additionally, their runtimes are often times exceedingly high, thereby making the algorithms unusable in practice. \\
+The newer framework MP-SPDZ does improve upon these shortcomings \cite{MPSPDZ}. It includes extensive documentation, offers more functionalities, better runtimes and is easier to use, thereby providing a solid foundation as a SMPC framework. \\ 
+However, there is still room for development, as it does not offer parallelized versions of specific GenAI algorithms to further improve runtime. For example, adding the option to compute highly parallelizable graph-based algorithms might result in drastically better performance \cite{graphsc} \cite{graphscale} \cite{graphiti}. \\
+Additionally, MP-SPDZ includes many protocol variants that might not be needed by the healthcare sector and is probably too extensive. \\
+A more minimal framework, focused on healthcare applications and runtime improvements via parallelism, with an architecture similar to MP-SPDZ might help with spreading the adoption of secure algorithms in order to protect patients and their private data.
+\par 
+
+\textbf{Theoretical Framework} \\
+Different variants of SMPC protocols have different parameters. The most important parameters affecting performance and security are the security model and the general, underlying method for performing the collaborative computation. \par
+
+A security model defines the possible behavior of adversaries (\textit{semi-honest} or \textit{malicious}) and their majority status (\textit{honest} or \textit{dishonest majority}). \\
+Semi-honest adversaries try to learn more information than they are supposed to but still follow the protocol rules, whereas malicious adversaries may arbitrarily deviate and even abort execution at any time. \\
+The second key assumption regards the amount of adversaries among all the parties. If there are more adversaries than honest participants, we speak about an honest majority and in the other case we have a dishonest majority. \\
+Generally speaking, maliciously secure SMPC protocols require more overhead than protocols assuming only semi-honest adversaries and are therefore less efficient. \par 
+
+The two main variants of SMPC implementations are \textit{garbled circuits} and \textit{secret sharing}. In the first protocol variant, the garbler takes the desired function (represented as a binary circuit) and garbles (encrypts) this circuit in a way that enables the evaluator to compute it without revealing the private input. \\ 
+The second method uses secret sharing, where each party has a share of the input data and is able to compute each step of the binary circuit on their own share. This also enables the data to remain oblivious during computation, but it can still be reconstructed in the end to obtain the final result. \\ 
+These two variants not only differ in function but also in round complexity, communication and computation complexity, which is why the choice of the method affects the algorithm performance significantly. \\
+
+\begin{figure}
+\centering
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=.9\linewidth]{garbled_circuit_diagram.drawio.pdf}
+  \caption{Garbled circuit}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=.9\linewidth]{secret_sharing_diagram.drawio.pdf}
+  \caption{Secret sharing}
+\end{subfigure}
+\caption{Overview of the two main approaches to SMPC}
+\end{figure}
+
+Choosing the right combination of security model and method for each relevant algorithm is key to achieving the performance that enables healthcare companies to actually benefit from them and incorporate them into their workflows. \par
+
+\textbf{Methodology} \\ 
+The methodology of this work combines the use of literature reviews and quantitative experiments (benchmarks).
+In order to identify the GenAI algorithms that are most relevant to the healthcare sector, different existing surveys will be conducted and analyzed. Afterwards, another extensive review of literature on software architecture will follow, such that possibilities for improving the MP-SPDZ framework can be identified. The MP-SPDZ framework can then be adapted and extended accordingly, such that it also includes the ability to compute highly parallelizable graph-based algorithms. \\
+With all of this done, the resulting variety of algorithms can be performance-tested via standard benchmarking using local computation as well as a simulation of SMPC over LAN and Wi-Fi. 
+The conclusions of these benchmarks will lead to important answers about which SMPC protocol is feasible to use for each relevant GenAI algorithm. Using these answers, we can propose a standard approach for each algorithm and offer a categorization on security and performance. \\
+
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1-2 & GenAI in Healthcare & Searching for most relevant GenAI algorithms \\ 
+1 & 3-4 & Requirements Analysis & Analyzing the requirements of the healthcare sector \\
+\hline
+2 & 5-6 & Software Architecture Review & Critical review of existing SMPC frameworks \\ 
+2 & 7-8 & Architecture Design & Developing a basic architecture improvement of MP-SPDZ \\
+\hline
+3 & 9-12 & Extending MP-SPDZ & Adding ability to exploit options for parallelism \\ 
+\hline
+4 & 13-16 & User Interface & Implementing a straightforward graphical user interface \\ 
+\hline
+5 & 17 & Results & Compute benchmarks and provide results \\ 
+5 & 18 & Conclusions & Draw conclusions from benchmarks \\ 
+5 & 19 & Methodology finalization & Revising and finalizing the methodology \\
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

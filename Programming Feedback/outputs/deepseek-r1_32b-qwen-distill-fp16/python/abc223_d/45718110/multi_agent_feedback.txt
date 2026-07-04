@@ -1,0 +1,13 @@
+Your approach to solving the problem is commendable, especially your attempt to use a priority queue to find the lexicographically smallest permutation. However, there's a critical issue in how you handle dependencies between nodes.
+
+The bug lies in how you determine when a node can be added to the queue. Specifically, you check if `len(reversed_graph[to]) == 0` to decide whether to push a node into the heap. This logic is flawed because it doesn't account for all incoming edges properly. For example, if multiple nodes point to the same target node, simply checking the length of reversed edges isn't sufficient to ensure that all dependencies are resolved.
+
+The conceptual misunderstanding here is that you're not correctly tracking the in-degree of each node. In a topological sort, a node can only be processed once all its predecessors have been processed. To fix this, you should maintain an array to track the in-degree of each node and decrement it as you process each edge. Only when the in-degree of a node drops to zero should it be added to the queue.
+
+Here's how to fix the code:
+1. Replace `reversed_graph` with an `in_degree` array.
+2. For each edge, increment the in-degree of the target node.
+3. Use the priority queue to process nodes with zero in-degree.
+4. As you process each node, decrement the in-degree of its neighbors and add them to the queue when their in-degree becomes zero.
+
+This approach ensures that all dependencies are correctly handled, allowing you to find the lexicographically smallest valid permutation or determine if no such permutation exists.

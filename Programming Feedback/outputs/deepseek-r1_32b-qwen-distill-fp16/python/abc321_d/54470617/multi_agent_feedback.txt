@@ -1,0 +1,15 @@
+Your approach to solving the problem is commendable. You correctly identified that sorting and using a prefix sum array could optimize the solution, which is essential given the constraints.
+
+However, there are two critical issues in your implementation:
+
+1. **Binary Search Condition**: In lines 10-12, you incorrectly use `B[m]` instead of `S[m]`. The binary search should compare the sum of `A[i]` with the prefix sum up to index `m`, not just `B[m]`.
+
+2. **Off-by-One Error in Binary Search Bounds**: On line 9, initializing `r = M` is incorrect because array indices go from `0` to `M-1`. This leads to an out-of-bounds error.
+
+These issues stem from a misunderstanding of how the prefix sum array interacts with binary search. The binary search should determine the largest index where the cumulative sum up to that point, when added to `A[i]`, does not exceed `P`.
+
+To fix these issues:
+- Replace `B[m]` with `S[m]` in the binary search condition.
+- Change `r = M` to `r = len(B)` (or simply `M`) to ensure correct bounds.
+
+With these corrections, your code should handle all cases efficiently and correctly. Keep up the good work!

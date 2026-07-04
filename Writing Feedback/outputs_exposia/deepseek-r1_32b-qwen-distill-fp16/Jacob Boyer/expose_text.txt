@@ -1,0 +1,92 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Bridging Minds with AI}
+\subtitle{Real-Time Adaptive Learning with Emotionally Intelligent AI}
+\author{Jacob Boyer}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2723165}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Consider a math class where a student is having trouble with fractions. Despite their repeated attempts, they continue to be disinterested and frustrated. Imagine now that an interactive teaching agent intervenes, recognizes their misunderstanding in real time, and modifies the lesson: clarifying ideas, providing illustrations, and
+even changing explanations to fit the preferred learning style of the student. This tailored intervention
+may turn annoyance into comprehension. However, the adaptive learning systems in use today frequently don't adapt to such environmental shifts in real time.This raises the research question: How can Large Language Models (LLMs) be enhanced to dynamically detect and respond to real-time emotional and cognitive states of learners in an educational setting?\\
+This issue is more pressing than it might seem. Without real-time adaptability, students with unique learning needs—whether due to emotional challenges, motivation issues, or different cognitive styles—are at risk of falling further behind. The result is not just disengagement in the classroom but also a missed chance to create more equitable learning opportunities for all students.\\The field of adaptive learning, which sits at the interface of artificial intelligence (AI) and education, has made considerable strides in creating personalised learning experiences. However, a key gap remains: most systems struggle to adjust effectively to immediate and evolving contextual changes, such as a student's emotional state, unexpected understanding issues, or fluctuations in involvement. Current research emphasizes long-term personalization based on static data such as learning preferences or past performance, whereas real-world classroom circumstances necessitate dynamic, moment-to-moment adaptations. Addressing this weakness is critical, as failure to adjust to changing environments can result in disengagement and missed learning opportunities.\\ While previous studies have explored adaptive algorithms for static personalization, a lot of them don't focus on real-time, context-sensitive adjustments in interactive learning environments with LLMs. Our research seeks to address this limitation by creating an adaptive framework for teaching agents capable of recognizing and responding to contextual shifts as they occur, thereby improving engagement and learning effectiveness.
+
+\chapter{Approach}
+\section{State of the Art}
+The adaptive learning systems are the most important frontier of the integration of AI with education, concentrating on the development of a truly personalized educational experience. However, most current adaptive systems do not often have provisions for dynamic responses emanating from changes in real-time behaviors, emotions, or even engagements of the students.Such gaps have hindered the development of truly responsive learning environments, as emphasized by several key studies.\\
+Jovanovic and Voss (2024) research further underlines the up-to-date potential of meta-learning frameworks for improving adaptive systems via sturdy avenues of continuous learning. Though such approaches enhance long-term personalization, they still focus on the static nature of the data that goes into them, which includes, for example, past performance measurements, neglecting the change in learners' emotional and cognitive states over time. In a face-to-face classroom setting, this limitation is more problematic because the changes in engagement or comprehension by the audience demand immediate action\cite{jovanovic2024incrementallearninglargelanguage}. \\
+Further insights from Wang et al. (2024) highlight the use of large language models in education and the improvements it has made in giving adaptive explanations and aid for confusion. Most of these efforts are more concerned with improving the clarity of responses than with infusing broader emotional or contextual cues into their adaptive strategies \cite{wang2024largelanguagemodelseducation}. The basic abilities of large language models for education are studied by Li et al. (2024) who note overwhelming promise but, at the same time, much difficulty in the applicability of these technologies to real-time, context-based adaptation\cite{li2024adaptinglargelanguagemodels}.\\
+However, with all these developments, a large gap remains in integrating the emotional intelligence and real-time contextual awareness that existing systems work on. In other words, existing systems work on treating emotional and contextual data mostly as an afterthought, and therefore, they lack the capacity to provide customized interventions tailored to individual learners’ specific needs. Further, the existing frameworks have paid little attention to the necessary synthesis of emotional signals, cognitive states, and learning goals into a unified adaptive strategy.\\
+This research attempts to eliminate this gap by presenting a holistic framework that leverages the advances in LLMs with reference to the principles laid down in affective computing and cognitive load theory. Unlike most prior works that have emphasized individual isolated adaptive components or theoretical models, the work developed here places importance on a holistic system that dynamically evaluates and responds to the real-time emotional, as well as contextual states of students. By operationalizing Vygotsky’s Zone of Proximal Development (ZPD) and leveraging AI-driven scaffolding, the proposed framework seeks to enable personalized and effective learning experiences \cite{FANI20111549}.
+
+\section{Theoretical Framework}
+
+This study is based on constructivist learning theory, focusing on the creation of shared and individualized learning experiences. The heart of this theoretical orientation is Vygotsky’s Zone of Proximal Development (ZPD), which instigated the notion that scaffolding can assist a learner in surpassing their existing capabilities.\cite{FANI20111549}. The study aims to see how ZPD can be put into practice by using artificial intelligence to give real-time, context-aware learning support according to individual requirements.\\
+To do so, the framework merges principles with the likes of affective computing, for example, emotional resonance in which the AI response is empathetic and shows concern to the learner's emotional state. It also puts into account the cognitive load theory so as to manage the complexity of learning tasks and relate to what the learners can take at that moment, therefore boosting understanding and retention. The combination of these cognitive and affective dimensions should make it possible for the AI to provide adaptive, meaningful interactions that engage students effectively.\\
+By synthesizing cognitive psychology dynamics with the contemporary uptake of developments in NLP, better outcomes are achieved in education. This multidisciplinary view tries to inform theory from practice and practice from theory to be able to develop grounded, practical AI tools that can make a real difference in supporting the development of learners.
+
+\section{Methodology}
+
+\textbf{Data Collection}\\
+The research targets high school students aged 14–18 struggling with mathematics, aiming to enhance their understanding and engagement through AI-driven interventions. It utilizes data from learning analytics, webcam-based sentiment analysis to monitor emotional states, and engagement metrics. Surveys are used to assess the effectiveness and comprehension of the interventions, providing insights into their impact on students’ mathematical skills and overall learning experience.
+Semi-structured interviews with students and educators will also be used, to explore perceptions of real-time AI adaptations, complemented by case studies in classroom settings to evaluate practical applications. A prototype system, leveraging GPT-4 and multimodal LLMs for real-time emotion and context analysis, is being developed to provide adaptive learning experiences. Reinforcement learning is used to iteratively refine the system's outputs, ensuring continuous improvement and effectiveness in educational support.
+
+\textbf{Validation and Testing}\\
+The study employs A/B testing where we split our participants in two groups, where group one will experience our AI driven framework and group two will work with the traditional adaptive systems. Using this data we will analyze engagement and learning outcomes using statistical tools. This approach provides quantitative evidence of the framework's effectiveness and supports data-driven improvements.
+
+\textbf{Practical Considerations}\\
+The research addresses challenges such as privacy concerns, data access limitations, and the computational cost of real-time AI applications. These are mitigated through compliance with data protection laws, informed consent, and cost-effective NLP optimization techniques. The proposed framework innovatively combines emotional intelligence, cognitive theory, and NLP to fill gaps in real-time adaptive learning. This research aims to redefine AI's role in personalized education, contributing both to theoretical knowledge and practical advancements in educational technology.
+
+\chapter{Schedule}
+
+\section*{Schedule: Real-Time Contextual Adaptation in Adaptive Learning Systems Using LLMs}
+
+\begin{longtable}{|c|c|l|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ \hline
+1 & 1 & Planning & Develop a detailed work plan, identify key milestones, and outline initial objectives related to adaptive learning systems and their gaps. \\ \hline
+1 & 2--3 & Literature Review & Search and critically analyze research on adaptive learning systems, real-time contextual adaptation, and applications of LLMs in education. Focus on identifying gaps in how systems adapt dynamically. \\ \hline
+1 & 4 & Research Question (RQ) Draft & Define specific, clear RQs addressing how LLMs can be used to create real-time adaptive frameworks. Ensure they address deficits in current adaptive systems and align with grading criteria (clarity and feasibility). \\ \hline
+2 & 5--6 & Theoretical Framework & Build a theoretical framework combining constructivist learning theory, emotional intelligence, and advancements in LLMs. \\ \hline
+2 & 7 & Concept Development & Draft concepts for the adaptive framework (e.g., how LLMs detect and respond to emotional or contextual changes). Include operational definitions for terms like “real-time adaptation” and “contextual learning cues.” \\ \hline
+2 & 8 & Scenario Planning & Design use cases, simulation scenarios, or experiments to test real-time adaptive learning interventions using LLMs. Define how the system will adjust based on engagement or comprehension levels. \\ \hline
+3 & 9--10 & Data Preparation & Identify and prepare datasets for testing the adaptive framework. This includes learning analytics, emotional state data (if applicable), and interaction logs from educational systems. \\ \hline
+3 & 11 & Recruitment & Select participants for testing (e.g., students and teachers in a controlled environment). Ensure ethical considerations are addressed, including consent for collecting interaction and emotional data. \\ \hline
+3 & 12 & Data Collection & Conduct experiments or simulations where the LLM-driven system adapts to real-time changes in students' learning states. Capture detailed logs for analysis. \\ \hline
+4 & 13--14 & Qualitative Data Analysis & Analyze qualitative data (e.g., interview responses, observation notes) to understand user perceptions of real-time adaptations. Use coding and thematic analysis to identify patterns. \\ \hline
+4 & 15--16 & Quantitative Data Analysis & Analyze quantitative data (e.g., engagement metrics, test scores). Perform statistical tests to measure the framework's effectiveness compared to traditional adaptive systems. \\ \hline
+5 & 17 & Results Write-Up & Write the results chapter, focusing on insights into how real-time adaptive learning systems enhance student engagement and outcomes. \\ \hline
+5 & 18 & Discussion & Interpret findings in relation to the theoretical framework and RQs. Highlight how the results address gaps in existing adaptive learning systems and LLM applications. \\ \hline
+5 & 19 & Methodology Review & Revise and finalize the methodology, ensuring alignment with your RQs and addressing limitations encountered during the research. \\ \hline
+5 & 20 & Full Revision & Conduct a comprehensive review of all sections for clarity, coherence, and adherence to academic standards. Revise based on feedback, if applicable. \\ \hline
+6 & 21 & Final Editing & Proofread, format, and ensure compliance with submission guidelines. Double-check for consistency in argumentation and language. \\ \hline
+6 & 22--24 & Submission Buffer & Prepare for final submission, including printing, binding, and addressing any last-minute adjustments. \\ \hline
+\end{longtable}
+
+This work was created independently and was linguistically
+revised with the help of Grammarly/ChatGPT.

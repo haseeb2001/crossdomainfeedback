@@ -1,0 +1,16 @@
+The primary bug in the student's code is related to how the binary representation of the bottle numbers is handled. The code incorrectly interprets the binary digits, leading to an incorrect mapping between the bottles and their corresponding friends.
+
+**BUG LOCATION:** Lines 35-40
+**CODE:**
+```python
+for i in range(N):
+    for j in range(M):
+        m = 1<<j
+        if i&m > 0:
+            A[j].append(i+1)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code uses the binary representation of the bottle index (i) to determine which friends receive it. However, this approach incorrectly maps the bottles to the friends because the binary digits are not aligned with the intended distribution pattern.
+**FIX:** Instead of using the binary representation of i, use a bitwise check for each friend's bit position in the bottle number.
+
+The corrected code should iterate through each bottle and assign it to friends based on whether the corresponding bit is set in the bottle's index. This ensures that each bottle is correctly mapped to the appropriate friends, allowing the binary result from the judge to accurately identify the spoiled bottle.

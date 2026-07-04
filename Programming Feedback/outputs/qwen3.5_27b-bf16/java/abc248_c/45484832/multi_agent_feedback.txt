@@ -1,0 +1,7 @@
+You have correctly implemented the dynamic programming approach to count valid sequences, demonstrating a solid understanding of how to build solutions iteratively while respecting the upper bound constraints on each element.
+
+However, there is a critical error in your constant definition on line 7 where you set the modulo value. You defined MOD as 998255353, which is a wrong variable value compared to the problem requirements. This specific type of mistake is often called a typo or a wrong constant error, where the logic is sound but the specific numerical parameter is incorrect.
+
+The conceptual misunderstanding here is likely a simple transcription error rather than a flaw in your algorithmic thinking. In competitive programming, the modulo constant is a strict requirement that must match the problem statement exactly, as even a single digit difference will cause your final answer to be completely wrong due to the nature of modular arithmetic. The problem explicitly requires calculations to be performed modulo 998244353, not the value you currently have.
+
+To fix this, simply change the value of the MOD variable from 998255353 to 998244353. Once you correct this single digit, your dynamic programming logic will produce the correct result for all test cases. Keep up the good work on your algorithm design, and just double-check your constants against the problem statement in the future.

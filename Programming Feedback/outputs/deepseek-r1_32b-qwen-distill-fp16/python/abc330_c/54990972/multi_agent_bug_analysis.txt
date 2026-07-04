@@ -1,0 +1,7 @@
+The primary bug in the student's code is an off-by-one error when checking the value of `y+1`. The code increments `y` but does not use it, leading to incorrect calculations.
+
+BUG LOCATION: Line 9
+CODE: `y+1`
+ERROR TYPE: Off-by-One
+ROOT CAUSE: The code attempts to check `y+1` but fails to assign it back to `y`, resulting in an incomplete search for the optimal solution.
+FIX: Replace `y+1` with `y += 1` and use this updated `y` value in the calculation.

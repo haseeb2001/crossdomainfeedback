@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're managing the heap and tracking visited sums. Specifically, using a set (`ans`) to track visited sums is incorrect because it prevents adding new combinations that might lead to lower sums later on. This causes the algorithm to miss some valid prices, leading to an incorrect result.
+
+The conceptual misunderstanding here is that once a sum is added to the heap, you shouldn't prevent any further additions of the same sum through different paths. For example, if `u + a` equals a previously seen sum, it might still be necessary to process this sum again because it could lead to new valid sums when combined with other elements in `A`. By using a set to track visited sums, you're prematurely discarding potential paths that could contribute to the correct K-th smallest price.
+
+To fix this, remove the set (`ans`) entirely. Instead, rely solely on the heap to manage the order of sums and ensure that each sum is processed only once by checking if it's already been popped from the heap. This way, you allow all possible combinations to be considered, ensuring that the K-th smallest price is correctly identified.
+
+Additionally, make sure to handle duplicates properly when popping elements from the heap. If a sum has already been processed (i.e., it was previously popped and added to the result), skip processing it again to avoid redundant work. This will improve efficiency and correctness.

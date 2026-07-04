@@ -1,0 +1,12 @@
+The student's code has a logic error in calculating the required amount of money to achieve an average rating of at least 3 stars. The approach incorrectly assumes that adding either two 4-star reviews or one 5-star review is sufficient, but this doesn't account for all possible combinations and may not always yield the minimum cost.
+
+**BUG LOCATION:** Lines 10-12
+**CODE:**
+```python
+q, r = divmod(po, 2)
+money = min(P[3]*2, P[4])
+print(money * q +  money * r)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly assumes that the optimal way to increase the average is by choosing between adding two 4-star reviews or one 5-star review. This approach doesn't consider other possible combinations of adding different star ratings, which might result in a lower total cost.
+**FIX:** Instead of only considering 4-star and 5-star reviews, evaluate all possible ways to add reviews (including combinations of 3-star, 4-star, and 5-star) to find the minimum cost that satisfies the average rating condition.

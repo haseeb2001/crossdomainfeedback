@@ -1,0 +1,16 @@
+BUG LOCATION: 17-21
+CODE: 
+```java
+			for (int i = 0; i < N; i++) {
+				final int tempA = Integer.parseInt(sc.next());
+				if (tempA > X) {
+					N--;
+					continue;
+				}
+				A[i] = tempA;
+				B[i] = Integer.parseInt(sc.next());
+			}
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: Modifying the loop bound variable `N` inside the loop while using it as the termination condition causes the loop to skip subsequent input lines and fail to read the remaining coin data correctly.
+FIX: Do not modify `N` inside the loop; instead, simply skip processing the coin if `tempA > X` but ensure `B[i]` is still read from the input to maintain the correct stream position.

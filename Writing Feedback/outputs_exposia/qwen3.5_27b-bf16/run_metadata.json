@@ -1,0 +1,26 @@
+{
+  "input": "./Exposia/exposes/",
+  "model": "qwen3.5:27b-bf16",
+  "approach": "both",
+  "approaches_resolved": [
+    "unified",
+    "multi_agent"
+  ],
+  "limit": null,
+  "timeout": 300,
+  "cleanup_every": 3,
+  "resume": true,
+  "thinking": false,
+  "timestamp": "2026-03-28T21:56:39.655366",
+  "n_samples": 55,
+  "framework": {
+    "dimensions": [
+      "Problem_RQ",
+      "Literature_Theory",
+      "Methodology",
+      "Writing_Quality"
+    ],
+    "n_criteria": 24,
+    "max_total": 33
+  }
+}

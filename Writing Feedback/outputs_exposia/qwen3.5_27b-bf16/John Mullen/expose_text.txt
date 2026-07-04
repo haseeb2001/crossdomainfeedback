@@ -1,0 +1,127 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{LLMs in mathematics in the primary school: AI supported learning out of mistakes}
+\subtitle{A study in german primary schools.}
+\author{John Mullen}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{1816345}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+“Learning from your mistakes” sounds like a much-used phrase that you could use in any context, but it is a huge issue in education. Cognitive vs constructivist approaches in didactic and pedagogic have different ways to think about mistakes. While cognitive theories suggest regulations to eliminate errors, constructivists see the misconceptions as a natural thing to come up by learning, and they shall be treated as an opportunity to better understand the thinking process of the students \cite{Turkdogan.2009}). In our mostly frontal, teaching-to-the-test learning culture, it is a challenge to welcome errors in the classroom and to use them to improve the individual learning. However, there are already teachers and schools that try to go this way \cite{Janikova.2024}. 
+
+What is the role of technologies at this point? the whole society is looking with attention to what artificial intelligence in all areas can achieve. Particularly in education, there are already several projects on how AI can enable an individual learning process \cite{Steppuhn.2019}. For example, the physics school book “Hypermind” (2019, Deutches Forschungszentrums für KI) is a dynamic book that adapts the multimedia learning proposals, based on the results of attention analysis from an Eye-Tracker.
+
+Dealing with mistakes, specifically in mathematics classes, has been researched, and it turns out to be harder for teachers to work with errors as the tend to ignore mistakes by just giving the correct answers. Furthermore, a qualitative or quantitative learning alternatives that are exclusively result based are often not enough to ensure individual learning paths. On the computer science side, there are plenty of attempts to help children learn mathematics with several applications developed to exercise in the primary school themes, but they don’t differ a lot from what the children already experience in the classroom. 
+
+The purpose of this study is to analyse how Large Language Models (in the future LLMs) can be a useful tool for teachers and students (and why not also for parents) to grow out of the mistakes in an individual, constructive way. The research question is: How can LLMs be used in primary school mathematics classes, for children to individually learn out of their own mistakes? And further: how can children use Chat GPT to understand why they made some mistake and learn from it?
+Some sub-questions are going to be: 
+
+Sub-RQ 1. How can chat GPT be asked for help to a mathematic task? What kind of prompting is useful?
+
+Sub-RQ 2.  What benefits find students and teachers in interacting with Chat GPT when dealing with mistakes? What are limitations?
+
+\chapter{Approach}
+
+\textbf {State of the art}
+
+Mistakes need to be treated very individually, and artificial intelligence seems to offer a lot of possibilities to achieve this. LLMs can offer every student an individualized learning path, that is continuously adapted based on the improvements, the new challenges, but also based on the mistakes and weak points. In a very neutral and patient way (because of the lack of emotions), LLMs based tools can explain concepts many times, with different approaches, and also ensure that it was understood. They could also offer students an alternative environment to learn, for example when the relationship between them and their teacher is not good, or when they are ill. \cite{Steppuhn.2019}. 
+
+When digital media is used in classrooms to improve learning, teachers prefer those tools that gives some help, or explain some part of the task, as this is a process centered way where the students can construct their knowledge. Programs and applications that only refer to the results are not sufficient to become part of the learning path \cite{Friemel.2023}. 
+
+So far, several attempts have been made to integrate artificial intelligence in classrooms. Studies with AI-calculators \cite{Weber.2024}, and also with Voice-activated intelligent personal assistants \cite{LauraButler.2024} have been conducted. Limitations found consisted in the lack of familiarity of the students with the technology, so that they could not formulate adequate prompts to become the help that they wished. Another problem that has been described, is that the devices and technologies used were not conceived for educational proposes. 
+
+However, teachers have many expectations regarding changes in educating with new technologies like artificial intelligence, or more specific, LLMs. Particularly the intention to individualize learning paths, so that every student receives an adjusted educational offer, is a huge task for teachers. There are a lot of different programs and application that students could use, but teachers have not the time and students have not the didactic knowledge to pick the one that could help in each case and for each theme \cite{Krauthausen.2012}. LLMs could offer a solution in this matter, especially in using mistakes as a starting point to build a learning path. 
+
+\textbf{Theoretical framework}
+
+It is important to start with the definition of error. Errors are usually defined as an unintended discrepancy between a current and a desired state, or as a deviation from a given standard. In the context of learning and teaching, the discrepancy and the deviation are due to knowledge gaps and misconceptions \cite{Chen.2024}.
+
+There are different ways for teachers to react to student´s mistakes in primary school. Particularly in mathematics, there are seven possible reactions: not responding, making students aware of a mistake, asking students to present proofs, decreasing the level of the tasks so that students won´t fail, expanding the student network of mathematical knowledge, creating opportunities for presenting content to clarify mistakes and letting the students find the cause of their mistake \cite{Janikova.2024}. These seven forms can be observed like a continuum, where the student’s autonomy in their own learning process increases. 
+
+Here it is necessary to discuss the theory of constructivism. This is a very old theory (Piaget, 1973), but it is still relevant today. Constructivism postulates that learning occurs when the learners actively engage in the construction of their own knowledge. It should be a process where the students are protagonists, and not just receivers. AI can be a suitable tool to contribute in these processes. However, these technologies are not (yet) sufficiently integrated in the educational world. 
+
+The Technological Pedagogical Content Knowledge (TPACK) model \cite{Koehler.2014} explains the interaction that these three concepts should have, in order to use pedagogical techniques with technologies, such as chat GPT, in a constructive way to teach the contents. Education cannot anymore be understood without technologies, but new technologies often challenge teachers to reconfigure not only the way they consider technologies, but also all of the tree components of their knowledge. 
+
+Further, the integration of LLMs technologies in the classroom can rely on and at the same time enhance student´s autonomy, competence and relatedness. These are basic psychological needs, and their satisfaction require intrinsic motivation (self-Determination Theory, Deci and Ryan, 1985).
+
+There are some limitations on the theoretical framework, because most of the studies with new technologies such as chat GPT have been made with older students, and not in primary schools. Also, there are not many investigations that research if teachers can manage this technologies. 
+
+\textbf{Methodology}
+
+At the very first, it is going to be an exhaustive literature research about how to teach teachers and children in ages from 6 to 10, to interact with a voice-activated intelligent assistants, like chat GPT. 
+
+Three teachers of a Primary School in Darmstadt are going to be asked to participate in the study. They are going to be instructed on how to use Chat GPT, and on how to teach the children to use it to understand their mistakes in mathematic. Students should have once a day some time to check their mistakes, understand them, and resolve similar tasks provided also from LLMs. 
+
+For two weeks, at the end of the week there will be a short survey for the students with closed answers. After this time there are going to be half-open interviews with the teachers. The Interviews should enlighten how Chat GPT helped or not, to learn from the mistakes they made. 
+
+It can be hard to get all students to interact with the voice-assistant at the same time, and to help them to ask the right questions (prompts). Maybe it will be necessary to split the classes in little groups.
+
+This method will describe how the use of LLMs can help to constructively learn from the mistakes, but it will not compare the process with other students that don’t use any kind of AI. 
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|p{3cm}|p{10cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Plan, organize & Coordinate with supervisor the Scheduler, ask questions. First contact to schools\\ 
+\hline
+1 & 2-3 & Enlarge Literature & Research to: LLM, Chat GPT, mathematic, primary school\\ 
+\hline
+1 & 4 & Analyze Bibliography & Analysis of interacting with Chat GPT for mathematic tasks (sub-RQ 1) \\ 
+\hline
+\hline
+2 & 5 & Theoretical Framework &  Develop a Chat GPT toutorial (one for teachers, one for students) specific for mathematics tasks\\
+\hline
+2 & 6-7 & Develop Methodology  & Prepare surveys for students and interviews for teachers\\
+\hline
+2 & 8 & Recruitment & Contact schools and teachers, coordinate with them  the start point and an introducing meeting \\ 
+\hline
+\hline
+3 & 9-11 & Implementation in classrooms  &Attend to mathematic lessons to observe and help students and teachers to interact with chatGPT. Surveys take place on Fridays \\ 
+\hline
+3 & 12 & Interviews  & Conduct interviews with teacher and transcript them \\ 
+\hline
+3 & 12 & Data Preparation & Sort the surveys and  \\ 
+\hline
+\hline
+4 & 13 & Qualitative Analysis & Evaluation of the interviews \\ 
+\hline
+4 & 14 & Quantitative Analysis & Evaluation of the surveys  \\ 
+\hline
+4 & 15 & Write Results & Compile the outcomes of interviews and surveys in the results chapter  \\ 
+\hline \hline
+5 & 16-17 & Discussion & Write the interpretation of the results. What are the limitations? \\ 
+\hline
+5 & 18 & Methodology & Revise and edit the methods chapter.  \\ 
+\hline
+5 & 19-20 & Full Revision & All chapters will be revised. Proofreading \\ 
+\hline \hline
+6 & 21 & Final Revision & Final Proofreading. Format and formal adjustments. \\ 
+\hline
+6 & 22-24 & Buffer, submission. & Time for unexpected, printing, submitting.  \\ 
+\hline \hline
+\end{tabular}

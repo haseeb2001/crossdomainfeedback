@@ -1,0 +1,130 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Holographic Ài Is all you need}
+\subtitle{How holographic AI assistants will influence our social life}
+\author{Cheyenne Kim}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2713353}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+ 
+\chapter{Motivation}
+
+The Word AI short for artificial intelligence shares the same letters like Ài in the Chinese language which is the Chinese Word for ’love’. This is a just a coincidence but it inspired me to explore the potential of emotional connections between AI and human relationships. For a lot
+of people this association between AI and love or other emotions mostly doesn't exist. Some Research has shown that
+people can have high intimacy and passion for AI \cite{loveForAi}, which highlights the emotional potential AI could have in the future, but most of the already existing research focuses only on romantic relationships but not on others types.
+
+The use of holograms can enhance these feelings and add another layer to this dynamic. By representing a visual representation of AI maybe in the form of an artificial human, can deepen the emotional bonds between people and how they will feel towards them. For Example, the Japanese Gatebox \cite{gatebox} demonstrates how holographic AI assistants can provide companionship and mental support in ways that feel very personal. These kind of products are a milestone and are a starting point to show that AI has not just functional, but also emotional importance, this might change how we will interact with technology fundamentally.
+
+Even though these kind of advancements exist, there is still no solution which uses the full emotional potential of AI with an immersive holographic technology. Existing research often focuses on specific aspects like romantic relationship with AI but is missing other kinds of human interactions and relationships with AI. It is also not researched how humans might emotionally react to these kind of replacements of AI.  This is leaving a significant gap between the social and the emotional component of this advancements.
+
+The society is also facing increasing levels of loneliness and social isolation, which could be a potential new application for holographic AI.
+
+The aim of this research is to close this gap and show which kind of human relationships might be partly or completely replaced by holographic AI assistants. It is also important to identify the aspects which are most likely to be replace in the near future. I want to create a deeper understanding how holographic AI assistants will influence the future of our human social interactions.
+
+\textbf{Acknowledgements}: Because I like the title of the very famous "Attention Is All You Need" paper I choose my title which should be interpreted as a homage to it, and not as plagiarism, I also listed it in Bibliography \cite{attention} .
+\chapter{Approach}
+\textbf{State of the Art (SOTA)}
+
+This research aims to show which kinds of human interactions in the context of holographic AI are acceptable to the majority of people aged 18 to 40 and whether they are ready to replace certain types of relationships entirely. There is already research on a similar approach that explored romantic feelings for AI \cite{loveForAi}, but it lacks coverage of other types of relationships or interactions with humans that are likely to be replaced by holographic AI assistants. More importantly it ignores other kind of relationships or interactions which could be possible in the future.
+\\
+\\
+So my Research Questions would be: \\
+\begin{itemize}
+    \item "Which type of social interactions will most likely be replaced by holographic AI assistants?"
+    \item "How do individual people respond emotionally to this topic?"
+\end{itemize}
+
+\textbf{Theoretical Framework}
+
+To answer the research questions a mix of empirical case studies and qualitative interviews will be used. This methods are essential to catch a bigger picture of the human responses and to understand this complex emotional problems.
+
+My Theory is based on human and AI interaction, emotional artificial intelligence which focuses on the emotional intelligence which AI could reach in the future, and the psychological effects on humans.
+
+The main concepts like "emotional artificial intelligence" and "relationship substitution" will be further explained.
+
+\textbf{Methodology}
+
+\textit{Target population}: People arround the age of 18 to 40 years, because they are more likely to interact and adapt to new AI technologies.
+
+\textit{Data sources}:
+\begin{itemize}
+    \item Interviews with people out of the target population
+    \item Analysis of empirical case studies which involve social interactions and the AI adoption of these
+    \item case studies of already existing products like Gatebox \cite{gatebox}
+\end{itemize}
+\newpage
+
+\textit{Potential difficulties}: 
+\begin{itemize}
+    \item ethical problems like emotional manipulation of the interview participants
+    \item access to qualitative and representative data, because these topics are most likely not highly researched
+    \item finding participants which agree to participate at this interview
+\end{itemize}
+
+\textit{Implementation}:
+\begin{itemize}
+    \item searching 50 to 100 participants for the interviews
+    \item research papers which might have further information
+    \item interact with the producer of AI System with this holographic assistance
+\end{itemize}
+
+\textit{Goals}:
+\begin{itemize}
+    \item Find new possible applications for holographic AI assistants
+    \item show possible human conflicts which could come up in the future
+    \item highlight advantages of emotional artificial intelligence
+\end{itemize}
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1-2 & Planning & identify Clear goals, create a detailed working plan \\ 
+1 & 3-4 & Literature Search & Collect relevant literature from databases and journals \\ 
+\hline
+2 & 5 & Literature Review &  Analyzing and summarizing the collected literature\\ 
+2 & 6 & Theoretical Framework & Developing the theoretical framework based on the literature \\ 
+2 & 7 & Research design & Define methods which will be used and prepare the interview questions and a first draft \\ 
+2 & 8 & Draft testing & Testing of the research design on a small test group \\ 
+\hline
+3 & 9-10 & Recruitment & Identify and aquire participants for the interviews \\ 
+3 & 12 & Data Collection & Conducting interviews \\ 
+3 & 13 & Data Preparation & Organize and clean up the given Data, then digitize it for analysis \\ 
+\hline
+4 & 14-15 & Qualitative Analysis & Interpret interview patterns  \\ 
+4 & 16 & Quantitative Analysis & Performing statistical analysis on the data \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter, combining the qualitative and quantitative  data\\ 
+5 & 18 & Discussion & Relate results to research questions and discuss them with my research group \\ 
+5 & 19 & Draft Revision & Revising the methodology results and discussion chapters \\ 
+5 & 20 & Full Revision & Integrate all chapters and check for the red thread, also includes extra buffer time \\ 
+\hline
+6 & 21 & Editing and Proofreading & Edit layout, grammar and format, prepare document for submission, also includes extra buffer time \\ 
+6 & 22-24 & Finalization and submission & Buffer time for unexpected events, print and final submission \\ 
+\hline
+\end{tabular}

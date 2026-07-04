@@ -1,0 +1,7 @@
+Great effort on structuring your solution with prefix sums and binary search; this is the correct approach for handling range queries efficiently. However, there is a critical data type error in your binary search methods that will cause incorrect results for large inputs.
+
+The bug lies in the `binarysearchleft` and `binarysearchright` functions where you cast the input `l` and `r` values to `int` before passing them to the search logic. Since the problem constraints allow time values up to $10^9$, casting these `long` values to `int` can lead to overflow or truncation if the values exceed the integer limit, or simply lose precision in edge cases. This causes the binary search to look for the wrong indices in your sleep interval list.
+
+Conceptually, you are treating time coordinates as 32-bit integers when they must be handled as 64-bit integers throughout the entire calculation. The sleep intervals and query ranges are defined in `long`, so any comparison or search operation involving these values must preserve that data type to ensure accuracy.
+
+To fix this, remove the `(int)` casts when calling your binary search functions and update the function signatures to accept `long` parameters instead of `int`. Ensure that all comparisons inside the binary search loops use `long` variables to correctly identify the start and end intervals for each query.

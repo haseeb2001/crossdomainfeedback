@@ -1,0 +1,9 @@
+Great effort! You're on the right track, but there's a subtle issue in your approach that needs fixing. Let me explain.
+
+The main problem lies in how you calculate the sum of B values for elements where A[i] + B[j] <= P. Specifically, when you compute `S[l] + A[i]`, this doesn't correctly represent the total contribution of all valid pairs up to index l. The prefix sum array S is designed to store cumulative sums, but adding A[i] directly here isn't accurate because each B[j] in the range [0, l] should be paired with A[i], not summed together.
+
+Additionally, there's a misunderstanding in how you handle cases where `A[i] + B[m] <= P`. The binary search correctly finds the largest index l where this condition holds, but the way you compute the total contribution from these valid pairs is flawed. Instead of adding `S[l] + A[i]`, you should calculate the sum as `(l+1)*P - (sum of B[0..l])` because each valid pair contributes min(A[i]+B[j], P), which simplifies to P when A[i]+B[j] <= P.
+
+To fix this, you need to adjust how you compute the contribution from valid pairs. Instead of `S[l] + A[i]`, use `(l+1)*P - S[l]` to correctly account for all valid pairs up to index l. This change ensures that each pair contributes exactly min(A[i]+B[j], P) as required.
+
+By making this adjustment, your code will accurately compute the total price of all set meals while maintaining efficiency. Keep up the good work!

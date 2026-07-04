@@ -1,0 +1,120 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Transforming Education: The Significance of Holographic AI Assistant in Education}
+\subtitle{Analysing How Holographic AI Technology Affects Student Engagement and Improve Participation}
+\author{Caleb Diaz}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2924812}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+More than 168 million students worldwide experienced disruptions in their education due to school closures resulting from the COVID-19 pandemic \cite{unicef2021covid}. Consider a student in a far-off village who found it difficult to interact with the teacher using outdated and unreliable online sources. Imagine if the student had access to a holographic AI assistant - a device that could provide realistic lessons to the learner in the comfort of their own home.
+
+In the year 2000, a significant demonstration of holographic technology took place when a hologram of Catharine Darnton, a Math teacher was successfully beamed into an exhibition centre in a school in south London. While the distance of transition was relatively short, it proved that transmitting realistic images over the internet was feasible and recorded as an important milestone at the time (BBC 2000.) \cite{aina2010application}. Fast forward to today, advancements in holographic and AI technology have brought us closer to integrating such innovations into everyday life, especially in education. The concept of enabling seamless holographic lessons is no longer a far distant dream but a close reality, with the global AI in Education industry projected to surge from USD 3.79 Billion in 2022 to USD 20.54 Billion in 2027, with an extraordinary compund annual growth of 45.6\%. This shows a vast potential for merging holography and AI in education. \cite{chaushi2024pros}.
+\\
+
+The main area of interest  resides at the junction of educational technology (ed-tech) and artificial intelligence (AI). Although tools such as AI-powered chatbots, virtual assistants,Virtual reality (VR), and learning analytics have become popular, their capacity to match the depth and engagement of human teaching is still limited. These approaches encounter major obstacles to wider acceptance like Engagement and Flexibility.
+With the growing costs of AI-tools like virtual reality (VR) accessibility is also an impactful matter in question.According to UNICEF report, at least 200 million school children live in 31 low-middle income countries that remained unprepared to deploy remote learning in future emergency school closures \cite{unicef2021least}, highlighting the critical demand for effective and accessible educational technologies. 
+\\
+
+Holographic AI assistant is a revolutionary solution to these challenges.By combining advanced holography and adaptive AI, the study aims to fill a critical gap in current educational practices and technologies, providing a cost-effective approach making high-quality education more accessible to all students.
+    
+\textbf{Research question:}\\
+The main research question guiding this study is in what ways can holographic AI assistants improve participation, personalization and accessibility in education to create a better learning experience.                                                   In order to tackle this, this study investigates some extended questions-
+\begin{itemize}
+    \item Which aspect of holographic AI most successfully boosts student engagement?
+    \item In what ways can holographic AI provide personalised learning? 
+    \item What are the opportunities and difficulties?
+ 
+\end{itemize}
+
+\chapter{Approach}
+    There is growing demand in educational institutions across the world to implement technology that improves student engagement, learning results, and equal access to resources. By combining the adaptability of artificial intelligence AI with the capabilities of holography, holographic AI assistants provide promising solutions to address these challenges.
+
+\textbf{SOTA} - 
+
+\begin{itemize}
+    \item AI-powered tools like learning management systems have highly improved the delivery of personalized educational content. For instance, Online-learning platforms use adaptive algorithms to customize learning pathways according to one's individual needs, thus making education more customised. However in distant or hybrid environments, these tools lack interaction and physical presence. As a result, such technologies regularly fail promoting dynamic interactions and emotional engagement of students.\cite{Luckin2017}.
+
+    \item Taking into account the limits of existing AI tools, Holography stands up as a promising option, with proven effective in specialised fields such as medical simulations. For example, holographic models of human ear anatomy have greatly improved experiential learning for medical students, offering a deeper level of understanding of the subject matter. \cite{gnanasegaram2020evaluating}. Virtual reality(VR) aims to fulfill the requirements for physical presence and interactivity to mimic human educators, yet, its dependency on costly technology often makes it impractical for mass usage \cite{OECD2021}. This situation highlights the need for a more cheap and scalable solution that combines best of both worlds, The interactivity of VR and the adaptive intelligence of AI.
+\end{itemize}
+
+\textbf{Theoretical Framework} 
+
+\begin{itemize}
+    \item \textbf{Engagement Theory} serves as a appropriate basis for this study. It focuses on the importance of meaningful activities and technological interaction in the learning process. It states that technology plays a crucial role in enhancing engagement by promoting active and genuine learning experiences \cite{kearsley1998engagement}.
+
+    \item \textbf{Technological Pedagogical Content Knowledge Theory} (TPACK) follows a similar pattern. The TPACK theory combines technology , pedagogy, and content knowledge to improve educational outcomes. It offers a systematic method for the effective establishment of innovative technologies, including holographic AI , into teaching methodologies. This method supports the customisation of learning experiences to meet various student needs \cite{schad2021review}.
+
+\end{itemize}
+
+\textbf{Methodology} 
+
+In order to address the study’s issue, a mixed methodological approach is used, which combines source, quantitative, and qualitative research approaches to fully answer the research topics. This enables a in-depth examination of the benefits, drawbacks, and difficulties of using holographic AI .
+
+Data will be gathered through quantitative method on the usability and engagement of holographic AI prototypes from more than 200 students and 50 Teaching-assistant. Classroom experiments will be conducted to compare the effectiveness of holographic AI against AI tools. Metrics such as attention span, and time spent on tasks will be analysed. This approach will enable an evaluation of the influence of holographic AI assistant on engagement , personalization and accessibility.
+
+In order to gain a thorough understanding of contextual difficulties and user experiences, qualitative interviews will be put in practice. 10–15 semi-structured interviews will be conducted with educators to gather their views on challenges,  suggestions , perspectives and implementation concern on the use of holographic AI. 
+Furthermore existing literature on holography will be reviewed in order to establish a strong theoretical basis for the study.
+
+The target audience for this study comprises of students aged between 10 to 18.A secondary group includes Educators and school administrators,who are responsible for evaluating the usability, integration, and practicality of holographic AI tools in educational settings. Additionally , Ed-tech stakeholders , including developers play an important role in exploring the scalability and accessibility of these technologies.
+
+Despite  its strengths such as the integration of theories from social presence , personalized education and constructivist learning, this study acknowledges the limitation of implementing holographic AI in underfunded schools that lack the necessary infrastructure.
+However, a mixed-method approach ensures a thorough and delicate data collection process,resulting in a comprehensive understanding of the technology’s true potential.
+
+\chapter{Schedule}
+
+Example:
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Create a detailed work plan and timeline. \\ 
+1 & 2-3 & Literature Search & Identify relevant studies on AI, holography, and adaptive learning. \\ 
+1 & 4 &  Theoretical framework
+ & Develop the  theoretical framework  using existing theories\\ 
+\hline
+2 & 5-6 & Methodology Design & Finalize methods, e.g., surveys, interviews \\ 
+2 & 7 & Scenario Planning &  Design testing scenarios for the holographic assistant \\ 
+2 & 8 & Recruitment & Select schools, educators, and students for participation. \\ 
+\hline
+3 & 9-10 & Prototype development & Set up and test holographic module and AI assistant\\ 
+3 & 11 & Data Collection Setup & Prepare survey forms, interview scripts, and experiment setups. \\ 
+3 & 12-13 & Data Collection (Phase 1) & Conduct surveys, interviews, and classroom experiments \\ 
+\hline
+4 & 14 &  Preliminary Analysis & Review initial results for any methodological adjustments \\ 
+4 & 15-16 & Data Collection (Phase 2) &  Complete remaining data collection tasks\\ 
+\hline
+5 & 17 & Data Preparation & Organize data for qualitative and quantitative assessment \\ 
+5 & 18-19 & Data Analysis & Perform detailed qualitative and quantitative analysis. \\ 
+5 & 20 & Results Interpretation & Interpret findings theoretical framework and RQ\\ 
+5 & 21 & Revision & Revise based on feedback; refine structure, clarity, and flow. \\ 
+\hline
+6 & 22 & Final Editing & Conduct proofreading for style, grammar, and formatting. \\ 
+6 & 23-24 & Final Submission & Buffer for printing and submission. \\ 
+\hline
+\end{tabular}

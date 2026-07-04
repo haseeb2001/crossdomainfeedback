@@ -1,0 +1,18 @@
+Your approach to solving the problem using BFS is correct and shows a good understanding of how to model grid traversal with movement constraints. However, there's an issue in how you generate the direction vectors for movement.
+
+The bug is located in lines 13-16, where you attempt to generate all possible direction vectors (dx, dy) such that \(dx^2 + dy^2 = M\). The current method only iterates over `i` from 0 to \(M\) and computes `y` as the integer square root of \(M - i^2\), which misses some valid combinations where both dx and dy are non-zero. For example, if \(M = 5\), the valid direction vectors include (1, 2) and (2, 1), but your current loop would only find one of these pairs.
+
+The conceptual misunderstanding here is that iterating over `i` from 0 to \(M\) doesn't cover all possible combinations of dx and dy. Instead, you need to iterate through all possible values of dx and compute the corresponding dy such that \(dx^2 + dy^2 = M\). This ensures that all valid direction vectors are considered.
+
+To fix this, modify the way you generate direction vectors. Iterate over all possible values of dx from 0 to \(\sqrt{M}\), and for each dx, check if \(M - dx^2\) is a perfect square. If it is, compute dy as the integer square root of \(M - dx^2\). Then, add all four combinations of (dx, dy) with positive and negative signs to the direction list.
+
+Here's how you can implement this fix:
+
+1. Initialize an empty list for directions.
+2. Iterate `dx` from 0 to \(\sqrt{M}\).
+3. For each `dx`, compute `remaining = M - dx^2`.
+4. If `remaining` is negative, continue to the next iteration.
+5. Compute `dy = int(sqrt(remaining))`.
+6. Check if \(dx^2 + dy^2 == M\). If true, add all four combinations of (dx, dy) with positive and negative signs to the direction list.
+
+This approach ensures that all valid movement vectors are considered, allowing your BFS to correctly compute the minimum number of moves for each cell in the grid.

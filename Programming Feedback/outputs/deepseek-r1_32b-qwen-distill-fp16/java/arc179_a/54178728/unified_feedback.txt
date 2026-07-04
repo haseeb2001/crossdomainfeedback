@@ -1,0 +1,9 @@
+Great effort! However, there's a critical issue in your approach that needs to be addressed.
+
+The main problem lies in how you're handling the sorting of the array. Specifically, when K is positive, you sort the array in ascending order, but this doesn't guarantee that all cumulative sums less than K appear before those greater than or equal to K. Similarly, for negative K, your approach sorts the array in descending order and checks if the total sum is non-negative, which isn't sufficient either.
+
+The conceptual misunderstanding here is that simply sorting the array based on its values (either ascending or descending) doesn't account for how the cumulative sums evolve. The key requirement is to ensure that once a cumulative sum reaches or exceeds K, all subsequent sums must also be at least K. This means you need to carefully arrange the elements so that their contributions to the cumulative sums meet this condition.
+
+To fix this, you should consider sorting the array in such a way that elements contributing negatively to the cumulative sum come first, followed by those that contribute positively. Additionally, you need to verify that after rearrangement, all cumulative sums before reaching K are indeed less than K, and once K is reached or exceeded, it remains so for all subsequent sums.
+
+In summary, your current sorting logic doesn't properly handle the evolution of cumulative sums, leading to incorrect results in some cases. You'll need a more nuanced approach that ensures the cumulative sums meet the problem's requirements.

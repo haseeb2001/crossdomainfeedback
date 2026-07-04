@@ -1,0 +1,16 @@
+The student's code has a bug in how it handles the indices for the binary search. Specifically, the `bisect_left` and `bisect_right` functions are being used with incorrect parameters because the list `at[X-1]` contains 0-based indices of elements equal to X, but the query uses 1-based L and R.
+
+**BUG LOCATION: Line where bisect is called**
+**CODE:** 
+```python
+have = bisect_right(at[X - 1], R) - bisect_left(at[X - 1], L)
+```
+**ERROR TYPE: Off-by-One**
+**ROOT CAUSE:** The indices in `at` are 0-based, but the query's L and R are 1-based. This mismatch causes incorrect counts.
+**FIX:** Convert L and R to 0-based before using them in bisect functions.
+
+The corrected code should subtract 1 from L and R when they are used in the bisect calls:
+
+```python
+have = bisect_right(at[X - 1], R-1) - bisect_left(at[X - 1], L-1)
+```

@@ -1,0 +1,20 @@
+Your approach to solving the problem is creative, and you correctly identified that recursion with memoization could be a viable strategy. However, there's a subtle issue in how the cost accumulation works in your current implementation.
+
+The bug lies in how the function `calc(m)` accumulates costs. Specifically, each time you split an integer `m`, you should add exactly `m` yen to the total cost for that operation. The current code incorrectly adds the results of splitting both halves without accounting for this fixed cost per split. This leads to overcounting because it treats the cost of splitting as a sum of recursive calls rather than adding `m` directly each time.
+
+The conceptual misunderstanding here is that each split operation contributes exactly `m` yen, regardless of how you split it into two parts. The function should first add `m` for the current split and then recursively calculate the costs for the resulting integers. This ensures that every split is accounted for correctly in the total cost.
+
+To fix this, modify the function to always add `m` before making recursive calls. Here's how you can adjust your code:
+
+Change:
+```python
+return m + calc(int(m / 2)) + calc(int((m + 1) / 2))
+```
+to:
+```python
+left = m // 2
+right = (m + 1) // 2
+return m + calc(left) + calc(right)
+```
+
+This ensures that each split operation contributes exactly `m` yen to the total cost, and the recursion correctly accumulates the costs for all necessary splits. Keep up the good work, and remember to carefully consider how each step contributes to the overall solution!

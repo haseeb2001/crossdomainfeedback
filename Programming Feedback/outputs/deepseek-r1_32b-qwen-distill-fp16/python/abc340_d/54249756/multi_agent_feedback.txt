@@ -1,0 +1,12 @@
+Your approach to model the problem as a graph and use Dijkstra's algorithm is correct. However, there are some issues in your implementation that need to be addressed.
+
+The main bugs are in how you initialize the stages and handle transitions between them. For example, you incorrectly set the initial time for stage 1 to infinity instead of zero, which prevents the algorithm from starting properly. Additionally, you mishandle the indices when building the edge list, leading to incorrect stage connections.
+
+These issues stem from a misunderstanding of how to represent the stages and their transitions in the graph model. Specifically, you need to ensure that the initial state is correctly set and that each stage's actions (A_i and B_i) properly update the next possible stages.
+
+To fix these bugs:
+1. Initialize the starting time for stage 1 as zero.
+2. Correctly index the stages when building the edge list.
+3. Ensure that both options (A_i to i+1 and B_i to X_i) are correctly processed for each stage.
+
+With these fixes, your code should handle all test cases correctly. Keep up the good work, and remember to carefully check your initial conditions and indexing in future problems!

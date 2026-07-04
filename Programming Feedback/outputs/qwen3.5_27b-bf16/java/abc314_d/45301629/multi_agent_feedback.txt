@@ -1,0 +1,7 @@
+You demonstrated a strong understanding of the problem constraints by attempting to optimize the solution through reverse processing, which is a clever approach for handling large input sizes efficiently.
+
+However, your logic fails in the loop spanning lines 33 to 36 where you apply type-1 operations. The error is a logic flaw where you assume that only the very last global case-change operation matters, completely ignoring any intermediate global operations that occurred before it. By blindly applying all early type-1 updates to the character array, you fail to account for the fact that a global operation in the middle of the sequence would have flipped the case of those specific characters.
+
+The core misunderstanding is treating the global operations as if they only affect the final state, rather than recognizing that they transform the string at specific points in time. When a type-1 operation happens after a global flip but before the final one, the character it sets must be adjusted to match the final global state, not just copied as-is. Your current code skips this necessary adjustment for intermediate steps.
+
+To fix this, you should process all operations in their original chronological order while maintaining a state variable that tracks the current case transformation. When you encounter a type-1 operation, store the character but apply the necessary case conversion based on the difference between the current state and the final state. This ensures every character is correctly transformed according to the sequence of events.

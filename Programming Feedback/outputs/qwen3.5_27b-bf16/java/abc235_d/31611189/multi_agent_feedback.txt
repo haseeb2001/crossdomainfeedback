@@ -1,0 +1,7 @@
+You have successfully implemented a Breadth-First Search algorithm with a custom fast scanner, which is an excellent foundation for solving shortest path problems on graphs.
+
+However, there is a critical logic error in your state expansion logic around lines 53 and 54. Specifically, the condition `if(g < N)` incorrectly prunes your search space by discarding any multiplied value that is greater than or equal to the target N. This prevents the algorithm from exploring valid paths where a larger number might be rotated to eventually become the target.
+
+The conceptual misunderstanding here is assuming that the number on the blackboard must strictly increase or stay below N at every step. In reality, the rotation operation can significantly reduce a number's value. For example, if you reach a number like 123 and rotate it to 312, you might later rotate 312 to 231, which is smaller. By stopping the search whenever the multiplied value exceeds N, you miss these necessary intermediate states that are required to reach the solution.
+
+To fix this, you should remove the `g < N` restriction entirely. Instead, simply check if the new value `g` is within the valid range of your memoization array (up to 1,000,000) before adding it to the queue. This ensures your BFS explores all reachable numbers that could potentially transform into N through subsequent rotations.

@@ -1,0 +1,217 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Knödel-Knowledge: Adapting LLMs to German Dietary Data}
+\subtitle{Evaluating and fine-tuning LLMs on nutrition estimation in a German dietary-context}
+\author{Connie Everett}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2446154}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{December 9, 2024}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+In the year of 2023 41,100 deaths among men and 33,000 among women in Germany were caused by chronic ischemic heart disease. Overall, cardiovascular diseases caused one-third of all registered deaths in the country \cite{statistic}. A key factor in preventing risks of many diseases, including heart conditions, is keeping a healthy, well-balanced diet. 
+Accurate nutritional assessment plays an important role in both managing existing health conditions and promoting overall well-being. Traditionally, this is done by registered dietitians to meet the individual’s needs based on their personal goals and health risks. 
+
+With the rapid progression in the development of large language models (LLMs) in recent years, the interest in leveraging these technologies for nutritional guidance and dietary estimation was sparked \cite{jin2024evaluating} \cite{jiang2024food} \cite{zhou2024foodsky}. This technology could make the nutritional assessment available to a broader number of people, who do not have access to a consultation by a dietitian for various reasons including financial situations. 
+
+LLMs like GPT show potential in the field of nutrition, however the majority of existing research and datasets used for fine-tuning and evaluation are predominantly derived from the U.S. \cite{szymanski2024integrating} \cite{qarajeh2023ai}, creating a gap in understanding their accuracy when applied in non-american dietary contexts. 
+
+German culinary culture consists of many regional and local dishes, is deeply rooted in history and is still a big part of the nation’s diet. This study addresses the following question - "How can large language models be fine-tuned using German-specific dietary data to improve their performance in nutrition estimation for German meals?"
+
+To give a thorough answer to this objective we defined sub-questions:
+\begin{itemize}
+    \item What is the baseline performance of state-of-the-art (SOTA) LLMs when evaluated on German-specific dietary data?
+    \item How well does the model align with German nutritional guidelines and cultural meal descriptions without fine-tuning?
+    \item How does fine-tuning with a German-specific dataset improve the model's ability to estimate nutrition and provide dietary recommendations?
+\end{itemize}
+
+\chapter{Approach}
+
+\section {Existing research and Theory}
+
+\cite{hua2024nutribench} introduced the first publicly available natural language meal description nutrition benchmark and evaluated 12 leading LLMs against it.  The study focuses on testing the ability of models to retrieve macronutrients from natural language meal descriptions. 
+
+The paper specifically does not include data in a tabular format unlike most of the nutrition datasets, providing flexibility in data retrieval to enable evaluation on queries closer to real-life meal descriptions provided by users. 
+
+The authors acknowledge the limitations of their benchmark in the context of other countries outside of the U.S. : the dataset was composed of data from What We Eat in America \cite{usda2024wweia}, an American-based dataset, and data from 10 selected countries from a UN-based dataset - FAO/WHO GIFT (excluding Germany) \cite{leclercq2019fao}. 
+
+Furthermore, the evaluation showed that the accuracy of LLM’s answers is dependent on the culinary variety of different countries, proving the necessity for datasets  with diverse cultural and dietary representation. 
+
+In our study we bridge this gap within German-specific context, contributing to both dataset diversity and methodological insights. By evaluating the impact of fine-tuning on cultural differences on the accuracy of the model's answers, we seek to guide future work on improving the performance across countries and cultures globally. 
+
+Fine-tuning is an important technique for improving the performance of models trained on large broad corpora in narrow down-stream tasks. \cite{parthasarathy2024ultimate} explains how the models like GPT-4o and LLAMA-3 could be adapted to enhance their performance in in non-american dietary contexts by processing German meal data when exposed to specific data.
+
+\section {Methodology}  
+
+This study is based on quantitative, experimental analysis. We will first conduct an experiment on evaluating the baseline performance of LLMw on German-specific dietary data, then we will fine-tune it and re-evaluate it to find out how exactly it affects the model’s performance.
+
+By evaluating the impact of fine-tuning on cultural differences on the accuracy of the model's answers, we seek to guide future work on improving the performance across countries and cultures globally. 
+
+The primary “population” of the study consists of  meal descriptions rather than human subjects. To evaluate the accuracy of LLMs we have to collect a dataset that  includes a diverse range of German meals, covering both traditional and modern dietary habits. The instances of the data-set will consist of natural language meal description, giving attention to German cultural-preferences meals along with macro-nutrient labels for proteins, fats, carbohydrates and calories. The data for the nutrients will be derived from Bundeslebensmittelschlüssel \cite{BLS} - a german national nutrient database.  The natural language descriptions will be generated from the food items using GPT-4 via OpenAI API.
+
+In this research we will evaluate two state-of-the-art in natural language processing (NLP)  models - GPT-4o and LLAMA-3.  Their baseline models showed the best results in [Nutribench] and both models are suited for fine-tuning via corresponding API.
+
+Model performance will be evaluated on the following metric:
+
+\begin{itemize}
+    \item \textbf{Nutritional Accuracy}: Mean Absolute Error (MAE) between model predictions and ground truth (GT) macronutrient values
+\end{itemize}
+
+The chosen methodologies help to provide a well-founded evaluation of the models that directly answers the RQ. The results could be compared with the \cite{hua2024nutribench} The results can be then compared with the \cite{hua2024nutribench} benchmark to gain insights into the models’ performance across different dietary data domains. This supports the broader goal of making LLMs more globally applicable, guiding future work on adapting these models to diverse diets and culinary traditions. However, certain limitations must be acknowledged.
+
+\section{Potential Difficulties and Limitations}
+
+The Bundeslebensmittelschlüssel (BL) is not a publicly available dataset, a licence must be purchased to access its contents. Dependence on licensed data may result in delays or cost constraints.
+
+Fine-tuning large models like GPT-4o and LLAMA-3 requires large computational resources. To address this issue the training could be done on the Lichtenberg - high-performance computer at the TU Darmstadt. With main memory of 563 terabytes and the storage system for data around 6 petabytes Lichtenberg can handle the training demands.
+
+Overfitting to domain-specific data is a risk. To minimize this, we will use validation sets and validate performance on both domain-specific and more general tasks.
+
+\chapter{Schedule}
+
+
+\begin{tabular}{|c|c|c|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ \hline
+
+1 & 1-3 & Extensive literature review & Expand the literature search on cultural dietary specificity and LLMs in dietary domain   \\ \cline{2-4}
+  & 4 & Literature Analysis & Summarizing main findings and Refining gaps in theoretical framework \\ \hline
+
+2 & 5 & Theoretical Framework & Extand the theoretical framework based on dietary contexts  \\ \cline{2-4}
+  & 6-7 & Data Licensing & Find out funding options, contact BLS, purchase the license \\ \cline{2-4}
+  & 8 & Dataset Planning & Plan dataset structure, prepare data extraction strategy \\ \hline
+
+3 & 9-10 & Data Collection & Extract BLS nutrient descriptions, generate natural language descriptions, pair it with BLS data \\ \cline{2-4}
+  & 11 & Data Preprocessing & Verify text descriptions, resolve missing and wrong data \\ \cline{2-4}
+  & 12 & Baseline Setup & Evaluate baseline performance of GPT-4o on collected data, visualize log MAE observations \\ \hline
+
+4 & 13-14 & Fine-Tuning Preparation & Implement fine-tuning scripts for GPT-4o and LLAMA-3, set up computing environment at Lichtenberg HPC \\ \cline{2-4}
+  & 15-16 & Fine-Tuning Execution & Train the model on the training subset \\ \hline
+
+5 & 17 & Post-Tuning Evaluation & Re-evaluate models on the test subset, measure and visualize possible change in accuracy \\ \cline{2-4}
+  & 18 & Comparative Analysis & Compare pre- and post-tuning performance, identify strengths/weaknesses \\ \cline{2-4}
+  & 19 & Methodology Write-Up & Document methods, data sources, and analytic steps; reflect critically on chosen techniques \\ \cline{2-4}
+  & 20 & Buffer & Reserve for unexpected issues (e.g., licensing delays, HPC related problems, additional data pre-processing) \\ \hline
+
+6 & 21 & Results & Finalize results section, integrate quantitative and qualitative findings \\ \cline{2-4}
+  & 22-23 & Discussion and Review & Write discussion, limitations and conclusion, send the prototype for feedback \\ \cline{2-4}
+  & 24 & Final Editing & Edit and finalize prototype based on the feedback, submit \\ \hline
+
+\end{tabular}
+
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

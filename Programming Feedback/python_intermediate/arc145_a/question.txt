@@ -1,0 +1,73 @@
+# arc145_a
+Source: https://atcoder.jp/contests/arc145/tasks/arc145_a
+
+
+## Problem Statement
+
+You are given a string S of length N consisting of A and B .
+
+You can repeat the following operation zero or more times:
+
+  - choose a pair of adjacent characters in S and replace them withAB.
+
+Determine whether S can be turned into a palindrome.
+
+
+## Constraints
+
+  - 2 ≤ N  ≤ 2× 10^5
+  - S is a string of length N consisting ofAandB.
+
+
+## Input
+
+Input is given from Standard Input in the following format:
+
+```
+N
+S
+
+```
+
+
+## Output
+
+If S can be turned into a palindrome, print Yes ; otherwise, print No .
+
+
+## Sample Input 1
+
+```
+3
+BBA
+
+```
+
+
+## Sample Output 1
+
+```
+Yes
+
+```
+
+Replacing the 2-nd and 3-rd characters, BA , with AB will turn S into BAB , a palindrome.
+
+
+## Sample Input 2
+
+```
+4
+ABAB
+
+```
+
+
+## Sample Output 2
+
+```
+No
+
+```
+
+No sequence of operations can turn S into a palindrome.

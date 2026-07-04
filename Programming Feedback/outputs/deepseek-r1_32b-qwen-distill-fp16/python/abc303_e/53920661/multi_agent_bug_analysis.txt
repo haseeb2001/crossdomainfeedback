@@ -1,0 +1,16 @@
+The primary bug in the student's code is related to how the initial BFS setup and the identification of centers are handled.
+
+**BUG LOCATION:** Lines 10-14
+**CODE:**
+```python
+dist = [-1 for i in range(N)]
+que = deque()
+for i in range(N):
+    if G[i] == 1:
+        dist[i] = 0
+        que.append(i)
+        break
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly initializes the BFS by checking if `G[i]` equals 1, which is not a valid condition since `G[i]` is a list of adjacent vertices. This leads to incorrect identification of leaves and centers.
+**FIX:** Instead of checking `if G[i] == 1`, iterate through all nodes and enqueue those with degree 1 (i.e., `len(G[i]) == 1`).

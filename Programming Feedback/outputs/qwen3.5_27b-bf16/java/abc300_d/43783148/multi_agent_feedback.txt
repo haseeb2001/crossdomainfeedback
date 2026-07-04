@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of the problem constraints and efficiently implemented a sieve to precompute primes, which is crucial for handling the large input range up to 10^12. Your approach of iterating through possible values for a and c to bound the search space for b is logically sound and well-structured.
+
+However, there is a critical logic error on line 53 within your inner loop where you iterate through candidate values for c. The code currently reads if (isPrime[(int) c]) continue;, which causes the program to skip every prime number it encounters. Since the problem explicitly requires a, b, and c to be prime numbers, this condition effectively filters out the exact values you need to process, leaving your result count at zero or significantly incorrect.
+
+This mistake stems from a simple inversion of the boolean logic intended to validate the primality of c. You likely intended to skip non-prime numbers to ensure c is valid, but the current condition does the opposite by skipping valid primes and proceeding with composite numbers. This conceptual flip means your algorithm is counting combinations involving non-primes while ignoring the required prime factors entirely.
+
+To fix this, you simply need to change the condition to if (!isPrime[(int) c]) continue;. By adding the logical NOT operator, you will correctly skip composite numbers and only proceed with the calculation when c is confirmed to be prime. This small adjustment will align your code with the problem requirements and should yield the correct output for all test cases.

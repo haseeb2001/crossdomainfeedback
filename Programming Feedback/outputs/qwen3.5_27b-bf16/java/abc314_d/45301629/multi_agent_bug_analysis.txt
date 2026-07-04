@@ -1,0 +1,9 @@
+BUG LOCATION: 33-36
+CODE: for (int i = 0; i < last; i++) {
+            if (queries[i][0] == 1) {
+                chars[queries[i][1] - 1] = x[i];
+            }
+        }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly applies all type-1 operations that occurred before the last global case-change operation, ignoring that any type-1 operation occurring *after* a previous global case-change (but before the final one) would have its character case flipped by that intermediate global operation.
+FIX: Instead of skipping intermediate operations, the code should process all operations in order, maintaining a state variable for the current case transformation (none, to-lower, to-upper) and applying the correct case conversion to characters set by type-1 operations based on the state at the time of the final global operation.

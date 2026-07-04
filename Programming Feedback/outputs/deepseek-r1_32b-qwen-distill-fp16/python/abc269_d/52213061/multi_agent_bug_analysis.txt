@@ -1,0 +1,16 @@
+The primary bug in the student's code is related to how the indices are calculated and stored. The code uses `2002*X + Y` as an index, but this calculation can lead to incorrect indexing because it doesn't account for the maximum possible values of X and Y correctly.
+
+**BUG LOCATION:** Lines where `2002*X + Y` is used (multiple lines)
+**CODE:**
+```python
+black[2002*X+Y] = True
+...
+if black[2002*(X-1)+Y-1]:
+    uf.unite(2002*X+Y, 2002*(X-1)+Y-1)
+...
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The index calculation `2002 * X + Y` exceeds the array bounds when X and Y are large because the maximum possible value of X is 1001 (after offset), leading to an index up to `2002*1001 + 1001 = 2003*1001`, which is larger than the size of the array (2003*2003). This causes incorrect storage and access in the `black` array.
+**FIX:** Use a correct indexing method, such as converting each coordinate to an index within the bounds of the array. For example, use `(X + 1001) * 2003 + (Y + 1001)` as the index.
+
+The corrected code should properly map the coordinates to indices within the `black` array to avoid out-of-bounds errors and ensure correct union-find operations.

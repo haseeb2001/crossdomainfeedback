@@ -1,0 +1,221 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{The Potential And Pitfalls Of Using Generative AI For Personalized Treatment Plans in Healthcare}
+\subtitle{Revolutionizing Disease Diagnosis, Enhancing Patient Care, Addressing Ethical and Legal Challenges}
+\author{Julie Banks}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2756527}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+\chapter{Motivation}
+
+In recent years, the healthcare industry has witnessed a paradigm shift towards personalized patient care, driven by advancements in artificial intelligence (AI) technologies. Among these, generative artificial intelligence (Gen AI) stands out as a pioneering approach poised to revolutionize how healthcare is delivered and experienced. While AI is a broad field incorporating various techniques for simulating human intelligence, Gen AI specifically focuses on creating new content or data using machine learning (ML) algorithms and models \cite{10.1001/jama.2023.25054,fi15090286,ZABALLA2023104271,TAN2023100394}. By leveraging sophisticated AI/ML algorithms such as deep learning techniques, Gen AI enables the simulation of personalized solutions tailored to the unique needs and characteristics of individual patients. This innovative approach enables healthcare providers to analyse vast data sets, including patient health records, genetic information, and treatment histories, to generate highly customized care plans. By synthesizing this data, Gen AI can identify optimal treatment options, dosage regimens, and therapeutic interventions tailored to each patient’s unique characteristics and medical history\cite{Ooi05102023,Paladugu2023}. However, it is essential to recognize the challenges and considerations associated with implementing Gen AI in personalized treatment care plans. These may include concerns about data privacy and security, the need for robust validation and testing of AI algorithms, and the importance of maintaining transparency and accountability in decision-making processes \cite{article1}. This research aims to explore how generative AI can revolutionize personalized healthcare by addressing questions at the intersection of technology, medicine, and ethics. Through this exposé, we will delve into the innovative applications of generative AI, its ability to create personalized treatment strategies, and the barriers to its wider adoption.Building on this potential, the central inquiry driving this research becomes clear:
+
+How can generative AI be effectively employed to design personalized treatment plans while addressing challenges such as data privacy and clinical validation?
+
+To fully explore the potential and challenges outlined by the core question, this research delves into several sub-questions:
+\begin{itemize}
+    \item What types of patient data are essential for generative AI to develop accurate and actionable treatment recommendations? \\
+Understanding the data landscape is critical, as generative AI relies on diverse, high-quality inputs to generate personalized and reliable treatment plans.
+    \item Which generative AI models (e.g., GANs, Transformers) are most suited for personalized healthcare applications? \\
+This question focuses on identifying and evaluating the AI technologies best equipped to address the unique demands of healthcare, such as accuracy, scalability, and adaptability.
+    \item How can ethical and transparency concerns be addressed to ensure patient trust and regulatory compliance in AI-driven healthcare? \\
+Given the sensitivity of medical data and the need for patient trust, this sub-question examines the ethical frameworks, legal safeguards, and transparency mechanisms necessary for successful implementation.
+\end{itemize} 
+
+
+\chapter{Approach}
+
+\textbf{State Of The Art} 
+
+The rapid evolution of AI has fundamentally reshaped numerous industries, with healthcare being one of the most significant beneficiaries. AI-driven innovations are revolutionizing how patient data is processed, analysed, and applied, enabling unprecedented capabilities in disease diagnosis, prognosis, and personalized care planning. Generative AI, a subset of AI, has shown extraordinary promise in transforming
+healthcare through its ability to create new, meaningful data representations. Unlike traditional AI models, which primarily focus on classification or prediction tasks, generative AI is designed to generate new content or simulate realistic data. The two primary architectures underpinning Gen AI in healthcare are generative adversarial networks (GANs) and transformer-based models, such as GPTs (generative pre-trained transformers). These models can predict patient diseases, formulate personalized treatment plans, and significantly enhance the overall quality of patient care\cite{info:doi/10.2196/49963}.\\
+However, The ethical considerations and regulatory frameworks play a crucial role in integrating Generative AI into healthcare, guaranteeing its responsible and ethical utilization while protecting patient privacy, autonomy, and safety. Data privacy and security emerge as crucial ethical considerations, as Generative AI relies heavily on patient data, including sensitive health information\cite{Masters03062023,KHALID2023106848}.\\
+The research aims to bridge the gap between the technical capabilities of generative AI and its practical, ethical implementation in healthcare. The proposed research questions aim to define the role of generative AI in reshaping personalized care while safeguarding ethical boundaries and regulatory compliance.
+
+\textbf{Theoretical Framework} 
+
+\textit{1.Data-Driven Healthcare}:
+Generative Artificial Intelligence (Gen AI) has emerged as a transformative force in healthcare, offering unprecedented capabilities in disease diagnosis, personalized treatment planning, and operational efficiency.Grupac et al.\cite{article} examined the application of Gen AI in treatment planning, clinical decision-making, and precision medicine. The study emphasized the role of Gen AI in assisting physicians and patients by analysing complex datasets and offering personalized treatment recommendations. This study addresses how these models can transition from data analysis to practical application in clinical settings\cite{Baig2024GenerativeAI,fi15090286}.\\
+\textit{2.Ethical Considerations}:
+Paladugu et al.\cite{Paladugu2023} discussed generative adversarial networks (GANs) in medicine, highlighting the importance of regulatory frameworks to ensure the safe deployment of this technology. The study emphasized the need for legal, ethical, and technical considerations for integrating GANs into clinical use. This study proposes frameworks to ensure compliance with legal standards, safeguard patient privacy, and enhance trust.\\
+\textit{3.Operational Efficiency and Scalability}: Kannan Nova \cite{Baig2024GenerativeAI} suggested a technical framework for integrating Gen AI into electronic health records (EHRs) and personalized patient care. The study emphasized leveraging Gen AI to capture healthcare conversations and produce summaries for EHR documentation, as well as utilizing data from wearable devices to provide tailored care recommendations. This research connects these applications to the broader goals of personalized medicine.\\
+This theoretical framework integrates advanced AI methodologies with ethical and practical considerations to advance the implementation of generative AI in healthcare. It  establishes a robust foundation for exploring the potential of Gen AI to revolutionize personalized patient care while addressing critical challenges in ethics and scalability.
+
+\textbf{Methodology}
+
+This study adopts a mixed-methods approach to comprehensively explore the role of generative AI in improving personalized patient care plans. \\
+First, a systematic source search is performed to identify data such as patient health records, genetic information, and treatment histories, that is most relevant to Generative AI in order to develop the accuracy and treatment plan. The models will be evaluated based on their accuracy, scalability, and reliability in generating personalized care plans. Metrics such as F1 scores, precision, recall, and human expert validation will be used to assess their effectiveness in clinical contexts.To address the challenge of limited real-world data, synthetic datasets will be generated using GANs. These datasets will be used to simulate real-world scenarios, such as rare disease conditions, testing the models’ adaptability and efficacy under varying conditions.\\
+After that, Semi-structured interviews will be conducted with 20-30 healthcare professionals, and patients. Topics will include perceptions of AI-generated treatment plans, concerns regarding data privacy, and expectations for transparency and trust.Focus groups, including 5–10 Experts in ethics, Law and Healthcare policy, will be organized to discuss the alignment of generative AI with healthcare regulations and ethical standards. These discussions will highlight barriers to adoption and propose potential solutions.\\
+This research will utilize primary data, collected from interviews and focus groups with stakeholders, and secondary data such as Publicly available datasets, along with peer-reviewed literature. But Several challenges are anticipated, including:
+\begin{itemize}
+    \item Data Privacy and Ethical Concerns: Strict adherence to data privacy laws will ensure patient confidentiality. Data anonymization techniques will be applied to protect sensitive information.
+    \item Limited Data Availability: Synthetic data generated by GANs will supplement real-world datasets, particularly for rare conditions
+\end{itemize} 
+The study offers significant potential, including enhancing patient care by tailoring treatments to individual characteristics and streamlining clinical workflows. However, it is limited by dependencies on high-quality data and potential biases in training datasets that could impact fairness and equity.\\
+The research aims to advance knowledge of generative AI's potential in revolutionizing personalized treatment plans. It seeks to provide actionable frameworks for ethical and scalable integration of generative AI into healthcare, contributing to the broader goals of precision medicine and improved patient outcomes.\\
+By integrating technical, ethical, and practical dimensions, this methodology ensures a comprehensive approach to addressing the research questions.
+
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+& 1 & Planning & Creating a detailed work plan, coordinating with the\\ &&& supervisor, and setting up tools and software for the project.\\ 
+1 & 2-3 & Literature Review & Identifying and collecting relevant literature from databases\\
+&&& such as PubMed, Semantic Scholar, and Google Scholar. \\ 
+& 4 & Literature Evaluation & Critically analyse and select the most\\
+&&& relevant articles for theoretical and methodological insights.\\ 
+\hline
+& 5-6 & Theoretical Framework & Develop the theoretical framework by defining\\
+&&&  key concepts such as ethical AI deployment. \\ 
+2 & 7 & Designing Research Tools & Create interview guides, focus group questions,\\
+&&& and simulation scenarios for testing generative AI models.\\ 
+& 8 & Scenario Planning & Design real-world healthcare scenarios to\\
+&&& evaluate generative AI models under practical conditions.\\ 
+\hline
+& 9-10 & Recruitment Participants & Identify and recruit healthcare professionals,\\
+&&& AI developers, and patients for interviews and focus groups. \\ 
+3 & 11 & Data Collection-Interviews & Conduct semi-structured interviews\\
+&&& and organize focus group discussions. \\ 
+& 12 & Data Preparation & Transcribe, anonymize, and pre-process\\
+&&& qualitative data; prepare quantitative datasets for analysis. \\ 
+\hline
+& 13-14 & Qualitative Analysis & Use tools such as NVivo or similar to analyse interview\\
+4 &&& and focus group transcripts, identifying themes and patterns.\\ 
+& 15-16 & Quantitative Analysis & Evaluate generative AI models using metrics like F1 scores,\\
+&&& precision, and recall; validate results against clinical standards. \\ 
+\hline
+& 17 & Results Compilation & Synthesize findings from qualitative and\\
+&&& quantitative analyses into a cohesive results section. \\ 
+& 18 & Discussion & Interpret results in the context of existing literature and\\
+5&&& theoretical frameworks, addressing implications and limitations. \\ 
+& 19 & Methodology Refinement & Revising and finalizing the methodology \\ 
+& 20 & Full Draft Review & Complete a full draft of the exposé, incorporating all sections\\
+&&& (motivation, approach, methodology, theoretical framework,\\
+&&& results, discussion). \\ 
+\hline
+& 21 & Final Editing & Proofread and refine the exposé for grammar,\\
+&&& style, and formatting consistency. \\ 
+6 & 22-24 & Finalization & Submit the finalized exposé, allowing\\
+&&& buffer time for printing,\\
+&&&  submission errors, or supervisor feedback adjustments. \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

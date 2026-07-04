@@ -1,0 +1,9 @@
+BUG LOCATION: 53-54
+CODE: if (!targets.containsKey(y + " " + x)) {
+    yDeque.addLast(y);
+    xDeque.addLast(x);
+    targets.put(y + " " + x, true);
+}
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code only adds the final stopping position to the queue for further exploration, but fails to add the intermediate ice squares passed through during the slide to the `targets` map or the queue, causing the BFS to miss reachable squares that are only passed through.
+FIX: Move the logic to mark squares as visited and add them to the queue inside the `while` loop that simulates the sliding movement, ensuring every ice square touched (passed or stopped on) is recorded and enqueued.

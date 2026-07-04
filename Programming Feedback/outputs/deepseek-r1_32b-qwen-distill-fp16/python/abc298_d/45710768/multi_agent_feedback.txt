@@ -1,0 +1,16 @@
+Your approach to using a queue and maintaining the current value of `ans` is a good start. However, there's an issue with how you handle the modulo operation when processing deletion queries.
+
+The bug occurs in the line where you update `ans` during a '2' query. Specifically, subtracting `front * mod_pow(10, len(queue)-1, MOD)` can result in a negative value for `ans`. Taking modulo of a negative number doesn't give the correct positive remainder, which leads to incorrect results.
+
+The problem arises because you're not ensuring that `ans` remains non-negative after subtraction. To fix this, you should add `MOD` before taking the modulo again. This adjustment ensures that the result is within the valid range [0, MOD-1].
+
+Here's how to correct it: change  
+```python
+ans = (ans - front * mod_pow(10, len(queue)-1, MOD)) % MOD  
+```  
+to  
+```python
+ans = (ans - front * mod_pow(10, len(queue)-1, MOD) + MOD) % MOD  
+```
+
+This adjustment will ensure that the modulo operation works correctly even after subtraction. Keep up the good work, and remember to always handle negative values carefully when working with modular arithmetic!

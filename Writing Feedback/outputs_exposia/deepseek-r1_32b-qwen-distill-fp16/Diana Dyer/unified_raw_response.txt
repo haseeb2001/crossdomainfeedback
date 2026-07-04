@@ -1,0 +1,15 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 0 | MO6: 2 | MO7: 1
+AP1: 1 | AP2: 2 | AP3: 2 | AP4: 1 | AP5: 1 | AP6: 2 | AP7: 1
+BI1: 1 | BI2: 2
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 0 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 0
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+The research proposal demonstrates a clear and engaging hook (MO1) with a well-defined problem statement (MO2). The domain is specified, though it could be more detailed (MO3). The problem's relevance is communicated effectively (MO4), but the current handling of existing approaches is missing (MO5). The research question is clearly stated (MO6) and feasible for a Bachelor's thesis (MO7).
+
+The state-of-the-art discussion (AP1) is present, with relevant connections to the research (AP2). Limitations of prior work are identified (AP3), and there is differentiation from existing studies (AP4). The theoretical framework is clear but could be better structured (AP6). Citations are consistent (BI1), and literature quality is high (BI2).
+
+Methodology availability is acknowledged (AP8), but the approach does not fully address all research questions (MD1) or clearly contribute to the project (MD2). The target group is not specified (MD3), and potential challenges are not discussed (MD5). Implementation details are lacking (MD7).
+
+Language quality is acceptable with minor issues (LA1), and the structure is somewhat coherent but uneven (LA2). To improve, focus on specifying the target group, discussing challenges, and providing more detailed methodology.

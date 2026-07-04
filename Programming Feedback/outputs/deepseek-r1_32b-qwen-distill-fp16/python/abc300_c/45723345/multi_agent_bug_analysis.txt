@@ -1,0 +1,48 @@
+The primary bug in the student's code is related to how the grid indices are handled and checked. The code incorrectly uses 0-based indexing for the grid, but the problem statement specifies that the grid is 1-based. This leads to incorrect boundary checks and cell accesses.
+
+**BUG LOCATION: Lines 12-15 (check function)**
+**CODE:**
+```python
+if  (y + (size + 1) < H and x + (size + 1) < W and C[y+(size+1)][x+(size+1)] == '#') and \
+    (y + (size + 1) < H and x - (size + 1) >= 0 and C[y+(size+1)][x-(size+1)] == '#') and \
+    (y - (size + 1) >= 0 and x + (size + 1) < W and C[y-(size+1)][x+(size+1)] == '#') and \
+    (y - (size + 1) >= 0 and x - (size + 1) >= 0 and C[y-(size+1)][x-(size+1)] == '#'):
+```
+**ERROR TYPE: Off-by-One**
+**ROOT CAUSE:** The code uses 0-based indices for the grid, but the problem expects 1-based indexing. This causes incorrect boundary checks and cell accesses.
+**FIX:** Convert all grid indices to 1-based by adjusting the initial loop variables and index calculations.
+
+Here's the corrected code:
+
+```python
+H,W = map(int,input().split())
+C = []
+for i in range(H):
+    C.append(list(input()))
+
+def check(y,x):
+    size = 0
+    while True:
+        if (y + (size + 1) <= H and x + (size + 1) <= W and C[y+(size)][x+(size)] == '#') and \
+           (y + (size + 1) <= H and x - (size + 1) >= 1 and C[y+(size)][x-(size)] == '#') and \
+           (y - (size + 1) >= 1 and x + (size + 1) <= W and C[y-(size)][x+(size)] == '#') and \
+           (y - (size + 1) >= 1 and x - (size + 1) >= 1 and C[y-(size)][x-(size)] == '#'):
+            size += 1
+        else:
+            break
+    ans[size] += 1
+
+ans = [0 for _ in range(H+2)]
+
+for i in range(1, H+1):
+    for j in range(1, W+1):
+        if C[i-1][j-1] == '#':
+            check(i,j)
+
+print(*ans[1:H+1])
+```
+
+**Explanation:**
+- The grid is now treated as 1-based by adjusting the indices.
+- The `check` function correctly checks boundaries and accesses cells using 1-based indices.
+- The loops for iterating over the grid are adjusted to use 1-based indices.

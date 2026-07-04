@@ -1,0 +1,283 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Mrs. Applegate or ChatGPT?}
+\subtitle{Application of Large Language Models as individualized interactive teaching Assistants}
+\author{Claire Baker}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2264721}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+%What makes your work interesting? The why!
+It is no secret that, even in developed countries, teachers of all educational stages are unable to provide individual teaching for every student in their class.\cite{Rosa2022TheCF}\\%Hook
+Due to most educational systems relying on a ``one-size-fits-all'' approach, certain students may not get the necessary comprehension of a certain field of education, leading to bad grades. While support systems like special education classes exist, they take up precious resources in time, space and staff.\\%Anker
+If individual adjustments to teaching strategies can be made without requiring more staff, these certain students can be supported at no increased cost for the teaching facilities. This is where Large Language Models (LLMs) come into play.\\%Teaser
+Since LLMs can learn directly from the people they interact with, they can be personalized to individual people and their learning habits.\cite{Maiti2024HowDS,Tan2023TowardsAP}
+
+%textbf{Hook} - Catch the reader's interest by setting an entry point, for example:
+%\begin{itemize}
+%    \item \textit{Concrete} - Quote, Example, or Event from a broader discussion, debate, problems, or concerns (e.g., societal, academic, political)
+%    \item \textit{Helpful} - Information or tips that provide value or assistance to the audience, making them want to learn more.
+%    \item \textit{Convincing} - A statement or fact that persuades the audience by presenting a compelling argument or evidence.
+%    \item \textit{Shocking} - Revealing an unexpected result or discovery in research that challenges existing beliefs.
+%    \item \textit{Personal} - Providing a personal narrative about a scientist's journey or a real-world application of their work.
+%    \item \textit{Understandable} - Connecting complex scientific concepts to everyday experiences or common knowledge.
+%\end{itemize}
+
+LLMs could revolutionize the Field of Education. But they cannot do this alone, nor without help. While LLM development has come far since the late 2010s, they still have their caveats; to provide accurate and relevant output, their data needs to be curated, in this case, to the questions and problems that will be encountered in the classroom. If the educational Field in which the LLM is deployed is narrow enough, relevancy can be very high, as can be seen with CodeAid, a programming assistants developed by Kazemitabaar and others. \cite{Kazemitabaar2024CodeAidEA}
+
+%\textbf{Anker} - Stage the problem and prepare ground for approach within \underline{limited space}:
+%\begin{itemize}
+%    \item In what \textit{discipline}, \textit{field} or \textit{domain} is the problem situated?
+%    \item How was it \textit{dealt with} the problem \textit{so far}?
+%    \item Which \textit{relevance} has the problem in current academic research or discussion?
+%    \item What \textit{deficits} and \textit{points of criticism} can be found in existing literature?
+%\end{itemize}
+
+%\textbf{Teaser} - Identify the gap and position your research
+\textbf{Where does this study fit in?}
+
+This study shall determine a framework for constructing an education environment for any given Field, granting the opportunity for any Educator to enhance their curriculum with the help of LLMs, no matter how niche their Field of Education, or big their class might be.
+
+\textbf{Research Questions}
+
+\textit{How can a LLM be trained on any particular Field of Education?}
+\begin{itemize}
+    \item How does the LLM ``learn'' new data?
+    \item How do we check for correctness of given outputs?
+    \item How complex may a topic get?
+\end{itemize}
+\textit{How can the LLM be catered towards individuals?}
+\begin{itemize}
+    \item recognizing individual learning habits
+    \item encouraging engagement
+\end{itemize}
+\textit{Which LLM is the best?}
+\begin{itemize}
+    \item How much does size/complexity of the model matter?
+    \item commercial or homebrew solutions?
+\end{itemize}
+
+\chapter{Approach}
+
+%How do you want to tackle the problem?
+
+\textbf{SOTA} - State of the art in existing relevant work
+
+%\textit{Position your RQs against existing research and clearly outline your contribution to existing work}
+At the moment, AI teaching assistants either specialize on a single task \cite{Kazemitabaar2024CodeAidEA} or only aide in rudimentary tasks \cite{Maiti2024HowDS}. This means the teaching assistant is useless for difficult topics, requiring human intervention for any task not handled by the LLM.
+
+%\begin{itemize}
+%    \item Refer to existing work in the thematically closer research area
+%    \item Point out research deficits and points of criticism
+%    \item Combine (potentially unrelated) different traditions of addressing the issue and relevance
+%\end{itemize}
+
+\textbf{Theoretical Framework}
+
+%\textit{Theoretical framework connect your work and your thinking 
+%to existing knowledge}
+
+The behaviour of LLMs can be influenced with the use of Prompt engineering; feeding it with certain text, to make it respond differently. If one wishes to teach about e.g. Probabilistic Methods, the LLM would need to be provided with the probabilistic functions, a description of how they operate and how they interact with other fields of mathematics. The LLM requires multiple examples of each individual math problem. Luckily, there are large sets of Problem-and-Answer-style tests available online, that can be fed to the LLM with no further modification required. Then, when asked a question about Probabilistic Methods, or when tasked to formulate an exercise about the same, the LLM can use its knowledge to generate relevant and accurate data. For fields with little to no pre-existing data, the Problems and Answers can be crowdsourced by the teachers in the given field, as they can edit the LLM in real-time.\\
+\\
+Similarly, a student interacting with the teaching assistant can change how the LLM interacts with them through Prompts, by e.g. asking to provide visual examples instead of textual ones. This provides a very personalized learning experience.
+
+%\begin{itemize}
+%    \item Introduce a theory that you use (if it is a new theory, do it more properly)
+%    \item Explain concepts and definitions from that theory relevant to your topic
+%    \item Describe the need for certain approaches or concepts, contribution to understanding the RQs
+%\end{itemize}
+
+%\underline{Note:} Theories do not need to follow SOTA but should be related to it
+
+\textbf{Methodology}
+
+The LLMs will be created by referencing existing studies on how to engineer a Model for a given task and on applications of LLMs in classrooms to aquire an acceptable Framework.\\
+Once the LLMs have been created, trained and checked for accuracy. Test groups consisting of students from differing grades of education will be created and provided the LLMs for real-world testing.\\
+These groups consist of students with Primary-, Secondary-, and Higher education, where there are two classes of each, one provided with the AI teaching assistent, the other without, as a control group. After a appropriate amount of time, or the end of a particular curriculum block, the students will partake in a survey to quantize the benefits of the AI assistant. The results of the surveys will be analyzed for significant increases ind educational levels due to more individualized teaching through LLMs.\\
+The groups and surveys are established in cooperation with the students and teachers of Grundschule McGrundschulface (Primary Education), Viktoriaschule Darmstadt (Secondary Education), and Technische Universität Darmstadt (Higher Education)\\
+If an agreement with one or more of these educational facilities cannot be made, the study can be narrowed to the remaining grades of Education.\\
+Access to the AI assistant will be provided via a school-internal website linked to a centralized server running the LLMs themselves. Teacher will be provided special access to prepare the assistants for the coming school day. The survey will be provided either printed or as an online form, such as Google Forms. All data will be anonymized and protected under GDPR.
+%Select the method you will use: 
+%\begin{itemize}
+%    \item Quantitative Methods (e.g., Surveys, Experiments, ...)
+%    \item Qualitative Methods (e.g., Interviews, Case studies, ...)
+%    \item Source Research (i.e., identifying, analyzing, and evaluating existing literature or data
+%    \item Mixed Methods (i.e., combination of different methods)
+%    \item ...
+%\end{itemize}
+
+%And describe usage in more detail:
+%\begin{itemize}
+%    \item Target population (Define the group or subjects you intend to study or collect data from)
+%    \item Data source (Availability of appropriate materials and data, e.g., pre-existing empirical studies, interviews, or primary documents)
+%    \item Declarations of intent and agreements (e.g., with archives, laboratories, cooperation partners)
+%    \item Address potential difficulties (issues that could arise) (e.g., ethical concerns, data access issues, unforeseen technical difficulties)
+%    \item Possibilities/Limitations of certain methods (e.g., analytic and pragmatic limitations)
+%    \item Explain the relevance and further thematic delimitation
+%    \item Explain how they allow you to access certain dimensions of key concepts/issues
+%    \item Describe connections to similar/different approaches
+%    \item Explain relationships among the different variables you identify in the problem
+%    \item Details on the practical realization of the method (e.g., input/output documents, software used, number of people you are planning to %include, i.e., not only target population but also helpers)
+%    \item Clarify the epistemic goals of the research (i.e., what knowledge or understanding the study aims to produce)
+%    \item If you are building on previous work, present the current state of preparation and highlight the most important results so far.  
+%\end{itemize}
+
+\chapter{Schedule}
+
+%(Graphic) tabular schedule from start to completion in chronological order
+
+%Tips:
+%\begin{itemize}
+%    \item Sit down → think what needs to be done
+%    \item Be realistic and build checkpoints
+%    \item Go into details (don’t pick headlines “literature review”)
+%    \item Plan for unexpected events → buffer (sickness, vacation)
+%    \item Weekly schedule for small projects, monthly for larger ones (several small work steps within these units)
+%    \item Consult someone experienced
+%\end{itemize}
+
+%Example:
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Review & Searching for literature on LLMs \\ 
+1 & 4 & Literature Evaluation & Deciding on which LLMs are relevant \\ 
+\hline
+2 & 5-8 & Theoretical Framework & Developing the AI assistant framework \\ 
+\hline
+3 & 9-10 & Concept Development & Drafting an assistent interaction guide and the surveys \\ 
+3 & 11-12 & Recruitment & Selecting and acquiring participants \\ 
+\hline
+4 & 13 & Data Collection and Preparation & Conducting surveys and quantizing their data \\ 
+4 & 14-16 & Quantitative Analysis & Detailed analysis of survey data \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of AI assistants' efficacy  \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

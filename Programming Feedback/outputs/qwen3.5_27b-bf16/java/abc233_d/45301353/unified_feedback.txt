@@ -1,0 +1,7 @@
+Great effort on implementing the prefix sum approach with a hash map; this is the correct algorithmic strategy for solving this problem efficiently. Your logic for calculating cumulative sums is accurate, and you correctly identified the need to track frequencies of previous sums to find valid subarrays.
+
+The critical bug lies in how you update the frequency map inside your loop. Currently, you are hardcoding the value `1` when you call `map.put(sum[i], 1)`. This overwrites any existing count for that sum, meaning if a specific prefix sum appears multiple times, your map will only remember that it appeared once. This leads to undercounting the valid pairs because you ignore duplicate occurrences of the same prefix sum.
+
+Conceptually, the map should store the total number of times each prefix sum has been encountered so far, not just a binary flag of existence. When you encounter a sum that has appeared before, you must increment its existing count rather than resetting it to one. This ensures that every valid starting point for a subarray is accounted for when calculating the answer.
+
+To fix this, change the line where you insert into the map to increment the current count instead of setting it to one. Specifically, retrieve the current count for the sum, add one to it, and then store that updated value back into the map. This small adjustment will correctly handle cases where multiple subarrays share the same prefix sum values.

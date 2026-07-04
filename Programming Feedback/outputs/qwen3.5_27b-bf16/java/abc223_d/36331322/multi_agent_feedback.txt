@@ -1,0 +1,7 @@
+You have correctly implemented the graph construction and the basic topological sort framework, which is a solid foundation for solving this problem. However, there is a critical logic error in lines 83 to 85 that prevents your solution from finding the lexicographically smallest permutation.
+
+The bug occurs because you are adding nodes with zero in-degree directly to your result list `topo` instead of pushing them into the priority queue `pq`. This approach treats the available nodes as a simple queue, processing them in the order they become available rather than by their numerical value. Consequently, the algorithm fails to always select the smallest possible number at each step, which is the specific requirement for generating the lexicographically smallest sequence.
+
+To fix this, you need to change the line `topo.add(j)` to `pq.add(j)` inside your loop. By adding newly available nodes to the priority queue, you ensure that the algorithm always extracts the smallest valid number next. This maintains the correct ordering throughout the entire traversal and guarantees the optimal output.
+
+Once you make this adjustment, your code will correctly handle the constraints and produce the desired result. Great effort on the overall structure; this small change will align your logic with the problem's specific ordering requirements.

@@ -1,0 +1,6 @@
+BUG LOCATION: 53-54
+CODE: if(g < N){
+CODE:          map.get(x).add(g);
+ERROR TYPE: Logic Error
+ROOT CAUSE: The condition `g < N` incorrectly prunes the search space by ignoring valid states where the multiplied value equals `N` or is greater than `N` but can be transformed into `N` via the rotation operation (since rotation can reduce the numerical value).
+FIX: Remove the `g < N` condition and instead check if `g <= N` (or simply `g <= 1000000` based on constraints) to allow the BFS to explore all reachable states up to the maximum possible value of `N`.

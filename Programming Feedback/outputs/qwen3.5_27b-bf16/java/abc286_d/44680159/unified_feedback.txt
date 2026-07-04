@@ -1,0 +1,7 @@
+Great effort on implementing a dynamic programming approach using a set to track reachable amounts. Your logic for iterating through coin types and quantities is fundamentally sound for this problem. However, there is a critical logic error in how you handle the input loop that causes the program to fail on many test cases.
+
+The bug occurs inside your input reading loop where you decrement the variable N when a coin value exceeds X. By reducing N while simultaneously using it as the loop limit, you skip reading the remaining lines of input for that coin type. This causes the scanner to misalign with the subsequent data, leading to incorrect values being assigned to arrays or runtime exceptions. Additionally, modifying the loop counter variable N inside the loop creates unpredictable iteration behavior.
+
+This mistake stems from a misunderstanding of how input parsing interacts with loop control variables. You likely intended to ignore coins larger than X, but the correct approach is to simply read all input data first without altering the loop structure. Filtering logic should happen after all data is safely stored, not during the reading phase.
+
+To fix this, remove the conditional block that checks if tempA is greater than X and the line that decrements N. Instead, read every A_i and B_i pair into your arrays regardless of their values. You can then add a check inside your main processing loop to skip any coin type where A[i] is greater than X, ensuring your input reading remains robust and your data structures are correctly populated.

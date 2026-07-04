@@ -1,0 +1,7 @@
+You have correctly identified the dynamic programming state and successfully implemented the logic for continuing a streak when the coin lands on heads.
+
+However, there is a logic error in how you handle the case where the coin lands on tails. Specifically, in the section where you calculate `dp[i][0]`, you initialize the variable to 0 before checking previous states. This is incorrect because resetting the counter does not erase the money you have already earned; it only resets the streak count. By starting at 0, you are effectively discarding the accumulated wealth from previous successful tosses if the maximum previous value happens to be less than 0, or simply failing to carry over the correct total.
+
+The conceptual misunderstanding here is treating the reset action as a total loss of value rather than a transition that preserves the current total while changing the streak state. The value of `dp[i][0]` should represent the maximum money earned up to step `i` ending with a streak of 0, which must be derived entirely from the maximum of all possible states at step `i-1`.
+
+To fix this, change the initialization of `dp[i][0]` from 0 to a very small negative number, such as -1, or simply initialize it with the value of `dp[i-1][0]` before the loop. This ensures that the `Math.max` function correctly compares the accumulated totals from all previous streak lengths without being artificially capped or reset to zero.

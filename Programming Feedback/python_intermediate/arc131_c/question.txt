@@ -1,0 +1,101 @@
+# arc131_c
+Source: https://atcoder.jp/contests/arc131/tasks/arc131_c
+
+
+## Problem Statement
+
+There are N cookies on a desk. Each cookie has a positive integer on its surface: A_1, A_2, ..., A_N, which are all different.
+
+Let us play a game with two players using these cookies. In this game, the players alternately do the following action.
+
+Choose a cookie on the desk and eat it. Then, if the \mathrm{XOR} of the integers written on the remaining cookies on the desk becomes 0, the player wins, and the game ends.
+
+You have asked the boy E869120 to play this game with you. You go first, and E869120 goes second. Are you going to win if both players play optimally?
+
+The bitwise \mathrm{XOR} of integers A and B, A\ \mathrm{XOR}\ B, is defined as follows: When A\ \mathrm{XOR}\ B is written in base two, the digit in the 2^k's place (k ≥ 0) is 1 if exactly one of A and B is 1, and 0 otherwise. For example, we have 3\ \mathrm{XOR}\ 5 = 6 (in base two: 011\ \mathrm{XOR}\ 101 = 110). Generally, the bitwise \mathrm{XOR} of k integers p_1, p_2, p_3, ..., p_k is defined as (... ((p_1\ \mathrm{XOR}\ p_2)\ \mathrm{XOR}\ p_3)\ \mathrm{XOR}\ ...\ \mathrm{XOR}\ p_k). We can prove that this value does not depend on the order of p_1, p_2, p_3, ... p_k. Particularly, when k = 0, the \mathrm{XOR} is 0.
+
+  - When A\ \mathrm{XOR}\ B is written in base two, the digit in the 2^k's place (k ≥ 0) is 1 if exactly one of A and B is 1, and 0 otherwise.
+
+
+## Constraints
+
+  - 1 ≤ N ≤ 400000
+  - 1 ≤ A_i ≤ 10^9 \ (1 ≤ i ≤ N)
+  - A_1, A_2, ..., A_N are all different.
+  - The \mathrm{XOR} of A_1, A_2, ..., A_N is not 0.
+  - All values in input are integers.
+
+
+## Input
+
+Input is given from Standard Input in the following format:
+
+```
+N
+A_1 A_2 \cdots A_N
+
+```
+
+
+## Output
+
+If you are going to win if both players play optimally, print Win ; if you are going to lose, print Lose .
+
+
+## Sample Input 1
+
+```
+6
+9 14 11 3 5 8
+
+```
+
+
+## Sample Output 1
+
+```
+Lose
+
+```
+
+In this case, regardless of what choices you make, you will lose if E869120 keeps playing optimally.
+
+For example, let us say you first eat the cookie with 11 written on it. Then, E869120 will eat the cookie with 9 so that the \mathrm{XOR} of the numbers written on the remaining cookies, 14, 3, 5, 8, is 0, making him win.
+
+Even if you make other choices, E869120 will win eventually.
+
+
+## Sample Input 2
+
+```
+1
+131
+
+```
+
+
+## Sample Output 2
+
+```
+Win
+
+```
+
+In this case, your only choice in your first turn is to eat the cookie with 131. Then, there is no more cookie on the desk, making the \mathrm{XOR} of the numbers written on the remaining cookies 0. Therefore, before E869120 gets to do anything, you win.
+
+
+## Sample Input 3
+
+```
+8
+12 23 34 45 56 78 89 98
+
+```
+
+
+## Sample Output 3
+
+```
+Win
+
+```

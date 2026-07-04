@@ -1,0 +1,5 @@
+BUG LOCATION: 10
+CODE: final int K = scanner.nextInt() + 1;
+ERROR TYPE: Off-by-One
+ROOT CAUSE: The code incorrectly increments the input K by 1, shifting the target index and causing the algorithm to find the (K+1)-th number instead of the K-th number.
+FIX: Remove the `+ 1` so that `K` remains equal to the input value `scanner.nextInt()`.

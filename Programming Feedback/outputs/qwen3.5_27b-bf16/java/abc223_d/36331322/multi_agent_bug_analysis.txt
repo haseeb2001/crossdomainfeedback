@@ -1,0 +1,8 @@
+BUG LOCATION: 83-85
+CODE: for(int j: graph.get(at)) {
+                degree[j]--;
+                if(degree[j] == 0) topo.add(j);
+            }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code adds nodes with zero in-degree directly to the result list `topo` instead of the priority queue `pq`, which breaks the lexicographical ordering requirement and prevents the algorithm from correctly selecting the smallest available node at each step.
+FIX: Replace `topo.add(j)` with `pq.add(j)` inside the loop to ensure nodes are processed in lexicographical order.

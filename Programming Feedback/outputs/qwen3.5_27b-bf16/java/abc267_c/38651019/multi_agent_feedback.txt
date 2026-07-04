@@ -1,0 +1,7 @@
+You have correctly implemented the sliding window technique to efficiently update the weighted sum as the window moves, which is the core algorithmic challenge of this problem.
+
+However, there is a logic error in how you initialize your answer variable. On line 20, you set `ans` to the current value of `now_m`, which is zero at that moment. You then proceed to calculate the actual sum for the first window in the subsequent loops. Because `ans` is initialized before this calculation, the first window's value is never compared against your maximum, and if all possible window sums are negative, your code will incorrectly output zero.
+
+The conceptual issue is the order of operations: you must compute the value of the first window before using it to initialize your maximum tracker. Currently, your loop only checks windows starting from the second position onwards, completely ignoring the very first valid subarray.
+
+To fix this, simply move the line `long ans = now_m;` to after the two loops that calculate the initial window sum. This ensures `ans` starts with the correct value of the first window, allowing the subsequent loop to correctly compare all remaining windows against it.

@@ -1,0 +1,5 @@
+BUG LOCATION: 24
+CODE: int ng = 0, ok = A[A.length - 1] + 1;
+ERROR TYPE: Logic Error
+ROOT CAUSE: The upper bound for the binary search is set too low, failing to consider cases where the answer exceeds the maximum selling price (e.g., when no sellers can sell at any price up to max(A), but buyers are even fewer or zero, requiring a higher price to satisfy the condition).
+FIX: Change the upper bound `ok` to a sufficiently large value (e.g., `2000000000` or `10^9 + 1`) to cover all possible valid answers, including those greater than the maximum element in A.

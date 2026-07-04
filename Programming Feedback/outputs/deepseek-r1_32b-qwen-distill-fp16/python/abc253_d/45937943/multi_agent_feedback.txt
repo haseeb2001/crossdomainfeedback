@@ -1,0 +1,9 @@
+Your approach to solving the problem using the inclusion-exclusion principle is a good start. However, there's a logic error in how you're applying this principle.
+
+The bug is in lines 6-8 of your code. Specifically, when calculating the sum of multiples that are common to both A and B (the intersection), you're incorrectly using `a*b` instead of their least common multiple (LCM). This leads to an overcounting issue because multiplying A and B directly doesn't account for their overlapping factors.
+
+The conceptual misunderstanding here is that the inclusion-exclusion principle requires subtracting the sum of multiples of both A and B, then adding back the sum of multiples of their LCM. Using `a*b` instead of the LCM means you're not correctly identifying the numbers that are multiples of both A and B, which skews your final result.
+
+To fix this, replace `a*b` with the actual LCM of A and B in the last term. You can calculate the LCM using the formula `LCM(A,B) = (A*B) // GCD(A,B)`. This will ensure that you're correctly accounting for numbers that are multiples of both A and B, leading to an accurate sum.
+
+Keep up the good work, and remember to carefully apply mathematical principles when dealing with overlapping sets!

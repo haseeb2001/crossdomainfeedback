@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're handling the dragon's movement. You're using a list `a` to track the positions of all parts, but this isn't feasible for large N (up to 1e6) and Q (up to 2e5). Storing every part's position explicitly is memory-intensive and will cause timeouts or crashes.
+
+The conceptual misunderstanding here is that you're trying to simulate each part's movement step-by-step, which isn't efficient. Instead, you should realize that the dragon's tail follows a predictable pattern based on the head's movements. Each part i (for i > 1) simply mirrors the position of part i-1 from the previous step. This means you don't need to store all positions explicitly—instead, you can calculate each part's position dynamically based on the head's movement history.
+
+To fix this, you should track only the head's movements and then compute the position of any part p by considering how many steps have been taken since its initial position. For example, if the head has moved k times, part p will be at (initial_x - (k - (p-1)), 0) if all moves were in the x-direction. This approach reduces memory usage and allows for efficient querying.
+
+In summary, avoid storing all positions explicitly. Instead, track the head's movements and compute each part's position on-the-fly based on its initial state and the number of steps taken since then.

@@ -1,0 +1,7 @@
+Great effort on using TreeSet to efficiently locate walls; this is the correct algorithmic approach for handling large grids. However, your solution fails due to a critical data type mismatch that causes integer overflow.
+
+The bug lies in how you declare the variables for grid dimensions, coordinates, and movement lengths. You used `int` for `h`, `w`, `rs`, `cs`, and `l`, but the problem constraints allow these values to reach $10^9$. When you perform calculations like `cs + l` or `cs - l`, the result can easily exceed the maximum value of a 32-bit signed integer, causing silent overflow and incorrect logic.
+
+This error stems from overlooking the constraint limits during variable declaration. In competitive programming, whenever a value can reach $10^9$ or larger, or when arithmetic operations might push the sum beyond $2 \times 10^9$, you must use 64-bit integers. Your current code treats these large numbers as small, leading to wrap-around errors that corrupt your position tracking.
+
+To fix this, change the data type of `h`, `w`, `rs`, `cs`, `l`, and the wall coordinates from `int` to `long`. Ensure that all arithmetic operations involving these variables are performed using `long` arithmetic. This will prevent overflow and allow your logic to correctly calculate the final positions even with maximum input values.

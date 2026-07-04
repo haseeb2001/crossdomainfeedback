@@ -1,0 +1,9 @@
+Your approach to using a segment tree and DSU is creative, and you're on the right track with trying to efficiently manage piles of cards. However, there's a flaw in how you determine where each card should be stacked and when a pile reaches size K.
+
+The main issue lies in lines 13-24, where you use `max_right` to find the next available pile. This logic doesn't correctly identify the smallest available card greater than or equal to X, which is crucial for stacking according to the problem's rules. Additionally, the merging process and handling of piles reaching size K are not fully accurate.
+
+The conceptual misunderstanding stems from how you're using the segment tree to track available piles. The `max_right` query isn't sufficient because it doesn't account for all possible valid positions where a card can be stacked. You need a way to efficiently find the smallest available pile that's greater than or equal to X, which requires a different approach.
+
+To fix this, consider using binary search on the available piles to find the correct position for each new card. When a pile reaches size K, mark all cards in that pile with the current move number and remove them from consideration. This ensures that every card is correctly stacked and processed according to the problem's rules.
+
+With these adjustments, your solution should handle all cases accurately and efficiently. Keep up the good work—this is a challenging problem!

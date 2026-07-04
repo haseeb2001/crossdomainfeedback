@@ -1,0 +1,15 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 2 | MO7: 1
+AP1: 1 | AP2: 2 | AP3: 2 | AP4: 1 | AP5: 1 | AP6: 2 | AP7: 1
+BI1: 1 | BI2: 2
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 0
+LA1: 2 | LA2: 2
+
+FEEDBACK:
+The research proposal demonstrates a strong foundation in addressing the challenges of post-surgical rehabilitation, particularly for total knee replacement patients. The motivation section effectively highlights the limitations of current standardized protocols and the potential of wearable technology combined with AI to personalize rehabilitation. The research question is clearly stated and academically formulated, making it feasible for a Bachelor's thesis.
+
+The literature review shows a good understanding of existing work, with relevant citations and a meaningful synthesis of sources. The theoretical framework is well-structured, integrating generative AI, wearable technology, and rehabilitation science to address the problem effectively. However, there is room for improvement in discussing the limitations of prior studies more deeply and clearly differentiating the proposed work from existing research.
+
+The methodology section outlines both quantitative and qualitative approaches but lacks detail on potential challenges and their solutions. The schedule provides a clear timeline, but it would benefit from specifying how delays will be managed and how data quality will be ensured during clinical trials. Additionally, addressing ethical considerations in more depth, such as patient consent and data privacy, would strengthen the proposal.
+
+The writing quality is generally good, with clear language and a coherent structure. However, minor linguistic issues could be polished for greater professionalism. Overall, the proposal shows promise but needs refinement in methodology details, ethical considerations, and critical analysis of prior work to enhance its academic rigor.

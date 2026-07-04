@@ -1,0 +1,20 @@
+BUG LOCATION: 16-27
+CODE: while(!queue.isEmpty()){
+            String str = queue.poll();
+            System.out.println(str);
+            int cur = map.get(str);
+            if(str.equals("atcoder")){
+                System.out.println(cur);
+                return;
+            }
+            for(int j = 0; j < str.length()-1; j++){
+                String children = change(str, j, j+1);
+                if(!map.containsKey(children)){
+                    map.put(children, cur+1);
+                    queue.add(children);
+                }
+            }
+        }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The BFS approach explores the entire permutation space of 7! (5040) states, which is computationally feasible but inefficient and unnecessary for this problem, as the minimum number of swaps to transform one permutation into another is simply the number of inversions between the current positions and the target positions, which can be calculated in O(N^2) or O(N log N) time without simulation.
+FIX: Replace the BFS simulation with an algorithm that calculates the number of inversions required to move each character of the input string to its target position in "atcoder".

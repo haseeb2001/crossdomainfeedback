@@ -1,0 +1,18 @@
+The student's code has a logic error in handling cases where C is less than or equal to 1. Specifically, when C <= 1, the approach of finding the minimum difference between prefix sums is incorrect because multiplying by a value less than or equal to 1 can either increase or decrease the sum depending on the elements' signs and values.
+
+BUG LOCATION: Lines 9-14
+CODE:
+```
+elif C <= 1:
+    m = 0
+    ans = INF
+    for i in range(N):
+        m = max(m, S[i + 1])
+        ans = min(ans, S[i + 1] - m)
+    print(S[N] + ans*(C - 1))
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly assumes that the optimal subarray for C <= 1 can be found by maximizing prefix sums and minimizing differences, which does not account for cases where multiplying a negative C could yield a higher sum.
+FIX: Instead of trying to find the minimum difference when C <= 1, we should compute the maximum possible gain from any subarray, considering whether multiplying by C increases or decreases each element. This can be done using Kadane's algorithm adapted for this problem.
+
+The corrected approach would involve calculating the maximum possible increase in sum by selecting a subarray where (C - 1) * A[i] is positive, which depends on both C and the sign of A[i].

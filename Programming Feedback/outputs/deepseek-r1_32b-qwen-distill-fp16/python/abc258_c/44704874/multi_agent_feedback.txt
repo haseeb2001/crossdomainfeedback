@@ -1,0 +1,11 @@
+Your approach to solving the problem is commendable, especially how you attempted to track rotations using a counter. However, there are some logical errors in your implementation that need addressing.
+
+The primary issue lies in how you handle the rotation count `cnt`. For type 1 queries, you incorrectly increment `cnt` by 1 instead of adding the full value of `x`. This means each rotation operation is not accurately reflected, leading to incorrect state tracking of the string. Additionally, for type 2 queries, your index calculation `(n - cnt + (x-1)) % n` does not correctly account for the direction of rotation. This results in accessing the wrong character from the string.
+
+The conceptual misunderstanding here is how rotations affect the string's logical structure. Each type 1 query effectively rotates the string to the left by `x` positions, which should be represented as adding `x` to `cnt`. For type 2 queries, the correct index after rotation can be calculated using `(x - 1 + cnt) % n`, ensuring that the rotations are properly applied.
+
+To fix these issues:
+1. In type 1 queries, update `cnt += x` instead of incrementing by 1.
+2. In type 2 queries, compute the index as `(x - 1 + cnt) % n`.
+
+With these changes, your code will correctly handle all rotation operations and accurately return the requested characters for each query. Keep up the good work, and remember to carefully review how state variables like `cnt` are updated in future problems!

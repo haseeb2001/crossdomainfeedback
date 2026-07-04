@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're generating candidate numbers and checking their divisibility by M.
+
+The key misunderstanding is that you're trying to construct X digit by digit, but this method doesn't efficiently handle large values of N (up to 10^5). Additionally, the way you're updating `res` and `keta` isn't correctly tracking whether a valid number has been found. For example, when M=25, your code might incorrectly generate numbers like 888...8 that aren't divisible by 25.
+
+To fix this, consider iterating over possible digit lengths from N down to 1. For each length L (from N to 1), check all possible single-digit repeated numbers (like 999..., 888..., etc.) and see if any of them is divisible by M. The first valid number you find will be the maximum possible X.
+
+This approach ensures that you efficiently find the largest X without unnecessary computations, even for very large N.

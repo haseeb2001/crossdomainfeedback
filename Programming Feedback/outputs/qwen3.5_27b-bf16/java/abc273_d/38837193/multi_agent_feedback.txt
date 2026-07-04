@@ -1,0 +1,7 @@
+You demonstrated a strong grasp of the algorithmic approach by correctly using TreeSet to efficiently locate the nearest walls for each movement direction. This data structure choice is crucial for handling the large number of queries within the time limits.
+
+However, there is a critical logic error in your variable declarations at the beginning of the main method. You defined the grid dimensions and current coordinates as standard 32-bit integers, which cannot safely hold the maximum values specified in the problem constraints. Since H, W, and the movement length l can each reach 10^9, performing arithmetic operations like adding l to your current position will cause an integer overflow, resulting in incorrect negative coordinates or wrap-around errors.
+
+The root cause is a misunderstanding of how Java handles integer limits versus the problem's mathematical requirements. While 10^9 fits within a positive int, the intermediate calculation of your new position (current position plus movement length) can easily exceed the maximum value of 2,147,483,647. This overflow corrupts your logic before you even check for walls, leading to wrong outputs for large inputs.
+
+To fix this, you must change the data types for h, w, rs, cs, and the movement length l from int to long. Additionally, ensure that the values stored in your TreeSet maps are also longs to maintain consistency throughout your calculations. This simple type promotion will prevent overflow and allow your correct logic to produce the right results for all test cases.

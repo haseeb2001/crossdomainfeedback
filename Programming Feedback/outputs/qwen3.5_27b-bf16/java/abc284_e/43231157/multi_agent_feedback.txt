@@ -1,0 +1,7 @@
+You have implemented a solid depth-first search approach to count simple paths, and your use of backtracking with the `used` array correctly handles the constraint of not revisiting vertices within a single path.
+
+However, there is a logic error in your final output calculation at line 33. You defined a constant `MAX` as 10^7, but the problem statement explicitly requires you to print the minimum of the total path count and 10^6. By using 10^7 as your threshold, your program will output incorrect values for any test case where the number of paths falls between 1,000,000 and 10,000,000, failing to cap the result as requested.
+
+This mistake stems from a misinterpretation of the specific numerical constraint in the problem description. While your early termination logic inside the DFS function correctly stops the search once the count exceeds your internal limit, the final print statement must strictly adhere to the 10^6 cap defined by the judge, regardless of your internal optimization threshold.
+
+To fix this, simply change the value of your `MAX` constant from 10000000 to 1000000. Alternatively, you can replace the `MAX` variable in the print statement with the literal integer 1000000 to ensure the output matches the problem requirements exactly. This small adjustment will align your solution with the expected output format.

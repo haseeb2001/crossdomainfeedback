@@ -1,0 +1,129 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Harnessing Generative AI for Personalized Recovery Plans}
+\subtitle{Analyzing HRV and Cardiovascular Data to Improve Stress-Induced Cardiac Health Management}
+\author{Joanne Spence}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2400750}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Over the past few years, I have developed a growing interest in my personal health. To better understand my body and its responses, I started monitoring health data such as heart rate variability (HRV) and recovery metrics over two years ago. This practice has given me insights into how my lifestyle, stress levels, and daily habits influence my overall well-being.
+
+HRV is a measure of the small changes in time between each heartbeat. These changes are controlled by your nervous system and are a sign of how your body responds to stress, relaxation, and overall health \cite{McCraty2001}.
+
+A recent study reports a sharp increase in common mental disorders (CMDs), particularly among younger individuals aged 16–24 in the UK. \cite{Dykxhoorn_Osborn_Walters_Kirkbride_Gnani_Lazzarino_2024} These findings are deeply concerning and highlight the urgent need for better stress management and prevention strategies.
+
+This raises an important question: Could generative artificial intelligence tackle this problem at its roots by detecting stress early and designing personalized treatment plans to support mental and physical recovery?
+
+The problem is in the fields of healthcare and artificial intelligence (AI). It focuses on using generative AI to create personalized recovery plans in medicine and stress management.
+
+Most past research has looked at detecting stress using HRV \cite{Melillo2011} or finding early signs of heat-related health problems using heart data \cite{FUJIWARA2024105520}. But these studies stop at detection. They don’t provide personalized plans to manage or reduce stress. Current methods are limited and do not use advanced generative AI.
+
+This study will use generative AI to create custom recovery plans for people with stress and CMDs. It will combine HRV and heart data to go beyond detection and provide real solutions to improve recovery and health.
+
+\textbf{Research Questions}:
+
+\textbf{Main RQ:} How can Generative AI be used to create personalized recovery plans for managing stress and heart health using HRV and heart data?
+\begin{itemize}
+    \item \textbf{Sub RQ 1:} How can we prepare and combine different heart data (like HRV, heart rate, and blood pressure) for Generative AI to use?
+    \item \textbf{Sub RQ 2:} Which AI methods work best for creating personalized recovery plans?
+    \item \textbf{Sub RQ 3:} How can we check if the recovery plans are safe, useful, and improve health for patients?
+    \item \textbf{Sub RQ 4:} What problems, like privacy or fairness, do we need to solve when using Generative AI for personal treatment plans?
+\end{itemize}
+
+\chapter{Approach}
+
+\paragraph{SOTA} HRV has long been recognized as a valuable indicator of autonomic nervous system activity \cite{Hottenrott2006}, offering insights into stress, recovery, and overall cardiovascular health. While HRV itself is a personal and dynamic metric, advancements in analytical techniques, such as Detrended Fluctuation Analysis (DFA) \cite{PhysRevE.64.011114}, have allowed for deeper and more precise evaluations of HRV data. 
+
+Specifically, the DFA a1 metric has been studied extensively as a measure of short-term fractal correlations within HRV signals. Research indicates that it can differentiate between healthy states, stress responses, and even early indicators of cardiac dysfunction \cite{10.3389/fphys.2022.897284}, \cite{https://doi.org/10.1113/jphysiol.2001.013389}, \cite{6164508}. These capabilities make DFA a1 an essential tool for understanding the underlying patterns in HRV that might not be evident through traditional time-domain or frequency-domain analysis alone.
+
+Despite these advances, the application of such methods in generative AI models remains underexplored. Most current approaches focus on static health metrics or generalized treatment frameworks rather than leveraging dynamic, personalized data like HRV. Existing literature often highlights the potential for AI to enhance healthcare, yet few studies integrate real-time physiological indicators like DFA a1 into personalized recovery plans.
+
+This gap underscores the need for innovative solutions that combine advanced HRV analytics with generative AI to provide targeted and adaptive treatment strategies. My research positions itself at the intersection of these fields.
+
+\paragraph{Theoretical Framework} This research introduces a new theory called the \textit{Integrated Stress-Response Framework (ISRF)}. The main idea behind the ISRF is that certain signals from our bodies, specifically, HRV and other cardiovascular data, can tell us a lot about stress levels and even give early warnings before serious stress-related illnesses or CMDs begin to show.
+
+In other words, by looking closely at patterns in HRV and advanced measurements like DFA a1, we can do more than just detect when someone is stressed. We can actually predict who might be at higher risk of developing stress-related health issues in the future. This means we could help people address problems earlier, long before they become severe.
+
+The ISRF takes these insights one step further by connecting them with powerful new technologies. By using generative AI models, we can turn these early warning signs into personalized recovery plans. These plans could include recommendations for relaxation techniques, exercise routines, or other interventions tailored to a person’s unique physiological responses. In this way, the ISRF links our growing understanding of the body’s stress signals with practical tools to improve health and well-being.
+
+\newpage
+\paragraph{Methodology} The study will use a step-by-step approach, combining both numbers-based and experience-based methods to explore how generative AI can create personalized recovery plans based on heart data.
+
+\paragraph{Target population and data source} For data collection, the target group will include individuals with a history of stress-related cardiac conditions who are undergoing recovery or stress management. Data will be gathered from wearable electrocardiogram (ECG) monitors, smartwatches tracking heart rate (HR), blood pressure monitors, and clinical patient records \cite{s22176536}. Continuous data collection over weeks or months will provide dynamic insights into HRV and related cardiovascular metrics. Partnerships with heart clinics and health data providers will ensure ethical approvals, patient consent, and compliance with data protection laws.
+
+The raw data will be cleaned and organized to ensure accuracy. Feature extraction techniques, such as time-based HRV analysis and advanced methods like DFA a1, will help to uncover meaningful patterns. Additional contextual information, such as patient demographics, medications, and baseline health metrics, will be integrated to enhance the dataset.
+
+\paragraph{Generative model} For model creation, the study will explore different Generative AI approaches:
+\begin{itemize}
+\item Generative Adversarial Networks (GANs) \cite{10.1145/3422622}, will be tested to create recovery plans
+\item Variational Autoencoders (VAEs) \cite{doersch2021tutorialvariationalautoencoders}, will generate prototypes for personalized care strategies.
+\item Transformer models \cite{wu2020deeptransformermodelstime}, will adapt recommendations dynamically as HRV data evolves 
+\end{itemize}
+To ensure that the AI-generated plans are medically sound, clinical experts will review the models. These plans may include suggestions for relaxation techniques, light exercise, or medication adherence \cite{https://doi.org/10.1155/2021/5924040}.
+
+\paragraph{Validation and difficulties} Validation will involve both quantitative and qualitative assessments. The effectiveness of the plans will be measured by improvements in HRV, reductions in stress episodes, and adherence to recommendations. Feedback from doctors, patients, and healthcare professionals will provide insights into the safety, usefulness, and practicality of the AI-generated plans.
+
+There may be practical difficulties along the way. For example, technical issues \cite{doi:10.1152/japplphysiol.00927.2016} such as sensors not working correctly or missing data points could make it harder to get a clear picture of the patient’s health over time. Some patients might find it challenging to follow the suggested recovery plans, or they might have concerns about sharing personal data. To address these problems, the study will include backup methods to handle incomplete data (for instance, using imputation techniques \cite{doi:10.1504/IJBIDM.2007.015485}) and maintain transparency about data handling to build trust. Regular check-ins with participants and adjustments to the AI models will help overcome these hurdles and improve the overall reliability and usefulness of the system.
+
+\paragraph{Ethics} Ethical considerations will be a priority throughout the study. Patient data will be anonymized and securely stored to protect privacy. The AI models will be designed to avoid bias, ensuring fair treatment for all participants.
+
+\paragraph{Epistemic goal} The ultimate goal of this methodology is to demonstrate how real-time, data-driven AI models can improve health outcomes. By creating personalized recovery plans, the study aims to provide actionable insights that could inform clinical guidelines for managing stress-induced cardiac conditions.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{9cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan and setting research objectives based on the research questions (RQs). \\ 
+1 & 2-3 & Literature Review & Searching for relevant studies on HRV, CMDs, and Generative AI. Initial evaluation of current methods. \\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature that addresses gaps, with focus on Sub RQ 1 and Sub RQ 2. \\ 
+\hline
+2 & 5 & Data Access Agreements & Coordinating with clinics and data providers, ensuring compliance with ethical standards (Sub RQ 1). \\ 
+2 & 6-7 & Data Preprocessing & Cleaning and organizing collected HRV and cardiovascular data for AI model development (Sub RQ 1). \\ 
+2 & 8 & Feature Engineering & Extracting key metrics such as DFA a1 and other HRV parameters to prepare data for AI models. \\ 
+\hline
+3 & 9-10 & Model Development & Building initial generative AI models (GANs, VAEs, Transformers) (Sub RQ 2). \\ 
+3 & 11 & Clinical Feedback Integration & Consulting healthcare experts to refine AI-generated recommendations (Sub RQ 2). \\ 
+3 & 12 & Intermediate Evaluation & Testing model outputs for practical viability and initial adherence to patient needs (Sub RQ 3). \\ 
+\hline
+4 & 13-14 & Validation Phase 1 & Quantitative validation of AI-generated recovery plans based on HRV improvements (Sub RQ 3). \\ 
+4 & 15 & Patient and Clinician Feedback & Collecting qualitative data from patients and healthcare experts on the usability of recovery plans (Sub RQ 3). \\ 
+4 & 16 & Bias and Ethics Review & Analyzing potential fairness and bias issues within the AI models (Sub RQ 4). \\ 
+\hline
+5 & 17-18 & Advanced Testing & Conducting extended tests to refine adaptive recommendations based on time-series HRV data (Sub RQ 3). \\ 
+5 & 19 & Results Synthesis & Analyzing outcomes with main RQ and sub-RQs. \\ 
+5 & 20 & Writing Results & Drafting results and discussion chapters based on findings. \\ 
+\hline
+6 & 21 & Methodology Review & Revising and finalizing the methodology and theoretical framework sections. \\ 
+6 & 22-23 & Full Revision & Editing all sections of the study, ensuring logical flow and coherence with research objectives. \\ 
+6 & 24 & Finalization & Proofreading, formatting, and submission of the completed research study. Buffer time for unexpected delays. \\ 
+\hline
+\end{tabular}
+
+\textbf This exposé was independently created and was linguistically revised with the assistance of ChatGPT.

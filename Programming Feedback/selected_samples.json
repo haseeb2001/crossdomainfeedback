@@ -1,0 +1,2932 @@
+{
+  "metadata": {
+    "python_dir": "./python_intermediate",
+    "java_dir": "./java_intermediate",
+    "n_python_target": 93,
+    "n_java_target": 150,
+    "n_python_selected": 93,
+    "n_java_selected": 150,
+    "strategy": "one_per_task",
+    "seed": 42
+  },
+  "python": [
+    {
+      "task": "abc241_c",
+      "submission_id": "45443856",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc241_c/question.txt",
+        "faulty_code": "./python_intermediate/abc241_c/Python/45443856/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc241_c/Python/45443856/correctVersion.py",
+        "fault_location": "./python_intermediate/abc241_c/Python/45443856/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc140_b",
+      "submission_id": "40407040",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc140_b/question.txt",
+        "faulty_code": "./python_intermediate/arc140_b/Python/40407040/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc140_b/Python/40407040/correctVersion.py",
+        "fault_location": "./python_intermediate/arc140_b/Python/40407040/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc171_a",
+      "submission_id": "55000897",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc171_a/question.txt",
+        "faulty_code": "./python_intermediate/arc171_a/Python/55000897/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc171_a/Python/55000897/correctVersion.py",
+        "fault_location": "./python_intermediate/arc171_a/Python/55000897/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc267_d",
+      "submission_id": "45812454",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc267_d/question.txt",
+        "faulty_code": "./python_intermediate/abc267_d/Python/45812454/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc267_d/Python/45812454/correctVersion.py",
+        "fault_location": "./python_intermediate/abc267_d/Python/45812454/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc254_c",
+      "submission_id": "44995126",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc254_c/question.txt",
+        "faulty_code": "./python_intermediate/abc254_c/Python/44995126/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc254_c/Python/44995126/correctVersion.py",
+        "fault_location": "./python_intermediate/abc254_c/Python/44995126/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc302_c",
+      "submission_id": "45989052",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc302_c/question.txt",
+        "faulty_code": "./python_intermediate/abc302_c/Python/45989052/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc302_c/Python/45989052/correctVersion.py",
+        "fault_location": "./python_intermediate/abc302_c/Python/45989052/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc318_e",
+      "submission_id": "45983420",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc318_e/question.txt",
+        "faulty_code": "./python_intermediate/abc318_e/Python/45983420/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc318_e/Python/45983420/correctVersion.py",
+        "fault_location": "./python_intermediate/abc318_e/Python/45983420/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc318_c",
+      "submission_id": "45939362",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc318_c/question.txt",
+        "faulty_code": "./python_intermediate/abc318_c/Python/45939362/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc318_c/Python/45939362/correctVersion.py",
+        "fault_location": "./python_intermediate/abc318_c/Python/45939362/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc263_d",
+      "submission_id": "46128003",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc263_d/question.txt",
+        "faulty_code": "./python_intermediate/abc263_d/Python/46128003/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc263_d/Python/46128003/correctVersion.py",
+        "fault_location": "./python_intermediate/abc263_d/Python/46128003/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc300_d",
+      "submission_id": "45256387",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc300_d/question.txt",
+        "faulty_code": "./python_intermediate/abc300_d/Python/45256387/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc300_d/Python/45256387/correctVersion.py",
+        "fault_location": "./python_intermediate/abc300_d/Python/45256387/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc235_d",
+      "submission_id": "44415594",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc235_d/question.txt",
+        "faulty_code": "./python_intermediate/abc235_d/Python/44415594/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc235_d/Python/44415594/correctVersion.py",
+        "fault_location": "./python_intermediate/abc235_d/Python/44415594/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc174_a",
+      "submission_id": "53524573",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc174_a/question.txt",
+        "faulty_code": "./python_intermediate/arc174_a/Python/53524573/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc174_a/Python/53524573/correctVersion.py",
+        "fault_location": "./python_intermediate/arc174_a/Python/53524573/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc297_e",
+      "submission_id": "46197532",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc297_e/question.txt",
+        "faulty_code": "./python_intermediate/abc297_e/Python/46197532/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc297_e/Python/46197532/correctVersion.py",
+        "fault_location": "./python_intermediate/abc297_e/Python/46197532/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc223_d",
+      "submission_id": "45718110",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc223_d/question.txt",
+        "faulty_code": "./python_intermediate/abc223_d/Python/45718110/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc223_d/Python/45718110/correctVersion.py",
+        "fault_location": "./python_intermediate/abc223_d/Python/45718110/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc298_d",
+      "submission_id": "45710768",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc298_d/question.txt",
+        "faulty_code": "./python_intermediate/abc298_d/Python/45710768/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc298_d/Python/45710768/correctVersion.py",
+        "fault_location": "./python_intermediate/abc298_d/Python/45710768/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc272_d",
+      "submission_id": "45114386",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc272_d/question.txt",
+        "faulty_code": "./python_intermediate/abc272_d/Python/45114386/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc272_d/Python/45114386/correctVersion.py",
+        "fault_location": "./python_intermediate/abc272_d/Python/45114386/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc148_a",
+      "submission_id": "42795362",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc148_a/question.txt",
+        "faulty_code": "./python_intermediate/arc148_a/Python/42795362/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc148_a/Python/42795362/correctVersion.py",
+        "fault_location": "./python_intermediate/arc148_a/Python/42795362/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc161_b",
+      "submission_id": "43572863",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc161_b/question.txt",
+        "faulty_code": "./python_intermediate/arc161_b/Python/43572863/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc161_b/Python/43572863/correctVersion.py",
+        "fault_location": "./python_intermediate/arc161_b/Python/43572863/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc312_c",
+      "submission_id": "46019234",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc312_c/question.txt",
+        "faulty_code": "./python_intermediate/abc312_c/Python/46019234/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc312_c/Python/46019234/correctVersion.py",
+        "fault_location": "./python_intermediate/abc312_c/Python/46019234/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc277_d",
+      "submission_id": "46193940",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc277_d/question.txt",
+        "faulty_code": "./python_intermediate/abc277_d/Python/46193940/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc277_d/Python/46193940/correctVersion.py",
+        "fault_location": "./python_intermediate/abc277_d/Python/46193940/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc303_e",
+      "submission_id": "53920661",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc303_e/question.txt",
+        "faulty_code": "./python_intermediate/abc303_e/Python/53920661/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc303_e/Python/53920661/correctVersion.py",
+        "fault_location": "./python_intermediate/abc303_e/Python/53920661/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc128_b",
+      "submission_id": "37620333",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc128_b/question.txt",
+        "faulty_code": "./python_intermediate/arc128_b/Python/37620333/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc128_b/Python/37620333/correctVersion.py",
+        "fault_location": "./python_intermediate/arc128_b/Python/37620333/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc137_b",
+      "submission_id": "44650081",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc137_b/question.txt",
+        "faulty_code": "./python_intermediate/arc137_b/Python/44650081/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc137_b/Python/44650081/correctVersion.py",
+        "fault_location": "./python_intermediate/arc137_b/Python/44650081/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc159_a",
+      "submission_id": "41991860",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc159_a/question.txt",
+        "faulty_code": "./python_intermediate/arc159_a/Python/41991860/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc159_a/Python/41991860/correctVersion.py",
+        "fault_location": "./python_intermediate/arc159_a/Python/41991860/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc335_c",
+      "submission_id": "54761839",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc335_c/question.txt",
+        "faulty_code": "./python_intermediate/abc335_c/Python/54761839/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc335_c/Python/54761839/correctVersion.py",
+        "fault_location": "./python_intermediate/abc335_c/Python/54761839/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc355_d",
+      "submission_id": "54962724",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc355_d/question.txt",
+        "faulty_code": "./python_intermediate/abc355_d/Python/54962724/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc355_d/Python/54962724/correctVersion.py",
+        "fault_location": "./python_intermediate/abc355_d/Python/54962724/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc132_b",
+      "submission_id": "40631011",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc132_b/question.txt",
+        "faulty_code": "./python_intermediate/arc132_b/Python/40631011/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc132_b/Python/40631011/correctVersion.py",
+        "fault_location": "./python_intermediate/arc132_b/Python/40631011/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc172_a",
+      "submission_id": "51114493",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc172_a/question.txt",
+        "faulty_code": "./python_intermediate/arc172_a/Python/51114493/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc172_a/Python/51114493/correctVersion.py",
+        "fault_location": "./python_intermediate/arc172_a/Python/51114493/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc252_d",
+      "submission_id": "45497724",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc252_d/question.txt",
+        "faulty_code": "./python_intermediate/abc252_d/Python/45497724/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc252_d/Python/45497724/correctVersion.py",
+        "fault_location": "./python_intermediate/abc252_d/Python/45497724/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc258_c",
+      "submission_id": "44704874",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc258_c/question.txt",
+        "faulty_code": "./python_intermediate/abc258_c/Python/44704874/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc258_c/Python/44704874/correctVersion.py",
+        "fault_location": "./python_intermediate/abc258_c/Python/44704874/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc278_d",
+      "submission_id": "44926075",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc278_d/question.txt",
+        "faulty_code": "./python_intermediate/abc278_d/Python/44926075/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc278_d/Python/44926075/correctVersion.py",
+        "fault_location": "./python_intermediate/abc278_d/Python/44926075/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc264_c",
+      "submission_id": "44997229",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc264_c/question.txt",
+        "faulty_code": "./python_intermediate/abc264_c/Python/44997229/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc264_c/Python/44997229/correctVersion.py",
+        "fault_location": "./python_intermediate/abc264_c/Python/44997229/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc234_e",
+      "submission_id": "45285849",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc234_e/question.txt",
+        "faulty_code": "./python_intermediate/abc234_e/Python/45285849/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc234_e/Python/45285849/correctVersion.py",
+        "fault_location": "./python_intermediate/abc234_e/Python/45285849/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc339_e",
+      "submission_id": "52923119",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc339_e/question.txt",
+        "faulty_code": "./python_intermediate/abc339_e/Python/52923119/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc339_e/Python/52923119/correctVersion.py",
+        "fault_location": "./python_intermediate/abc339_e/Python/52923119/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc138_a",
+      "submission_id": "43171788",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc138_a/question.txt",
+        "faulty_code": "./python_intermediate/arc138_a/Python/43171788/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc138_a/Python/43171788/correctVersion.py",
+        "fault_location": "./python_intermediate/arc138_a/Python/43171788/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc333_e",
+      "submission_id": "52758263",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc333_e/question.txt",
+        "faulty_code": "./python_intermediate/abc333_e/Python/52758263/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc333_e/Python/52758263/correctVersion.py",
+        "fault_location": "./python_intermediate/abc333_e/Python/52758263/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc166_b",
+      "submission_id": "51949905",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc166_b/question.txt",
+        "faulty_code": "./python_intermediate/arc166_b/Python/51949905/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc166_b/Python/51949905/correctVersion.py",
+        "fault_location": "./python_intermediate/arc166_b/Python/51949905/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc283_d",
+      "submission_id": "45462979",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc283_d/question.txt",
+        "faulty_code": "./python_intermediate/abc283_d/Python/45462979/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc283_d/Python/45462979/correctVersion.py",
+        "fault_location": "./python_intermediate/abc283_d/Python/45462979/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc175_b",
+      "submission_id": "53758611",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc175_b/question.txt",
+        "faulty_code": "./python_intermediate/arc175_b/Python/53758611/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc175_b/Python/53758611/correctVersion.py",
+        "fault_location": "./python_intermediate/arc175_b/Python/53758611/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc233_e",
+      "submission_id": "45254335",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc233_e/question.txt",
+        "faulty_code": "./python_intermediate/abc233_e/Python/45254335/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc233_e/Python/45254335/correctVersion.py",
+        "fault_location": "./python_intermediate/abc233_e/Python/45254335/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc340_c",
+      "submission_id": "54883033",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc340_c/question.txt",
+        "faulty_code": "./python_intermediate/abc340_c/Python/54883033/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc340_c/Python/54883033/correctVersion.py",
+        "fault_location": "./python_intermediate/abc340_c/Python/54883033/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc317_e",
+      "submission_id": "51930031",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc317_e/question.txt",
+        "faulty_code": "./python_intermediate/abc317_e/Python/51930031/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc317_e/Python/51930031/correctVersion.py",
+        "fault_location": "./python_intermediate/abc317_e/Python/51930031/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc320_d",
+      "submission_id": "54919763",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc320_d/question.txt",
+        "faulty_code": "./python_intermediate/abc320_d/Python/54919763/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc320_d/Python/54919763/correctVersion.py",
+        "fault_location": "./python_intermediate/abc320_d/Python/54919763/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc330_c",
+      "submission_id": "54990972",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc330_c/question.txt",
+        "faulty_code": "./python_intermediate/abc330_c/Python/54990972/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc330_c/Python/54990972/correctVersion.py",
+        "fault_location": "./python_intermediate/abc330_c/Python/54990972/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc253_d",
+      "submission_id": "45937943",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc253_d/question.txt",
+        "faulty_code": "./python_intermediate/abc253_d/Python/45937943/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc253_d/Python/45937943/correctVersion.py",
+        "fault_location": "./python_intermediate/abc253_d/Python/45937943/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc137_a",
+      "submission_id": "44383228",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc137_a/question.txt",
+        "faulty_code": "./python_intermediate/arc137_a/Python/44383228/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc137_a/Python/44383228/correctVersion.py",
+        "fault_location": "./python_intermediate/arc137_a/Python/44383228/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc322_e",
+      "submission_id": "53004931",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc322_e/question.txt",
+        "faulty_code": "./python_intermediate/abc322_e/Python/53004931/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc322_e/Python/53004931/correctVersion.py",
+        "fault_location": "./python_intermediate/abc322_e/Python/53004931/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc239_e",
+      "submission_id": "45522067",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc239_e/question.txt",
+        "faulty_code": "./python_intermediate/abc239_e/Python/45522067/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc239_e/Python/45522067/correctVersion.py",
+        "fault_location": "./python_intermediate/abc239_e/Python/45522067/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc258_b",
+      "submission_id": "44828873",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc258_b/question.txt",
+        "faulty_code": "./python_intermediate/abc258_b/Python/44828873/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc258_b/Python/44828873/correctVersion.py",
+        "fault_location": "./python_intermediate/abc258_b/Python/44828873/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc237_d",
+      "submission_id": "54010383",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc237_d/question.txt",
+        "faulty_code": "./python_intermediate/abc237_d/Python/54010383/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc237_d/Python/54010383/correctVersion.py",
+        "fault_location": "./python_intermediate/abc237_d/Python/54010383/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc342_c",
+      "submission_id": "54516554",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc342_c/question.txt",
+        "faulty_code": "./python_intermediate/abc342_c/Python/54516554/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc342_c/Python/54516554/correctVersion.py",
+        "fault_location": "./python_intermediate/abc342_c/Python/54516554/faultLocation.txt"
+      }
+    },
+    {
+      "task": "agc062_a",
+      "submission_id": "42875065",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/agc062_a/question.txt",
+        "faulty_code": "./python_intermediate/agc062_a/Python/42875065/faultyVersion.py",
+        "correct_code": "./python_intermediate/agc062_a/Python/42875065/correctVersion.py",
+        "fault_location": "./python_intermediate/agc062_a/Python/42875065/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc357_d",
+      "submission_id": "54746473",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc357_d/question.txt",
+        "faulty_code": "./python_intermediate/abc357_d/Python/54746473/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc357_d/Python/54746473/correctVersion.py",
+        "fault_location": "./python_intermediate/abc357_d/Python/54746473/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc174_b",
+      "submission_id": "51471469",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc174_b/question.txt",
+        "faulty_code": "./python_intermediate/arc174_b/Python/51471469/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc174_b/Python/51471469/correctVersion.py",
+        "fault_location": "./python_intermediate/arc174_b/Python/51471469/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc301_d",
+      "submission_id": "45747617",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc301_d/question.txt",
+        "faulty_code": "./python_intermediate/abc301_d/Python/45747617/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc301_d/Python/45747617/correctVersion.py",
+        "fault_location": "./python_intermediate/abc301_d/Python/45747617/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc246_d",
+      "submission_id": "45039073",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc246_d/question.txt",
+        "faulty_code": "./python_intermediate/abc246_d/Python/45039073/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc246_d/Python/45039073/correctVersion.py",
+        "fault_location": "./python_intermediate/abc246_d/Python/45039073/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc337_d",
+      "submission_id": "54308671",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc337_d/question.txt",
+        "faulty_code": "./python_intermediate/abc337_d/Python/54308671/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc337_d/Python/54308671/correctVersion.py",
+        "fault_location": "./python_intermediate/abc337_d/Python/54308671/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc269_e",
+      "submission_id": "45214207",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc269_e/question.txt",
+        "faulty_code": "./python_intermediate/abc269_e/Python/45214207/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc269_e/Python/45214207/correctVersion.py",
+        "fault_location": "./python_intermediate/abc269_e/Python/45214207/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc140_a",
+      "submission_id": "43702088",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc140_a/question.txt",
+        "faulty_code": "./python_intermediate/arc140_a/Python/43702088/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc140_a/Python/43702088/correctVersion.py",
+        "fault_location": "./python_intermediate/arc140_a/Python/43702088/faultLocation.txt"
+      }
+    },
+    {
+      "task": "agc058_a",
+      "submission_id": "43275130",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/agc058_a/question.txt",
+        "faulty_code": "./python_intermediate/agc058_a/Python/43275130/faultyVersion.py",
+        "correct_code": "./python_intermediate/agc058_a/Python/43275130/correctVersion.py",
+        "fault_location": "./python_intermediate/agc058_a/Python/43275130/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc232_d",
+      "submission_id": "44805380",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc232_d/question.txt",
+        "faulty_code": "./python_intermediate/abc232_d/Python/44805380/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc232_d/Python/44805380/correctVersion.py",
+        "fault_location": "./python_intermediate/abc232_d/Python/44805380/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc346_e",
+      "submission_id": "52762677",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc346_e/question.txt",
+        "faulty_code": "./python_intermediate/abc346_e/Python/52762677/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc346_e/Python/52762677/correctVersion.py",
+        "fault_location": "./python_intermediate/abc346_e/Python/52762677/faultLocation.txt"
+      }
+    },
+    {
+      "task": "agc064_a",
+      "submission_id": "44640326",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/agc064_a/question.txt",
+        "faulty_code": "./python_intermediate/agc064_a/Python/44640326/faultyVersion.py",
+        "correct_code": "./python_intermediate/agc064_a/Python/44640326/correctVersion.py",
+        "fault_location": "./python_intermediate/agc064_a/Python/44640326/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc303_d",
+      "submission_id": "45489398",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc303_d/question.txt",
+        "faulty_code": "./python_intermediate/abc303_d/Python/45489398/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc303_d/Python/45489398/correctVersion.py",
+        "fault_location": "./python_intermediate/abc303_d/Python/45489398/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc134_b",
+      "submission_id": "45004334",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc134_b/question.txt",
+        "faulty_code": "./python_intermediate/arc134_b/Python/45004334/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc134_b/Python/45004334/correctVersion.py",
+        "fault_location": "./python_intermediate/arc134_b/Python/45004334/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc336_d",
+      "submission_id": "54268398",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc336_d/question.txt",
+        "faulty_code": "./python_intermediate/abc336_d/Python/54268398/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc336_d/Python/54268398/correctVersion.py",
+        "fault_location": "./python_intermediate/abc336_d/Python/54268398/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc325_c",
+      "submission_id": "54452348",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc325_c/question.txt",
+        "faulty_code": "./python_intermediate/abc325_c/Python/54452348/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc325_c/Python/54452348/correctVersion.py",
+        "fault_location": "./python_intermediate/abc325_c/Python/54452348/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc149_a",
+      "submission_id": "42835406",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc149_a/question.txt",
+        "faulty_code": "./python_intermediate/arc149_a/Python/42835406/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc149_a/Python/42835406/correctVersion.py",
+        "fault_location": "./python_intermediate/arc149_a/Python/42835406/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc271_d",
+      "submission_id": "46008428",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc271_d/question.txt",
+        "faulty_code": "./python_intermediate/abc271_d/Python/46008428/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc271_d/Python/46008428/correctVersion.py",
+        "fault_location": "./python_intermediate/abc271_d/Python/46008428/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc260_d",
+      "submission_id": "51017696",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc260_d/question.txt",
+        "faulty_code": "./python_intermediate/abc260_d/Python/51017696/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc260_d/Python/51017696/correctVersion.py",
+        "fault_location": "./python_intermediate/abc260_d/Python/51017696/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc346_d",
+      "submission_id": "54543042",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc346_d/question.txt",
+        "faulty_code": "./python_intermediate/abc346_d/Python/54543042/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc346_d/Python/54543042/correctVersion.py",
+        "fault_location": "./python_intermediate/abc346_d/Python/54543042/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc268_c",
+      "submission_id": "45122098",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc268_c/question.txt",
+        "faulty_code": "./python_intermediate/abc268_c/Python/45122098/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc268_c/Python/45122098/correctVersion.py",
+        "fault_location": "./python_intermediate/abc268_c/Python/45122098/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc162_b",
+      "submission_id": "45772251",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc162_b/question.txt",
+        "faulty_code": "./python_intermediate/arc162_b/Python/45772251/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc162_b/Python/45772251/correctVersion.py",
+        "fault_location": "./python_intermediate/arc162_b/Python/45772251/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc300_c",
+      "submission_id": "45723345",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc300_c/question.txt",
+        "faulty_code": "./python_intermediate/abc300_c/Python/45723345/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc300_c/Python/45723345/correctVersion.py",
+        "fault_location": "./python_intermediate/abc300_c/Python/45723345/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc248_d",
+      "submission_id": "45763368",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc248_d/question.txt",
+        "faulty_code": "./python_intermediate/abc248_d/Python/45763368/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc248_d/Python/45763368/correctVersion.py",
+        "fault_location": "./python_intermediate/abc248_d/Python/45763368/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc278_e",
+      "submission_id": "46190302",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc278_e/question.txt",
+        "faulty_code": "./python_intermediate/abc278_e/Python/46190302/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc278_e/Python/46190302/correctVersion.py",
+        "fault_location": "./python_intermediate/abc278_e/Python/46190302/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc312_d",
+      "submission_id": "52032093",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc312_d/question.txt",
+        "faulty_code": "./python_intermediate/abc312_d/Python/52032093/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc312_d/Python/52032093/correctVersion.py",
+        "fault_location": "./python_intermediate/abc312_d/Python/52032093/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc343_d",
+      "submission_id": "54888063",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc343_d/question.txt",
+        "faulty_code": "./python_intermediate/abc343_d/Python/54888063/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc343_d/Python/54888063/correctVersion.py",
+        "fault_location": "./python_intermediate/abc343_d/Python/54888063/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc238_c",
+      "submission_id": "44668354",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc238_c/question.txt",
+        "faulty_code": "./python_intermediate/abc238_c/Python/44668354/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc238_c/Python/44668354/correctVersion.py",
+        "fault_location": "./python_intermediate/abc238_c/Python/44668354/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc226_c",
+      "submission_id": "45711710",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc226_c/question.txt",
+        "faulty_code": "./python_intermediate/abc226_c/Python/45711710/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc226_c/Python/45711710/correctVersion.py",
+        "fault_location": "./python_intermediate/abc226_c/Python/45711710/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc353_c",
+      "submission_id": "55158545",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc353_c/question.txt",
+        "faulty_code": "./python_intermediate/abc353_c/Python/55158545/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc353_c/Python/55158545/correctVersion.py",
+        "fault_location": "./python_intermediate/abc353_c/Python/55158545/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc242_c",
+      "submission_id": "45475697",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc242_c/question.txt",
+        "faulty_code": "./python_intermediate/abc242_c/Python/45475697/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc242_c/Python/45475697/correctVersion.py",
+        "fault_location": "./python_intermediate/abc242_c/Python/45475697/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc337_e",
+      "submission_id": "53462087",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc337_e/question.txt",
+        "faulty_code": "./python_intermediate/abc337_e/Python/53462087/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc337_e/Python/53462087/correctVersion.py",
+        "fault_location": "./python_intermediate/abc337_e/Python/53462087/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc332_d",
+      "submission_id": "53758957",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc332_d/question.txt",
+        "faulty_code": "./python_intermediate/abc332_d/Python/53758957/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc332_d/Python/53758957/correctVersion.py",
+        "fault_location": "./python_intermediate/abc332_d/Python/53758957/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc170_b",
+      "submission_id": "50027323",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/arc170_b/question.txt",
+        "faulty_code": "./python_intermediate/arc170_b/Python/50027323/faultyVersion.py",
+        "correct_code": "./python_intermediate/arc170_b/Python/50027323/correctVersion.py",
+        "fault_location": "./python_intermediate/arc170_b/Python/50027323/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc321_d",
+      "submission_id": "54470617",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc321_d/question.txt",
+        "faulty_code": "./python_intermediate/abc321_d/Python/54470617/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc321_d/Python/54470617/correctVersion.py",
+        "fault_location": "./python_intermediate/abc321_d/Python/54470617/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc352_d",
+      "submission_id": "54463118",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc352_d/question.txt",
+        "faulty_code": "./python_intermediate/abc352_d/Python/54463118/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc352_d/Python/54463118/correctVersion.py",
+        "fault_location": "./python_intermediate/abc352_d/Python/54463118/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc340_d",
+      "submission_id": "54249756",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc340_d/question.txt",
+        "faulty_code": "./python_intermediate/abc340_d/Python/54249756/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc340_d/Python/54249756/correctVersion.py",
+        "fault_location": "./python_intermediate/abc340_d/Python/54249756/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc290_d",
+      "submission_id": "46020741",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc290_d/question.txt",
+        "faulty_code": "./python_intermediate/abc290_d/Python/46020741/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc290_d/Python/46020741/correctVersion.py",
+        "fault_location": "./python_intermediate/abc290_d/Python/46020741/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc359_c",
+      "submission_id": "55043442",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc359_c/question.txt",
+        "faulty_code": "./python_intermediate/abc359_c/Python/55043442/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc359_c/Python/55043442/correctVersion.py",
+        "fault_location": "./python_intermediate/abc359_c/Python/55043442/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc269_d",
+      "submission_id": "52213061",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc269_d/question.txt",
+        "faulty_code": "./python_intermediate/abc269_d/Python/52213061/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc269_d/Python/52213061/correctVersion.py",
+        "fault_location": "./python_intermediate/abc269_d/Python/52213061/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc293_c",
+      "submission_id": "45502821",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc293_c/question.txt",
+        "faulty_code": "./python_intermediate/abc293_c/Python/45502821/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc293_c/Python/45502821/correctVersion.py",
+        "fault_location": "./python_intermediate/abc293_c/Python/45502821/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc276_d",
+      "submission_id": "45303110",
+      "language": "Python",
+      "has_question": true,
+      "paths": {
+        "question": "./python_intermediate/abc276_d/question.txt",
+        "faulty_code": "./python_intermediate/abc276_d/Python/45303110/faultyVersion.py",
+        "correct_code": "./python_intermediate/abc276_d/Python/45303110/correctVersion.py",
+        "fault_location": "./python_intermediate/abc276_d/Python/45303110/faultLocation.txt"
+      }
+    }
+  ],
+  "java": [
+    {
+      "task": "arc166_b",
+      "submission_id": "50407485",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc166_b/question.txt",
+        "faulty_code": "./java_intermediate/arc166_b/Java/50407485/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc166_b/Java/50407485/correctVersion.java",
+        "fault_location": "./java_intermediate/arc166_b/Java/50407485/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc314_d",
+      "submission_id": "45301629",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc314_d/question.txt",
+        "faulty_code": "./java_intermediate/abc314_d/Java/45301629/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc314_d/Java/45301629/correctVersion.java",
+        "fault_location": "./java_intermediate/abc314_d/Java/45301629/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc140_b",
+      "submission_id": "32326509",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc140_b/question.txt",
+        "faulty_code": "./java_intermediate/arc140_b/Java/32326509/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc140_b/Java/32326509/correctVersion.java",
+        "fault_location": "./java_intermediate/arc140_b/Java/32326509/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc322_e",
+      "submission_id": "46166315",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc322_e/question.txt",
+        "faulty_code": "./java_intermediate/abc322_e/Java/46166315/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc322_e/Java/46166315/correctVersion.java",
+        "fault_location": "./java_intermediate/abc322_e/Java/46166315/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc302_c",
+      "submission_id": "41888660",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc302_c/question.txt",
+        "faulty_code": "./java_intermediate/abc302_c/Java/41888660/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc302_c/Java/41888660/correctVersion.java",
+        "fault_location": "./java_intermediate/abc302_c/Java/41888660/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc299_d",
+      "submission_id": "43536224",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc299_d/question.txt",
+        "faulty_code": "./java_intermediate/abc299_d/Java/43536224/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc299_d/Java/43536224/correctVersion.java",
+        "fault_location": "./java_intermediate/abc299_d/Java/43536224/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc172_a",
+      "submission_id": "50430222",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc172_a/question.txt",
+        "faulty_code": "./java_intermediate/arc172_a/Java/50430222/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc172_a/Java/50430222/correctVersion.java",
+        "fault_location": "./java_intermediate/arc172_a/Java/50430222/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc273_d",
+      "submission_id": "38837193",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc273_d/question.txt",
+        "faulty_code": "./java_intermediate/abc273_d/Java/38837193/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc273_d/Java/38837193/correctVersion.java",
+        "fault_location": "./java_intermediate/abc273_d/Java/38837193/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc279_d",
+      "submission_id": "37131801",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc279_d/question.txt",
+        "faulty_code": "./java_intermediate/abc279_d/Java/37131801/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc279_d/Java/37131801/correctVersion.java",
+        "fault_location": "./java_intermediate/abc279_d/Java/37131801/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc327_d",
+      "submission_id": "47385280",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc327_d/question.txt",
+        "faulty_code": "./java_intermediate/abc327_d/Java/47385280/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc327_d/Java/47385280/correctVersion.java",
+        "fault_location": "./java_intermediate/abc327_d/Java/47385280/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc263_d",
+      "submission_id": "38646312",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc263_d/question.txt",
+        "faulty_code": "./java_intermediate/abc263_d/Java/38646312/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc263_d/Java/38646312/correctVersion.java",
+        "fault_location": "./java_intermediate/abc263_d/Java/38646312/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc311_d",
+      "submission_id": "45729759",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc311_d/question.txt",
+        "faulty_code": "./java_intermediate/abc311_d/Java/45729759/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc311_d/Java/45729759/correctVersion.java",
+        "fault_location": "./java_intermediate/abc311_d/Java/45729759/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc296_d",
+      "submission_id": "41701694",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc296_d/question.txt",
+        "faulty_code": "./java_intermediate/abc296_d/Java/41701694/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc296_d/Java/41701694/correctVersion.java",
+        "fault_location": "./java_intermediate/abc296_d/Java/41701694/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc320_e",
+      "submission_id": "45720587",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc320_e/question.txt",
+        "faulty_code": "./java_intermediate/abc320_e/Java/45720587/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc320_e/Java/45720587/correctVersion.java",
+        "fault_location": "./java_intermediate/abc320_e/Java/45720587/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc280_d",
+      "submission_id": "45269480",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc280_d/question.txt",
+        "faulty_code": "./java_intermediate/abc280_d/Java/45269480/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc280_d/Java/45269480/correctVersion.java",
+        "fault_location": "./java_intermediate/abc280_d/Java/45269480/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc350_d",
+      "submission_id": "52983262",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc350_d/question.txt",
+        "faulty_code": "./java_intermediate/abc350_d/Java/52983262/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc350_d/Java/52983262/correctVersion.java",
+        "fault_location": "./java_intermediate/abc350_d/Java/52983262/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc294_e",
+      "submission_id": "48660205",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc294_e/question.txt",
+        "faulty_code": "./java_intermediate/abc294_e/Java/48660205/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc294_e/Java/48660205/correctVersion.java",
+        "fault_location": "./java_intermediate/abc294_e/Java/48660205/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc337_e",
+      "submission_id": "49565326",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc337_e/question.txt",
+        "faulty_code": "./java_intermediate/abc337_e/Java/49565326/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc337_e/Java/49565326/correctVersion.java",
+        "fault_location": "./java_intermediate/abc337_e/Java/49565326/faultLocation.txt"
+      }
+    },
+    {
+      "task": "agc062_a",
+      "submission_id": "41607744",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/agc062_a/question.txt",
+        "faulty_code": "./java_intermediate/agc062_a/Java/41607744/faultyVersion.java",
+        "correct_code": "./java_intermediate/agc062_a/Java/41607744/correctVersion.java",
+        "fault_location": "./java_intermediate/agc062_a/Java/41607744/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc234_e",
+      "submission_id": "38857617",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc234_e/question.txt",
+        "faulty_code": "./java_intermediate/abc234_e/Java/38857617/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc234_e/Java/38857617/correctVersion.java",
+        "fault_location": "./java_intermediate/abc234_e/Java/38857617/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc179_a",
+      "submission_id": "54178728",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc179_a/question.txt",
+        "faulty_code": "./java_intermediate/arc179_a/Java/54178728/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc179_a/Java/54178728/correctVersion.java",
+        "fault_location": "./java_intermediate/arc179_a/Java/54178728/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc164_c",
+      "submission_id": "43430329",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc164_c/question.txt",
+        "faulty_code": "./java_intermediate/arc164_c/Java/43430329/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc164_c/Java/43430329/correctVersion.java",
+        "fault_location": "./java_intermediate/arc164_c/Java/43430329/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc254_c",
+      "submission_id": "36897168",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc254_c/question.txt",
+        "faulty_code": "./java_intermediate/abc254_c/Java/36897168/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc254_c/Java/36897168/correctVersion.java",
+        "fault_location": "./java_intermediate/abc254_c/Java/36897168/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc258_b",
+      "submission_id": "40147071",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc258_b/question.txt",
+        "faulty_code": "./java_intermediate/abc258_b/Java/40147071/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc258_b/Java/40147071/correctVersion.java",
+        "fault_location": "./java_intermediate/abc258_b/Java/40147071/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc274_d",
+      "submission_id": "39786751",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc274_d/question.txt",
+        "faulty_code": "./java_intermediate/abc274_d/Java/39786751/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc274_d/Java/39786751/correctVersion.java",
+        "fault_location": "./java_intermediate/abc274_d/Java/39786751/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc255_c",
+      "submission_id": "39161799",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc255_c/question.txt",
+        "faulty_code": "./java_intermediate/abc255_c/Java/39161799/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc255_c/Java/39161799/correctVersion.java",
+        "fault_location": "./java_intermediate/abc255_c/Java/39161799/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc261_d",
+      "submission_id": "39510892",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc261_d/question.txt",
+        "faulty_code": "./java_intermediate/abc261_d/Java/39510892/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc261_d/Java/39510892/correctVersion.java",
+        "fault_location": "./java_intermediate/abc261_d/Java/39510892/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc139_a",
+      "submission_id": "31635245",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc139_a/question.txt",
+        "faulty_code": "./java_intermediate/arc139_a/Java/31635245/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc139_a/Java/31635245/correctVersion.java",
+        "fault_location": "./java_intermediate/arc139_a/Java/31635245/faultLocation.txt"
+      }
+    },
+    {
+      "task": "agc063_a",
+      "submission_id": "45025169",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/agc063_a/question.txt",
+        "faulty_code": "./java_intermediate/agc063_a/Java/45025169/faultyVersion.java",
+        "correct_code": "./java_intermediate/agc063_a/Java/45025169/correctVersion.java",
+        "fault_location": "./java_intermediate/agc063_a/Java/45025169/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc349_d",
+      "submission_id": "52373290",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc349_d/question.txt",
+        "faulty_code": "./java_intermediate/abc349_d/Java/52373290/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc349_d/Java/52373290/correctVersion.java",
+        "fault_location": "./java_intermediate/abc349_d/Java/52373290/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc334_e",
+      "submission_id": "48953247",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc334_e/question.txt",
+        "faulty_code": "./java_intermediate/abc334_e/Java/48953247/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc334_e/Java/48953247/correctVersion.java",
+        "fault_location": "./java_intermediate/abc334_e/Java/48953247/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc267_c",
+      "submission_id": "38651019",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc267_c/question.txt",
+        "faulty_code": "./java_intermediate/abc267_c/Java/38651019/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc267_c/Java/38651019/correctVersion.java",
+        "fault_location": "./java_intermediate/abc267_c/Java/38651019/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc286_c",
+      "submission_id": "40913162",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc286_c/question.txt",
+        "faulty_code": "./java_intermediate/abc286_c/Java/40913162/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc286_c/Java/40913162/correctVersion.java",
+        "fault_location": "./java_intermediate/abc286_c/Java/40913162/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc334_c",
+      "submission_id": "50234620",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc334_c/question.txt",
+        "faulty_code": "./java_intermediate/abc334_c/Java/50234620/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc334_c/Java/50234620/correctVersion.java",
+        "fault_location": "./java_intermediate/abc334_c/Java/50234620/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc177_c",
+      "submission_id": "53419632",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc177_c/question.txt",
+        "faulty_code": "./java_intermediate/arc177_c/Java/53419632/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc177_c/Java/53419632/correctVersion.java",
+        "fault_location": "./java_intermediate/arc177_c/Java/53419632/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc338_c",
+      "submission_id": "51015686",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc338_c/question.txt",
+        "faulty_code": "./java_intermediate/abc338_c/Java/51015686/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc338_c/Java/51015686/correctVersion.java",
+        "fault_location": "./java_intermediate/abc338_c/Java/51015686/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc264_d",
+      "submission_id": "36569376",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc264_d/question.txt",
+        "faulty_code": "./java_intermediate/abc264_d/Java/36569376/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc264_d/Java/36569376/correctVersion.java",
+        "fault_location": "./java_intermediate/abc264_d/Java/36569376/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc284_e",
+      "submission_id": "43231157",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc284_e/question.txt",
+        "faulty_code": "./java_intermediate/abc284_e/Java/43231157/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc284_e/Java/43231157/correctVersion.java",
+        "fault_location": "./java_intermediate/abc284_e/Java/43231157/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc250_d",
+      "submission_id": "44422871",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc250_d/question.txt",
+        "faulty_code": "./java_intermediate/abc250_d/Java/44422871/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc250_d/Java/44422871/correctVersion.java",
+        "fault_location": "./java_intermediate/abc250_d/Java/44422871/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc335_d",
+      "submission_id": "49150512",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc335_d/question.txt",
+        "faulty_code": "./java_intermediate/abc335_d/Java/49150512/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc335_d/Java/49150512/correctVersion.java",
+        "fault_location": "./java_intermediate/abc335_d/Java/49150512/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc308_e",
+      "submission_id": "45265732",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc308_e/question.txt",
+        "faulty_code": "./java_intermediate/abc308_e/Java/45265732/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc308_e/Java/45265732/correctVersion.java",
+        "fault_location": "./java_intermediate/abc308_e/Java/45265732/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc254_d",
+      "submission_id": "32322493",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc254_d/question.txt",
+        "faulty_code": "./java_intermediate/abc254_d/Java/32322493/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc254_d/Java/32322493/correctVersion.java",
+        "fault_location": "./java_intermediate/abc254_d/Java/32322493/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc250_c",
+      "submission_id": "39135277",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc250_c/question.txt",
+        "faulty_code": "./java_intermediate/abc250_c/Java/39135277/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc250_c/Java/39135277/correctVersion.java",
+        "fault_location": "./java_intermediate/abc250_c/Java/39135277/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc164_a",
+      "submission_id": "43464380",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc164_a/question.txt",
+        "faulty_code": "./java_intermediate/arc164_a/Java/43464380/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc164_a/Java/43464380/correctVersion.java",
+        "fault_location": "./java_intermediate/arc164_a/Java/43464380/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc298_d",
+      "submission_id": "41663455",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc298_d/question.txt",
+        "faulty_code": "./java_intermediate/abc298_d/Java/41663455/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc298_d/Java/41663455/correctVersion.java",
+        "fault_location": "./java_intermediate/abc298_d/Java/41663455/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc334_d",
+      "submission_id": "54259946",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc334_d/question.txt",
+        "faulty_code": "./java_intermediate/abc334_d/Java/54259946/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc334_d/Java/54259946/correctVersion.java",
+        "fault_location": "./java_intermediate/abc334_d/Java/54259946/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc137_a",
+      "submission_id": "30802732",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc137_a/question.txt",
+        "faulty_code": "./java_intermediate/arc137_a/Java/30802732/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc137_a/Java/30802732/correctVersion.java",
+        "fault_location": "./java_intermediate/arc137_a/Java/30802732/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc248_c",
+      "submission_id": "45484832",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc248_c/question.txt",
+        "faulty_code": "./java_intermediate/abc248_c/Java/45484832/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc248_c/Java/45484832/correctVersion.java",
+        "fault_location": "./java_intermediate/abc248_c/Java/45484832/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc148_b",
+      "submission_id": "35459787",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc148_b/question.txt",
+        "faulty_code": "./java_intermediate/arc148_b/Java/35459787/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc148_b/Java/35459787/correctVersion.java",
+        "fault_location": "./java_intermediate/arc148_b/Java/35459787/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc346_e",
+      "submission_id": "51779432",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc346_e/question.txt",
+        "faulty_code": "./java_intermediate/abc346_e/Java/51779432/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc346_e/Java/51779432/correctVersion.java",
+        "fault_location": "./java_intermediate/abc346_e/Java/51779432/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc336_d",
+      "submission_id": "49318515",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc336_d/question.txt",
+        "faulty_code": "./java_intermediate/abc336_d/Java/49318515/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc336_d/Java/49318515/correctVersion.java",
+        "fault_location": "./java_intermediate/abc336_d/Java/49318515/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc315_e",
+      "submission_id": "45008022",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc315_e/question.txt",
+        "faulty_code": "./java_intermediate/abc315_e/Java/45008022/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc315_e/Java/45008022/correctVersion.java",
+        "fault_location": "./java_intermediate/abc315_e/Java/45008022/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc235_d",
+      "submission_id": "31611189",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc235_d/question.txt",
+        "faulty_code": "./java_intermediate/abc235_d/Java/31611189/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc235_d/Java/31611189/correctVersion.java",
+        "fault_location": "./java_intermediate/abc235_d/Java/31611189/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc312_c",
+      "submission_id": "45061149",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc312_c/question.txt",
+        "faulty_code": "./java_intermediate/abc312_c/Java/45061149/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc312_c/Java/45061149/correctVersion.java",
+        "fault_location": "./java_intermediate/abc312_c/Java/45061149/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc347_c",
+      "submission_id": "53987475",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc347_c/question.txt",
+        "faulty_code": "./java_intermediate/abc347_c/Java/53987475/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc347_c/Java/53987475/correctVersion.java",
+        "fault_location": "./java_intermediate/abc347_c/Java/53987475/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc321_c",
+      "submission_id": "47563805",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc321_c/question.txt",
+        "faulty_code": "./java_intermediate/abc321_c/Java/47563805/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc321_c/Java/47563805/correctVersion.java",
+        "fault_location": "./java_intermediate/abc321_c/Java/47563805/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc324_e",
+      "submission_id": "47796252",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc324_e/question.txt",
+        "faulty_code": "./java_intermediate/abc324_e/Java/47796252/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc324_e/Java/47796252/correctVersion.java",
+        "fault_location": "./java_intermediate/abc324_e/Java/47796252/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc344_e",
+      "submission_id": "53551647",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc344_e/question.txt",
+        "faulty_code": "./java_intermediate/abc344_e/Java/53551647/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc344_e/Java/53551647/correctVersion.java",
+        "fault_location": "./java_intermediate/abc344_e/Java/53551647/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc330_c",
+      "submission_id": "51004896",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc330_c/question.txt",
+        "faulty_code": "./java_intermediate/abc330_c/Java/51004896/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc330_c/Java/51004896/correctVersion.java",
+        "fault_location": "./java_intermediate/abc330_c/Java/51004896/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc340_e",
+      "submission_id": "50185186",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc340_e/question.txt",
+        "faulty_code": "./java_intermediate/abc340_e/Java/50185186/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc340_e/Java/50185186/correctVersion.java",
+        "fault_location": "./java_intermediate/abc340_e/Java/50185186/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc135_a",
+      "submission_id": "29653861",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc135_a/question.txt",
+        "faulty_code": "./java_intermediate/arc135_a/Java/29653861/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc135_a/Java/29653861/correctVersion.java",
+        "fault_location": "./java_intermediate/arc135_a/Java/29653861/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc223_d",
+      "submission_id": "36331322",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc223_d/question.txt",
+        "faulty_code": "./java_intermediate/abc223_d/Java/36331322/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc223_d/Java/36331322/correctVersion.java",
+        "fault_location": "./java_intermediate/abc223_d/Java/36331322/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc332_d",
+      "submission_id": "53528967",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc332_d/question.txt",
+        "faulty_code": "./java_intermediate/abc332_d/Java/53528967/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc332_d/Java/53528967/correctVersion.java",
+        "fault_location": "./java_intermediate/abc332_d/Java/53528967/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc331_e",
+      "submission_id": "48647335",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc331_e/question.txt",
+        "faulty_code": "./java_intermediate/abc331_e/Java/48647335/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc331_e/Java/48647335/correctVersion.java",
+        "fault_location": "./java_intermediate/abc331_e/Java/48647335/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc243_c",
+      "submission_id": "36157274",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc243_c/question.txt",
+        "faulty_code": "./java_intermediate/abc243_c/Java/36157274/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc243_c/Java/36157274/correctVersion.java",
+        "fault_location": "./java_intermediate/abc243_c/Java/36157274/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc292_d",
+      "submission_id": "45705972",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc292_d/question.txt",
+        "faulty_code": "./java_intermediate/abc292_d/Java/45705972/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc292_d/Java/45705972/correctVersion.java",
+        "fault_location": "./java_intermediate/abc292_d/Java/45705972/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc142_b",
+      "submission_id": "32595403",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc142_b/question.txt",
+        "faulty_code": "./java_intermediate/arc142_b/Java/32595403/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc142_b/Java/32595403/correctVersion.java",
+        "fault_location": "./java_intermediate/arc142_b/Java/32595403/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc271_d",
+      "submission_id": "39516131",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc271_d/question.txt",
+        "faulty_code": "./java_intermediate/abc271_d/Java/39516131/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc271_d/Java/39516131/correctVersion.java",
+        "fault_location": "./java_intermediate/abc271_d/Java/39516131/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc175_a",
+      "submission_id": "52257994",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc175_a/question.txt",
+        "faulty_code": "./java_intermediate/arc175_a/Java/52257994/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc175_a/Java/52257994/correctVersion.java",
+        "fault_location": "./java_intermediate/arc175_a/Java/52257994/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc245_c",
+      "submission_id": "41927847",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc245_c/question.txt",
+        "faulty_code": "./java_intermediate/abc245_c/Java/41927847/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc245_c/Java/41927847/correctVersion.java",
+        "fault_location": "./java_intermediate/abc245_c/Java/41927847/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc341_d",
+      "submission_id": "53046467",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc341_d/question.txt",
+        "faulty_code": "./java_intermediate/abc341_d/Java/53046467/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc341_d/Java/53046467/correctVersion.java",
+        "fault_location": "./java_intermediate/abc341_d/Java/53046467/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc320_c",
+      "submission_id": "45734248",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc320_c/question.txt",
+        "faulty_code": "./java_intermediate/abc320_c/Java/45734248/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc320_c/Java/45734248/correctVersion.java",
+        "fault_location": "./java_intermediate/abc320_c/Java/45734248/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc330_e",
+      "submission_id": "48656315",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc330_e/question.txt",
+        "faulty_code": "./java_intermediate/abc330_e/Java/48656315/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc330_e/Java/48656315/correctVersion.java",
+        "fault_location": "./java_intermediate/abc330_e/Java/48656315/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc256_c",
+      "submission_id": "35045592",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc256_c/question.txt",
+        "faulty_code": "./java_intermediate/abc256_c/Java/35045592/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc256_c/Java/35045592/correctVersion.java",
+        "fault_location": "./java_intermediate/abc256_c/Java/35045592/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc137_b",
+      "submission_id": "31957035",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc137_b/question.txt",
+        "faulty_code": "./java_intermediate/arc137_b/Java/31957035/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc137_b/Java/31957035/correctVersion.java",
+        "fault_location": "./java_intermediate/arc137_b/Java/31957035/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc308_d",
+      "submission_id": "43214878",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc308_d/question.txt",
+        "faulty_code": "./java_intermediate/abc308_d/Java/43214878/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc308_d/Java/43214878/correctVersion.java",
+        "fault_location": "./java_intermediate/abc308_d/Java/43214878/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc222_d",
+      "submission_id": "46182551",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc222_d/question.txt",
+        "faulty_code": "./java_intermediate/abc222_d/Java/46182551/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc222_d/Java/46182551/correctVersion.java",
+        "fault_location": "./java_intermediate/abc222_d/Java/46182551/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc244_e",
+      "submission_id": "40357690",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc244_e/question.txt",
+        "faulty_code": "./java_intermediate/abc244_e/Java/40357690/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc244_e/Java/40357690/correctVersion.java",
+        "fault_location": "./java_intermediate/abc244_e/Java/40357690/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc286_d",
+      "submission_id": "44680159",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc286_d/question.txt",
+        "faulty_code": "./java_intermediate/abc286_d/Java/44680159/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc286_d/Java/44680159/correctVersion.java",
+        "fault_location": "./java_intermediate/abc286_d/Java/44680159/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc302_d",
+      "submission_id": "41930304",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc302_d/question.txt",
+        "faulty_code": "./java_intermediate/abc302_d/Java/41930304/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc302_d/Java/41930304/correctVersion.java",
+        "fault_location": "./java_intermediate/abc302_d/Java/41930304/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc233_d",
+      "submission_id": "45301353",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc233_d/question.txt",
+        "faulty_code": "./java_intermediate/abc233_d/Java/45301353/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc233_d/Java/45301353/correctVersion.java",
+        "fault_location": "./java_intermediate/abc233_d/Java/45301353/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc342_d",
+      "submission_id": "50726470",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc342_d/question.txt",
+        "faulty_code": "./java_intermediate/abc342_d/Java/50726470/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc342_d/Java/50726470/correctVersion.java",
+        "fault_location": "./java_intermediate/abc342_d/Java/50726470/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc301_d",
+      "submission_id": "43543519",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc301_d/question.txt",
+        "faulty_code": "./java_intermediate/abc301_d/Java/43543519/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc301_d/Java/43543519/correctVersion.java",
+        "fault_location": "./java_intermediate/abc301_d/Java/43543519/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc339_e",
+      "submission_id": "53056931",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc339_e/question.txt",
+        "faulty_code": "./java_intermediate/abc339_e/Java/53056931/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc339_e/Java/53056931/correctVersion.java",
+        "fault_location": "./java_intermediate/abc339_e/Java/53056931/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc347_e",
+      "submission_id": "51900394",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc347_e/question.txt",
+        "faulty_code": "./java_intermediate/abc347_e/Java/51900394/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc347_e/Java/51900394/correctVersion.java",
+        "fault_location": "./java_intermediate/abc347_e/Java/51900394/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc300_c",
+      "submission_id": "41889152",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc300_c/question.txt",
+        "faulty_code": "./java_intermediate/abc300_c/Java/41889152/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc300_c/Java/41889152/correctVersion.java",
+        "fault_location": "./java_intermediate/abc300_c/Java/41889152/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc145_b",
+      "submission_id": "33634136",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc145_b/question.txt",
+        "faulty_code": "./java_intermediate/arc145_b/Java/33634136/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc145_b/Java/33634136/correctVersion.java",
+        "fault_location": "./java_intermediate/arc145_b/Java/33634136/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc129_b",
+      "submission_id": "27466468",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc129_b/question.txt",
+        "faulty_code": "./java_intermediate/arc129_b/Java/27466468/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc129_b/Java/27466468/correctVersion.java",
+        "fault_location": "./java_intermediate/arc129_b/Java/27466468/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc259_c",
+      "submission_id": "38712956",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc259_c/question.txt",
+        "faulty_code": "./java_intermediate/abc259_c/Java/38712956/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc259_c/Java/38712956/correctVersion.java",
+        "fault_location": "./java_intermediate/abc259_c/Java/38712956/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc342_c",
+      "submission_id": "51669136",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc342_c/question.txt",
+        "faulty_code": "./java_intermediate/abc342_c/Java/51669136/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc342_c/Java/51669136/correctVersion.java",
+        "fault_location": "./java_intermediate/abc342_c/Java/51669136/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc238_d",
+      "submission_id": "32576769",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc238_d/question.txt",
+        "faulty_code": "./java_intermediate/abc238_d/Java/32576769/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc238_d/Java/32576769/correctVersion.java",
+        "fault_location": "./java_intermediate/abc238_d/Java/32576769/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc173_a",
+      "submission_id": "51132801",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc173_a/question.txt",
+        "faulty_code": "./java_intermediate/arc173_a/Java/51132801/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc173_a/Java/51132801/correctVersion.java",
+        "fault_location": "./java_intermediate/arc173_a/Java/51132801/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc277_d",
+      "submission_id": "45996648",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc277_d/question.txt",
+        "faulty_code": "./java_intermediate/abc277_d/Java/45996648/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc277_d/Java/45996648/correctVersion.java",
+        "fault_location": "./java_intermediate/abc277_d/Java/45996648/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc230_d",
+      "submission_id": "42873970",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc230_d/question.txt",
+        "faulty_code": "./java_intermediate/abc230_d/Java/42873970/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc230_d/Java/42873970/correctVersion.java",
+        "fault_location": "./java_intermediate/abc230_d/Java/42873970/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc159_a",
+      "submission_id": "40415617",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc159_a/question.txt",
+        "faulty_code": "./java_intermediate/arc159_a/Java/40415617/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc159_a/Java/40415617/correctVersion.java",
+        "fault_location": "./java_intermediate/arc159_a/Java/40415617/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc300_d",
+      "submission_id": "43783148",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc300_d/question.txt",
+        "faulty_code": "./java_intermediate/abc300_d/Java/43783148/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc300_d/Java/43783148/correctVersion.java",
+        "fault_location": "./java_intermediate/abc300_d/Java/43783148/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc305_d",
+      "submission_id": "45252906",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc305_d/question.txt",
+        "faulty_code": "./java_intermediate/abc305_d/Java/45252906/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc305_d/Java/45252906/correctVersion.java",
+        "fault_location": "./java_intermediate/abc305_d/Java/45252906/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc335_c",
+      "submission_id": "54256224",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc335_c/question.txt",
+        "faulty_code": "./java_intermediate/abc335_c/Java/54256224/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc335_c/Java/54256224/correctVersion.java",
+        "fault_location": "./java_intermediate/abc335_c/Java/54256224/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc252_c",
+      "submission_id": "39526653",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc252_c/question.txt",
+        "faulty_code": "./java_intermediate/abc252_c/Java/39526653/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc252_c/Java/39526653/correctVersion.java",
+        "fault_location": "./java_intermediate/abc252_c/Java/39526653/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc356_c",
+      "submission_id": "54186571",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc356_c/question.txt",
+        "faulty_code": "./java_intermediate/abc356_c/Java/54186571/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc356_c/Java/54186571/correctVersion.java",
+        "fault_location": "./java_intermediate/abc356_c/Java/54186571/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc249_d",
+      "submission_id": "39908157",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc249_d/question.txt",
+        "faulty_code": "./java_intermediate/abc249_d/Java/39908157/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc249_d/Java/39908157/correctVersion.java",
+        "fault_location": "./java_intermediate/abc249_d/Java/39908157/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc128_b",
+      "submission_id": "26713377",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc128_b/question.txt",
+        "faulty_code": "./java_intermediate/arc128_b/Java/26713377/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc128_b/Java/26713377/correctVersion.java",
+        "fault_location": "./java_intermediate/arc128_b/Java/26713377/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc345_c",
+      "submission_id": "54756514",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc345_c/question.txt",
+        "faulty_code": "./java_intermediate/abc345_c/Java/54756514/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc345_c/Java/54756514/correctVersion.java",
+        "fault_location": "./java_intermediate/abc345_c/Java/54756514/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc253_d",
+      "submission_id": "40436233",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc253_d/question.txt",
+        "faulty_code": "./java_intermediate/abc253_d/Java/40436233/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc253_d/Java/40436233/correctVersion.java",
+        "fault_location": "./java_intermediate/abc253_d/Java/40436233/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc229_e",
+      "submission_id": "42793131",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc229_e/question.txt",
+        "faulty_code": "./java_intermediate/abc229_e/Java/42793131/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc229_e/Java/42793131/correctVersion.java",
+        "fault_location": "./java_intermediate/abc229_e/Java/42793131/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc145_a",
+      "submission_id": "39389139",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc145_a/question.txt",
+        "faulty_code": "./java_intermediate/arc145_a/Java/39389139/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc145_a/Java/39389139/correctVersion.java",
+        "fault_location": "./java_intermediate/arc145_a/Java/39389139/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc269_d",
+      "submission_id": "35088674",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc269_d/question.txt",
+        "faulty_code": "./java_intermediate/abc269_d/Java/35088674/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc269_d/Java/35088674/correctVersion.java",
+        "fault_location": "./java_intermediate/abc269_d/Java/35088674/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc318_e",
+      "submission_id": "45572827",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc318_e/question.txt",
+        "faulty_code": "./java_intermediate/abc318_e/Java/45572827/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc318_e/Java/45572827/correctVersion.java",
+        "fault_location": "./java_intermediate/abc318_e/Java/45572827/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc238_c",
+      "submission_id": "36391601",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc238_c/question.txt",
+        "faulty_code": "./java_intermediate/abc238_c/Java/36391601/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc238_c/Java/36391601/correctVersion.java",
+        "fault_location": "./java_intermediate/abc238_c/Java/36391601/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc156_a",
+      "submission_id": "38984924",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc156_a/question.txt",
+        "faulty_code": "./java_intermediate/arc156_a/Java/38984924/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc156_a/Java/38984924/correctVersion.java",
+        "fault_location": "./java_intermediate/arc156_a/Java/38984924/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc257_c",
+      "submission_id": "39161207",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc257_c/question.txt",
+        "faulty_code": "./java_intermediate/abc257_c/Java/39161207/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc257_c/Java/39161207/correctVersion.java",
+        "fault_location": "./java_intermediate/abc257_c/Java/39161207/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc226_c",
+      "submission_id": "33751949",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc226_c/question.txt",
+        "faulty_code": "./java_intermediate/abc226_c/Java/33751949/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc226_c/Java/33751949/correctVersion.java",
+        "fault_location": "./java_intermediate/abc226_c/Java/33751949/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc232_d",
+      "submission_id": "36904032",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc232_d/question.txt",
+        "faulty_code": "./java_intermediate/abc232_d/Java/36904032/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc232_d/Java/36904032/correctVersion.java",
+        "fault_location": "./java_intermediate/abc232_d/Java/36904032/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc330_d",
+      "submission_id": "47947702",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc330_d/question.txt",
+        "faulty_code": "./java_intermediate/abc330_d/Java/47947702/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc330_d/Java/47947702/correctVersion.java",
+        "fault_location": "./java_intermediate/abc330_d/Java/47947702/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc283_d",
+      "submission_id": "38936478",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc283_d/question.txt",
+        "faulty_code": "./java_intermediate/abc283_d/Java/38936478/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc283_d/Java/38936478/correctVersion.java",
+        "fault_location": "./java_intermediate/abc283_d/Java/38936478/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc303_c",
+      "submission_id": "43264157",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc303_c/question.txt",
+        "faulty_code": "./java_intermediate/abc303_c/Java/43264157/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc303_c/Java/43264157/correctVersion.java",
+        "fault_location": "./java_intermediate/abc303_c/Java/43264157/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc134_b",
+      "submission_id": "29626566",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc134_b/question.txt",
+        "faulty_code": "./java_intermediate/arc134_b/Java/29626566/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc134_b/Java/29626566/correctVersion.java",
+        "fault_location": "./java_intermediate/arc134_b/Java/29626566/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc303_e",
+      "submission_id": "41847247",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc303_e/question.txt",
+        "faulty_code": "./java_intermediate/abc303_e/Java/41847247/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc303_e/Java/41847247/correctVersion.java",
+        "fault_location": "./java_intermediate/abc303_e/Java/41847247/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc353_c",
+      "submission_id": "53987244",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc353_c/question.txt",
+        "faulty_code": "./java_intermediate/abc353_c/Java/53987244/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc353_c/Java/53987244/correctVersion.java",
+        "fault_location": "./java_intermediate/abc353_c/Java/53987244/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc149_b",
+      "submission_id": "35360361",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc149_b/question.txt",
+        "faulty_code": "./java_intermediate/arc149_b/Java/35360361/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc149_b/Java/35360361/correctVersion.java",
+        "fault_location": "./java_intermediate/arc149_b/Java/35360361/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc147_b",
+      "submission_id": "34774631",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc147_b/question.txt",
+        "faulty_code": "./java_intermediate/arc147_b/Java/34774631/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc147_b/Java/34774631/correctVersion.java",
+        "fault_location": "./java_intermediate/arc147_b/Java/34774631/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc318_c",
+      "submission_id": "45226569",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc318_c/question.txt",
+        "faulty_code": "./java_intermediate/abc318_c/Java/45226569/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc318_c/Java/45226569/correctVersion.java",
+        "fault_location": "./java_intermediate/abc318_c/Java/45226569/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc150_a",
+      "submission_id": "35571849",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc150_a/question.txt",
+        "faulty_code": "./java_intermediate/arc150_a/Java/35571849/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc150_a/Java/35571849/correctVersion.java",
+        "fault_location": "./java_intermediate/arc150_a/Java/35571849/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc246_d",
+      "submission_id": "40574413",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc246_d/question.txt",
+        "faulty_code": "./java_intermediate/abc246_d/Java/40574413/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc246_d/Java/40574413/correctVersion.java",
+        "fault_location": "./java_intermediate/abc246_d/Java/40574413/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc337_d",
+      "submission_id": "49653315",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc337_d/question.txt",
+        "faulty_code": "./java_intermediate/abc337_d/Java/49653315/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc337_d/Java/49653315/correctVersion.java",
+        "fault_location": "./java_intermediate/abc337_d/Java/49653315/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc333_e",
+      "submission_id": "48882400",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc333_e/question.txt",
+        "faulty_code": "./java_intermediate/abc333_e/Java/48882400/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc333_e/Java/48882400/correctVersion.java",
+        "fault_location": "./java_intermediate/abc333_e/Java/48882400/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc162_b",
+      "submission_id": "42723640",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc162_b/question.txt",
+        "faulty_code": "./java_intermediate/arc162_b/Java/42723640/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc162_b/Java/42723640/correctVersion.java",
+        "fault_location": "./java_intermediate/arc162_b/Java/42723640/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc281_d",
+      "submission_id": "39537670",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc281_d/question.txt",
+        "faulty_code": "./java_intermediate/abc281_d/Java/39537670/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc281_d/Java/39537670/correctVersion.java",
+        "fault_location": "./java_intermediate/abc281_d/Java/39537670/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc346_d",
+      "submission_id": "51700200",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc346_d/question.txt",
+        "faulty_code": "./java_intermediate/abc346_d/Java/51700200/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc346_d/Java/51700200/correctVersion.java",
+        "fault_location": "./java_intermediate/abc346_d/Java/51700200/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc352_d",
+      "submission_id": "53191350",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc352_d/question.txt",
+        "faulty_code": "./java_intermediate/abc352_d/Java/53191350/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc352_d/Java/53191350/correctVersion.java",
+        "fault_location": "./java_intermediate/abc352_d/Java/53191350/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc166_a",
+      "submission_id": "46383429",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc166_a/question.txt",
+        "faulty_code": "./java_intermediate/arc166_a/Java/46383429/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc166_a/Java/46383429/correctVersion.java",
+        "fault_location": "./java_intermediate/arc166_a/Java/46383429/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc324_c",
+      "submission_id": "47389707",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc324_c/question.txt",
+        "faulty_code": "./java_intermediate/abc324_c/Java/47389707/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc324_c/Java/47389707/correctVersion.java",
+        "fault_location": "./java_intermediate/abc324_c/Java/47389707/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc259_d",
+      "submission_id": "52051505",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc259_d/question.txt",
+        "faulty_code": "./java_intermediate/abc259_d/Java/52051505/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc259_d/Java/52051505/correctVersion.java",
+        "fault_location": "./java_intermediate/abc259_d/Java/52051505/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc277_c",
+      "submission_id": "39482210",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc277_c/question.txt",
+        "faulty_code": "./java_intermediate/abc277_c/Java/39482210/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc277_c/Java/39482210/correctVersion.java",
+        "fault_location": "./java_intermediate/abc277_c/Java/39482210/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc140_a",
+      "submission_id": "32421525",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc140_a/question.txt",
+        "faulty_code": "./java_intermediate/arc140_a/Java/32421525/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc140_a/Java/32421525/correctVersion.java",
+        "fault_location": "./java_intermediate/arc140_a/Java/32421525/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc161_b",
+      "submission_id": "41814585",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc161_b/question.txt",
+        "faulty_code": "./java_intermediate/arc161_b/Java/41814585/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc161_b/Java/41814585/correctVersion.java",
+        "fault_location": "./java_intermediate/arc161_b/Java/41814585/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc353_d",
+      "submission_id": "53446063",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc353_d/question.txt",
+        "faulty_code": "./java_intermediate/abc353_d/Java/53446063/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc353_d/Java/53446063/correctVersion.java",
+        "fault_location": "./java_intermediate/abc353_d/Java/53446063/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc276_d",
+      "submission_id": "39219588",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc276_d/question.txt",
+        "faulty_code": "./java_intermediate/abc276_d/Java/39219588/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc276_d/Java/39219588/correctVersion.java",
+        "fault_location": "./java_intermediate/abc276_d/Java/39219588/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc275_c",
+      "submission_id": "39767771",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc275_c/question.txt",
+        "faulty_code": "./java_intermediate/abc275_c/Java/39767771/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc275_c/Java/39767771/correctVersion.java",
+        "fault_location": "./java_intermediate/abc275_c/Java/39767771/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc174_b",
+      "submission_id": "51390730",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc174_b/question.txt",
+        "faulty_code": "./java_intermediate/arc174_b/Java/51390730/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc174_b/Java/51390730/correctVersion.java",
+        "fault_location": "./java_intermediate/arc174_b/Java/51390730/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc334_b",
+      "submission_id": "52972012",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc334_b/question.txt",
+        "faulty_code": "./java_intermediate/abc334_b/Java/52972012/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc334_b/Java/52972012/correctVersion.java",
+        "fault_location": "./java_intermediate/abc334_b/Java/52972012/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc175_b",
+      "submission_id": "51655523",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc175_b/question.txt",
+        "faulty_code": "./java_intermediate/arc175_b/Java/51655523/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc175_b/Java/51655523/correctVersion.java",
+        "fault_location": "./java_intermediate/arc175_b/Java/51655523/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc359_c",
+      "submission_id": "54940335",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc359_c/question.txt",
+        "faulty_code": "./java_intermediate/abc359_c/Java/54940335/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc359_c/Java/54940335/correctVersion.java",
+        "fault_location": "./java_intermediate/abc359_c/Java/54940335/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc128_a",
+      "submission_id": "26883391",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc128_a/question.txt",
+        "faulty_code": "./java_intermediate/arc128_a/Java/26883391/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc128_a/Java/26883391/correctVersion.java",
+        "fault_location": "./java_intermediate/arc128_a/Java/26883391/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc229_d",
+      "submission_id": "36116766",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc229_d/question.txt",
+        "faulty_code": "./java_intermediate/abc229_d/Java/36116766/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc229_d/Java/36116766/correctVersion.java",
+        "fault_location": "./java_intermediate/abc229_d/Java/36116766/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc142_a",
+      "submission_id": "32610689",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc142_a/question.txt",
+        "faulty_code": "./java_intermediate/arc142_a/Java/32610689/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc142_a/Java/32610689/correctVersion.java",
+        "fault_location": "./java_intermediate/arc142_a/Java/32610689/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc317_d",
+      "submission_id": "46724689",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc317_d/question.txt",
+        "faulty_code": "./java_intermediate/abc317_d/Java/46724689/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc317_d/Java/46724689/correctVersion.java",
+        "fault_location": "./java_intermediate/abc317_d/Java/46724689/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc313_c",
+      "submission_id": "44598707",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc313_c/question.txt",
+        "faulty_code": "./java_intermediate/abc313_c/Java/44598707/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc313_c/Java/44598707/correctVersion.java",
+        "fault_location": "./java_intermediate/abc313_c/Java/44598707/faultLocation.txt"
+      }
+    },
+    {
+      "task": "arc132_b",
+      "submission_id": "28172176",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/arc132_b/question.txt",
+        "faulty_code": "./java_intermediate/arc132_b/Java/28172176/faultyVersion.java",
+        "correct_code": "./java_intermediate/arc132_b/Java/28172176/correctVersion.java",
+        "fault_location": "./java_intermediate/arc132_b/Java/28172176/faultLocation.txt"
+      }
+    },
+    {
+      "task": "abc288_c",
+      "submission_id": "38941263",
+      "language": "Java",
+      "has_question": true,
+      "paths": {
+        "question": "./java_intermediate/abc288_c/question.txt",
+        "faulty_code": "./java_intermediate/abc288_c/Java/38941263/faultyVersion.java",
+        "correct_code": "./java_intermediate/abc288_c/Java/38941263/correctVersion.java",
+        "fault_location": "./java_intermediate/abc288_c/Java/38941263/faultLocation.txt"
+      }
+    }
+  ]
+}

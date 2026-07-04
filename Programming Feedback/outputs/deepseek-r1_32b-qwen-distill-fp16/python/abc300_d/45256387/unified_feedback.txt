@@ -1,0 +1,11 @@
+Great effort! You're on the right track by trying to generate primes and iterate through possible combinations of a, b, and c. However, there's a critical issue in your code that needs fixing.
+
+The main problem is with how you're generating the list of primes. The Sieve of Eratosthenes implementation in your `primes` function is correct for small values of n, but when n is as large as 10^6 (since x = sqrt(1e12 / 12) ≈ 91287), the sieve becomes memory-intensive and inefficient. This can lead to a MemoryError or significantly slow down your program.
+
+Additionally, there's a logical error in how you're iterating through the primes. The loops for a, b, and c are not correctly ordered. You should iterate over a first, then b, and finally c, ensuring that a < b < c at all times. Your current loop structure doesn't enforce this properly.
+
+To fix these issues:
+1. Optimize the sieve to handle larger values of n more efficiently.
+2. Reorder your loops so that you iterate through a, then b, then c, with proper bounds checking to ensure a < b < c and that the product a² * b * c² ≤ N.
+
+With these changes, your code should work correctly for large values of N up to 10^12. Keep up the good work!

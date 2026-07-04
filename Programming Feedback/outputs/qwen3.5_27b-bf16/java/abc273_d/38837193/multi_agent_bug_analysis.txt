@@ -1,0 +1,8 @@
+BUG LOCATION: 10-13
+CODE: int h = sc.nextInt();
+int w = sc.nextInt();
+int rs = sc.nextInt();
+int cs = sc.nextInt();
+ERROR TYPE: Logic Error
+ROOT CAUSE: The variables `h`, `w`, `rs`, `cs` are declared as `int`, but the problem constraints allow `H`, `W`, `r_s`, `c_s` to be up to $10^9$, which exceeds the maximum value of a 32-bit signed integer ($2 \times 10^9$ is close to the limit, but intermediate calculations like `cs + l` where `l` is also up to $10^9$ will definitely overflow).
+FIX: Change the data type of `h`, `w`, `rs`, `cs`, and `l` from `int` to `long` to prevent integer overflow during coordinate calculations.

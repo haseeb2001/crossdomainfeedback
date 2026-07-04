@@ -1,0 +1,7 @@
+Great effort on setting up the data structures to track both positions and values. Your approach of maintaining two lists to handle the swaps is a solid strategy for this problem, and you correctly identified the need to handle the edge case where the ball is at the rightmost position.
+
+The critical bug lies in how you perform the swap operation within your loop. You are currently swapping elements at indices `point_value` and `next_value` in both your `po` and `va` lists. However, `point_value` is the integer written on the ball, not its current index in the list. You should be swapping the elements at the actual positions `point` and `next_point` instead. This mistake causes the lists to become misaligned, leading to incorrect tracking of where each number is located.
+
+This error stems from a conceptual mix-up between the value stored in a ball and the index where that ball currently resides. In your logic, `po` seems intended to map values to positions, while `va` maps positions to values. When you swap, you must update the positions of the two specific balls involved, which means swapping the entries at their current indices, not at indices derived from their values.
+
+To fix this, change the swap operation to use the indices `point` and `next_point` for both lists. Specifically, swap the elements at `point` and `next_point` in `va`, and simultaneously swap the elements at `point` and `next_point` in `po`. This ensures that both the position-to-value and value-to-position mappings remain consistent after every operation.

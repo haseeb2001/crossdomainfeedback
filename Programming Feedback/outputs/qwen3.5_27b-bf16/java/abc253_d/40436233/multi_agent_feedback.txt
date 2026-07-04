@@ -1,0 +1,7 @@
+You have correctly applied the Principle of Inclusion-Exclusion to solve this problem, which is the most efficient approach for handling large constraints like $10^9$. Your logic for summing arithmetic progressions and using the GCD to find the LCM is fundamentally sound and demonstrates a strong grasp of number theory concepts.
+
+However, there is a critical logic error on line 24 where you calculate the product `A*B` before dividing by the GCD. Since both A and B can be as large as $10^9$, their product can reach $10^{18}$, which is dangerously close to or exceeds the maximum limit of a 64-bit signed integer. This causes an integer overflow, resulting in a negative or incorrect value for the LCM before the division even occurs.
+
+The conceptual misunderstanding here is assuming that the intermediate calculation `A*B` will always fit within the data type, even if the final result (the LCM) does. In competitive programming, you must ensure that every single step of a calculation remains within valid bounds, not just the final answer. The order of operations matters significantly when dealing with large numbers to prevent these silent overflows.
+
+To fix this, you should change the calculation to `(A / gcdLong(A, B)) * B`. By dividing A by the GCD first, you ensure the intermediate value is much smaller, guaranteeing that the subsequent multiplication by B will not overflow the long data type. This simple reordering preserves mathematical correctness while maintaining data integrity.

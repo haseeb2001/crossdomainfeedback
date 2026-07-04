@@ -1,0 +1,49 @@
+The student's code has a bug in how it processes each event and updates the score counts. The primary issue is that the code incorrectly handles the initial state of the scores and does not properly track the changes for each player over time.
+
+**BUG LOCATION:** Lines 5-13
+**CODE:**
+```python
+p[0]=n
+for i in range(n):
+    a,b=map(int,input().split())
+    a-=1
+    p[s[a]]-=1
+    if p[s[a]]==0:
+        del p[s[a]]
+    s[a]+=b
+    if s[a] not in p:
+        p[s[a]]=0
+    p[s[a]]+=1
+    print(len(p))
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly initializes the score dictionary `p` and processes each event as if it's part of a loop over `n` players, which is not aligned with the problem's requirements. Each event should be processed sequentially for all `T` events, updating the scores and counts accordingly.
+**FIX:** Rewrite the code to correctly process each of the `T` events, maintaining an accurate count of unique scores after each update.
+
+Here's a corrected version of the code:
+
+```python
+n, t = map(int, input().split())
+scores = [0] * n
+count = {}
+count[0] = n
+
+for _ in range(t):
+    a, b = map(int, input().split())
+    a -= 1
+    # Remove the old score from count
+    old_score = scores[a]
+    count[old_score] -= 1
+    if count[old_score] == 0:
+        del count[old_score]
+    # Update the score and add to count
+    new_score = old_score + b
+    scores[a] = new_score
+    if new_score in count:
+        count[new_score] += 1
+    else:
+        count[new_score] = 1
+    print(len(count))
+```
+
+This corrected code properly processes each event, updates the score counts, and prints the number of unique scores after each update.

@@ -1,0 +1,7 @@
+You have correctly identified the core bitwise logic required to solve this problem, specifically using the relationship between sum and bitwise AND to validate potential solutions. Your approach of checking if the remaining sum shares no bits with the target AND value is mathematically sound and efficient for large inputs.
+
+However, there is a critical logic error in your initial boundary check at lines 52 and 53. You currently reject any case where the sum `s` is less than or equal to `a`, but this incorrectly filters out the valid scenario where `s` exactly equals `a`. In this specific case, a valid solution exists where one number is `a` and the other is `0`, since `a AND 0` equals `a` and `a + 0` equals `a`.
+
+The root cause of this bug is a misunderstanding of the non-negative integer constraint. While `s` must be at least `a` because `x` and `y` are non-negative, the condition `s == a` is perfectly valid and should not trigger a rejection. Your current code treats equality as an impossible state, which causes the program to output "No" for inputs like `a=4, s=4` when the answer should be "Yes".
+
+To fix this, simply change the comparison operator in your condition from `<=` to `<`. By updating the check to `if (s < a)`, you will correctly allow the case where `s` equals `a` to proceed to your bitwise validation logic, ensuring all valid pairs are recognized. This small adjustment will resolve the failing test cases involving equal values.

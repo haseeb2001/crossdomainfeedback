@@ -1,0 +1,14 @@
+{
+  "id": "Dustin Hamilton",
+  "source_path": "Exposia/exposes/Dustin Hamilton/draft/Expose.tex",
+  "framework": {
+    "dimensions": [
+      "Problem_RQ",
+      "Literature_Theory",
+      "Methodology",
+      "Writing_Quality"
+    ],
+    "n_criteria": 24,
+    "max_total": 33
+  }
+}

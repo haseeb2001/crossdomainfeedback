@@ -1,0 +1,24 @@
+The primary bug in the student's code is related to how the number of digits (keta) is handled and updated within the loop. Specifically, the logic for incrementing `keta` and updating `resunit` is flawed, leading to incorrect calculations of the remainder when checking divisibility by M.
+
+**BUG LOCATION: Lines 16-25**
+```python
+while keta <= n:
+    if res != 0:
+        keta += 1
+        
+        resunit = (resunit * 10) % m
+        res += resunit
+        res %= m
+    else:
+        keta = n // keta * keta
+        xli.append(int(str(num) * keta))
+        keta += 1
+
+        resunit = (num * pow(10, keta)) % m            
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The code incorrectly updates `keta` and recalculates `resunit`, leading to incorrect remainder calculations for the next iteration. This results in missing valid numbers or including invalid ones.
+
+**FIX:** Correctly handle the increment of `keta` and ensure that `resunit` is properly updated based on the current digit length. Additionally, reset `res` appropriately when moving to a new digit length.
+
+The corrected code should properly iterate through each possible number of digits up to N, checking for divisibility by M without skipping valid cases or including invalid ones.

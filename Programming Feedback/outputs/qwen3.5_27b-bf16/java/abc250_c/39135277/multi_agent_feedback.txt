@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of the problem structure by correctly maintaining two separate lists to track both the positions of values and the values at each position, which is a crucial strategy for this type of permutation problem.
+
+However, there is a logic error in your swap implementation at lines 27 and 28. You are currently using the values found at the target positions as indices to perform the swap, rather than using the physical positions themselves. This causes the algorithm to swap elements at incorrect locations in your lists, leading to a mismatch between the tracked data and the actual state of the balls.
+
+The core misunderstanding lies in confusing the value written on a ball with the index where that ball is currently located. When the problem asks to swap the ball with value X and its neighbor, you must swap the contents of the lists at the specific indices where these two balls reside. Your current code treats the ball values as if they were the array indices, which breaks the mapping logic.
+
+To fix this, simply change your swap operations to use the calculated position variables directly. Instead of swapping at `point_value` and `next_value`, you should swap the elements at `point` and `next_point` in both your `po` and `va` lists. This ensures you are exchanging the actual neighbors in the row as intended by the problem statement.

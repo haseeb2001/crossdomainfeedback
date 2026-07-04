@@ -1,0 +1,7 @@
+Great effort on implementing a BFS approach to explore the grid; your use of a queue and direction arrays shows a solid grasp of graph traversal fundamentals. However, there is a critical logic error in how you handle the movement simulation that prevents the algorithm from correctly counting all reachable squares.
+
+The bug lies in the inner while loop where you simulate sliding until hitting a rock. You only mark the final stopping position as visited and add it to the queue, but you fail to mark every intermediate ice square passed during the slide. The problem statement explicitly requires counting squares the player passes through, not just where they stop. By only updating the grid at the end of the slide, you miss counting the path taken to get there.
+
+This stems from a misunderstanding of the movement mechanics. In this problem, a single move covers a continuous line of ice squares, and all of them become reachable. Your current code treats the move as a teleportation to the final spot, ignoring the trajectory. Consequently, squares that are only passed through but never stopped upon are never marked as visited or added to the count.
+
+To fix this, you need to modify the inner loop to mark every square as visited immediately as you step onto it during the slide, not just the final one. Ensure that each ice square encountered while moving in a direction is recorded in your visited set or marked on the grid before continuing to the next step in that direction. This will ensure all traversed paths are accounted for in your final answer.

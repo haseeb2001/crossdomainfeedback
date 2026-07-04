@@ -1,0 +1,11 @@
+Great effort on tackling this problem! The approach using a Union-Find (Disjoint Set Union) data structure is promising, but there's a critical issue in how the grid indices are being handled. Let me break it down:
+
+The main bug lies in how you're converting 2D grid coordinates into 1D indices for the `mtx` array. Specifically, when calculating the index as `i*w + j`, this works only if rows and columns start at zero. However, your code incorrectly assumes that both `i` and `j` are zero-based, which they are not in the problem statement. The grid is defined with rows numbered from 1 to H and columns from 1 to W.
+
+This mismatch causes incorrect index calculations, leading to improper union operations between adjacent cells. For example, when processing cell (0,0) in your code, it should correspond to row 1 and column 1 in the problem's grid, but your current logic treats it as row 0 and column 0, which is out of bounds.
+
+To fix this, you need to adjust how you map the grid coordinates to indices. Instead of using `i*w + j`, use `(i-1)*w + (j-1)` to correctly convert 1-based grid coordinates to 0-based array indices. This ensures that row 1 and column 1 in the problem correspond to index 0 in your array.
+
+Additionally, ensure that all loops and condition checks are adjusted to work with 1-based indexing for `i` and `j`, as per the problem's definition of rows and columns starting from 1.
+
+By addressing this issue, your Union-Find approach should correctly group connected sensors and produce the correct count. Keep up the good work!

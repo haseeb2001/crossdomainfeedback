@@ -1,0 +1,9 @@
+BUG LOCATION: 43-46
+CODE: for (int i = 0;i < N;i++) {
+      while (uf.size(i) > 1)
+        uf.undo();
+      out.println(uf.num -i -1);
+    }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly attempts to undo edges until the component containing vertex `i` has size 1, but the problem requires removing vertex `i` (and all incident edges) from the graph, which means the algorithm should process edges in reverse order of vertex deletion and only add edges where both endpoints are currently present, rather than trying to shrink components via undo operations.
+FIX: Reverse the logic to iterate from the last vertex to the first, maintaining a set of active vertices, and only unite components for edges where both endpoints are active, storing the component count at each step.

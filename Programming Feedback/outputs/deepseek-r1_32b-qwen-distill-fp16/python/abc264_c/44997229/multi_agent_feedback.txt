@@ -1,0 +1,21 @@
+Your approach to solving the problem is creative, and you're using bitwise operations to explore all possible row and column deletions. However, there's a bug in how you construct the resulting matrix `after` after deletions.
+
+The issue lies in lines 12-16 of your code. Specifically, when building each row (`after_row`) by iterating through columns, you're appending `after_row` to `after` inside the column loop. This means that for each column, a new row is added to `after`, which isn't correct. Instead, each row should be constructed entirely before being added to `after`.
+
+The conceptual misunderstanding here is how nested loops work when building a 2D structure like a matrix. The inner loop (column iteration) should build the entire row first, and then the outer loop (row iteration) should add this complete row to the resulting matrix.
+
+To fix this, move the line `after.append(after_row)` outside the column loop so that each row is added only once after all columns have been processed. This will ensure that the resulting matrix `after` correctly represents the state of A after deletions.
+
+Here's how the corrected code segment should look:
+
+```python
+for shift_r in range(h1):
+    if (bit_r >> shift_r) & 1 == 0:
+        after_row = []
+        for shift_c in range(w1):
+            if (bit_c >> shift_c) & 1 == 0:
+                after_row.append(a[shift_r][shift_c])
+        after.append(after_row)
+```
+
+This adjustment ensures that each row is built correctly and added to `after` only once, allowing the comparison with matrix B to work as intended. Keep up the good work, and remember to carefully review nested loops when working with 2D structures!

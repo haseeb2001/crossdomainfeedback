@@ -1,0 +1,9 @@
+Your approach to solving the problem is creative, and you correctly identified that adding higher-star reviews can help increase the average rating. However, there's a critical flaw in your logic when calculating the minimum cost.
+
+The bug lies in how you determine the optimal way to achieve the required increase in the average rating. Specifically, lines 10-12 assume that the best strategy is to either add two 4-star reviews or one 5-star review, whichever is cheaper. This approach doesn't account for all possible combinations of adding different star ratings (e.g., mixing 3-star, 4-star, and 5-star reviews) that might result in a lower total cost.
+
+The conceptual misunderstanding here is that the problem requires finding the minimum cost to achieve the desired average rating, which may involve a combination of adding multiple types of reviews. By limiting your consideration to only two options (two 4-stars or one 5-star), you're missing out on potentially cheaper combinations that could meet the requirement.
+
+To fix this, you need to evaluate all possible ways to add reviews, including combinations of different star ratings, and choose the one with the minimum cost. This means considering not just 4-star and 5-star reviews but also how adding 3-star reviews might help in certain cases. You should calculate the required increase in the "points" (as you did) and then explore all possible combinations of adding reviews to meet or exceed this requirement at the lowest cost.
+
+By expanding your approach to consider all possible combinations, you'll ensure that you find the optimal solution for each test case. Keep up the good work, and let me know if you'd like further clarification!

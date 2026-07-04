@@ -1,0 +1,143 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Assessing the Accuracy of GPT-4 in Medical Triage}
+\subtitle{A Study on Generative AI’s Capability in Life-and-Death Decisions}
+\author{Julia Newton}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2638441}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Triage is a serious problem because it can mean the difference between life and death for a patient. Especially during the Covid-19 pandemic, the term triage has gained popularity due to its presence in the media and public debate in several countries. 
+
+Triage is the process of prioritizing patients by doctors, depending on various complex factors. The aim of triage is to save as many lives as possible, even when resources are scarce in medical facilities. This shortage of resources can occur, for example, when an unexpectedly high number of patients arrive at an emergency department. 
+
+Until now, human experts have carried out triage using various triage systems. In order to carry out triage, patients are always screened. This allows doctors to gather the necessary information to assess the urgency of the patient's treatment. Patients are assigned to different priority categories based on clinical factors such as their ability to walk, breathing, circulation and level of consciousness. Subjective impressions of doctors can have an influence on the classification of patients into triage categories.
+Triage is not uniformly regulated internationally and is often not regulated nationally at a legal level. Medical facilities and emergency departments can largely decide for themselves which system they use for triage. Associations often make recommendations on the use of a triage system at national level. Popular systems include the Australasian Triage Scale (ATS), Canadian Triage and Acuity Scale (CTAS), Manchester Triage System (MTS) and the Emergency Severity Index (ESI) \cite{b1}. Each of these systems offers five priority categories into which patients can be categorized. These categories are sorted in descending order of priority: Resuscitation, Very Urgent, Urgent, Less Urgent and Non-urgent. 
+
+The support of triage decisions by Large Language Models (LLM) is a highly topical issue with growing relevance and is being investigated in current scientific research \cite{b2, b3, b4}. In Germany in particular, it has the potential to combat the shortage of medical staff in emergency departments by accelerating and improving decision-making processes. 
+The public debates during the Covid-19 pandemic have shown how emotionally charged the topic of triage can be perceived and discussed. It is particularly important that triage decisions are well-founded and fact-based, even in the time pressure of an emergency department. In order to support this decision-making process and mitigate the influence of subjective impressions of medical staff on triage, the use of LLMs and generative AI must be further researched in this area of application. It is equally important to use research in this area to strengthen the trust of patients and non-experts in AI used in medicine and to highlight its positive potential.
+
+Various approaches are currently being used to investigate the use of LLMs to support triage. For example, Williams et al. (2024) investigate the degree to which the categorization of patients into triage categories by LLMs and human experts differs. Masanneck et al. (2024) also investigate the agreement of triage decisions by LLMs and human experts and use the German translation of the Manchester Triage System (MTS) to categorize patients. In addition, they examine whether LLMs' assessments of patient triage can improve the decisions of MTS-untrained medical staff.
+
+Studies investigating the practical use of LLMs for triage in emergency departments use physicians' notes, i.e. clinical data on the medical condition of patients documented during patient triage. However, when resources are scarce, physicians' priority is not to document clinical data, but to make a quick decision on the triage category. It can happen that doctors do not document information about patients and their medical problems, but still use it to weigh up clinical acuity. If this incomplete information is presented to an LLM to compare their triage decision-making ability, the LLM may decide worse or differently than the physician. In our research, we seek to mitigate precisely this potential inequality of information between human experts and LLMs. 
+
+The clinical information provided to the LLM in our research should be more congruent with the information physicians actually use to decide the triage category. By closing this information gap, we hope to obtain results that are more meaningful and can be used to more accurately assess LLM's ability to triage.
+
+Our research questions are as follows:
+\begin{enumerate}
+    \item How high is the agreement of triage category assignments between LLM and human experts when the LLM receives the notes of the deciding physician and detailed clinical notes from a resident about the condition of the patient under consideration?
+    \item How high is the agreement of triage category assignments between LLM and human experts when the LLM receives only the notes of the deciding physician?
+    \begin{enumerate}
+        \item How does the provision of additional information in the form of a resident's extended notes influence the accuracy of the LLM?
+    \end{enumerate} 
+\end{enumerate}
+
+The research questions serve to answer the overarching question of how similar the classification of patients into triage categories by general-purpose LLM and by human experts are. Based on the answer to this question, research on and development of Generative AI for triage categorization can be continued.
+
+\chapter{Approach}
+
+Related research has already examined similarities in triage decisions between LLMs and human experts. However, there are weaknesses that we want to avoid in our work.
+
+In related research, the prompt for the LLM system is often formulated using only the notes documented by the deciding clinician during the triage of a patient. The methodology of Williams et al. (2024) is based on this approach. In their investigation, Williams et al. examine the ability of an LLM to select the case with the higher acuity (i.e., higher ESI triage category) from pairs of cases when the LLM is presented with pairs of cases from an emergency department and their corresponding notes for triage. They then calculated the accuracy of the LLM's decisions. However, since the LLM was only given the simple triage notes of each case, there is an information gap in the experimental design. The LLM may not receive the complete information that the deciding physician used to assess the triage category because the physician did not write down all the information. 
+
+Levine et al. (2024) also investigate the ability of LLM to make triage decisions correctly and use the GPT-3 model. In our work, we would like to use the GPT-4 model and thus complement the limited research on our topic using the modern GPT-4 model. 
+
+The aim of our work is to determine the agreement of triage category assignments between LLM and human experts under certain conditions. We want to express this agreement in terms of accuracy. To be able to calculate an accuracy, we need a ground truth. This means that there must be a correct triage assignment for each case with which the triage assignment of the LLM can be compared. We choose the triage assignments of the relevant doctors in the emergency department as the ground truth. We assume that the experience and expertise of the physicians enables them to make almost completely correct triage decisions. Accuracy is then the percentage of correct triage assignments made by the LLM, measured against our chosen ground truth. This Accuracy answers the question of agreement in our Research question.
+
+The emergency department where the trial will take place uses the Emergency Severity Index (ESI) as a triage system. This system offers five priority levels that can be assigned to patients: Resuscitation, Very Urgent, Urgent, Less Urgent and Non-Urgent. We call on the LLM to classify the cases it processes into the categories of this triage system. As the ESI system is one of the most widely used triage systems in Germany, research using this system is particularly relevant \cite{b1}.
+
+Our work mainly uses quantitative methodology. We first select a tertiary emergency department of a “Maximalversorger” ("maximum care") category hospital in which to conduct our research. 
+
+We then aim to recruit at least four residents to support our research and accompany the triage process in the emergency department. We will limit ourselves to adult patients, as the triage of children and adolescents requires an adapted triage procedure. 
+
+We generate the material we use to conduct the trial ourselves. We want the residents to accompany and document a total of at least 1500 triage cases before we complete our trial.
+
+We would like to focus in particular on triage cases that are decided under the influence of significant time stress and lack of resources. Nevertheless, the residents will accompany every triage case that occurs in the emergency department during the trial period. The task of the residents is to accompany the experienced physicians in the emergency department and to document further information about the patients in as much detail as possible when they are assigned to a triage category by the deciding physician. We want the residents to document clinical information about the patient relevant to triage, such as ambulation, respiration, perfusion, temperature and level of consciousness.
+The result of each triage case in the form of the ESI category is documented by the deciding physician and is available to us for our research.
+
+For input into the LLM, we formulate a prompt in which we insert further information for each triage case. This information includes:
+\begin{itemize}
+    \item General data about the patient, such as age and gender. The transferred data is de-identified.
+    \item The notes of the deciding physician that were documented when the patient was seen.
+    \item The notes of the assistant physician, which supplement the notes of the deciding physician.
+\end{itemize}
+
+For each triage case, we note the classification of the LLM in the triage categories of the ESI system. We then compare the assignments of the LLM with the assignments of the deciding physicians and thus derive the accuracy of the LLM, as well as other factors, such as the proportion of over triage and under triage in the incorrectly assigned cases.
+
+We use the Generative Pre-trained Transformer 4 (GPT-4) model from OpenAI as the LLM. We are aware that this model is a general-purpose model and is not specifically trained for medical applications like other models. However, related research has shown that general-purpose models such as GPT also have good diagnostic capabilities in medical applications and we would like to complement this area of research \cite{b3, b5}.
+
+One possible difficulty with our methodology could be the inconsistency of the notes made by the residents. Assuming that there is a high number of triage cases in which the residents have documented almost no or very few additional notes, the information gap cannot be closed in these cases. Such triage cases must not be used to calculate the accuracy of the LLM on the condition that it receives additional notes from the residents, as these notes are then incomplete. We try to solve this problem by sorting out triage cases for which only little further information was documented by residents.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{9cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning \& Scheduling & Specify this schedule and set deadlines for emergency department selection and resident recruitment \\ 
+1 & 2 & Search Emergency Department & Find a suitable tertiary emergency department and formulate a cooperation agreement \\ 
+1 & 3-4 & Literature Review & Deeper search for relevant literature \\ 
+\hline
+2 & 5 & Literature Analysis & Extract relevant information from literature and find statements that are worth quoting \\ 
+2 & 6 & Search Residents \& Recruiting & Find residents who are willing to support the research (after emergency department has been found) \\ 
+2 & 7 & Expand Methodology & Specify the methodology and procedure of the research in the emergency department \\
+2 & 8 & Material for Partners & Prepare small training sessions physicians and residents, prepare a document detailing the participation \\ 
+\hline
+3 & 9 & Training & Introduce residents to the methodology and their task, specify possible gaps in the methodology \\ 
+3 & 10 & Prepare LLM & Prepare the LLM so that it can be used after the data has been collected \\ 
+3, 4 & 11-14 & Data Collection & The data is collected in the emergency department:  basic data on the individual triage cases,  doctors' triage classification, residents' extended notes \\ 
+\hline
+4 & 15 & Interview LLM & Enter the cases and notes into the LLM in the prepared prompt, try to solve the RQ 1 \\ 
+4 & 16 & Interview LLM & Enter the cases and notes in the LLM in the prepared prompt, try to solve RQ 2 and 2.1 \\ 
+\hline
+5 & 17 & Write Results & What are the answers to the RQs that have been developed with the research \\ 
+5 & 18 & Complete Methodology & Add details to the methodology that emerged during the research process \\ 
+5 & 19 & Write Discussion & Write the discussion and assign a meaning to the results, Write the strengths and weaknesses of the research design \\ 
+5 & 20 & Revision and Review & Revise the content of the entire document and possibly consult experts who can verify the methodology \\ 
+\hline
+6 & 21 & Correction & Correct linguistic errors and improve formulations, check for spelling mistakes \\ 
+6 & 22-24 & Buffer & for unexpected delays, completion of work and final submission \\ 
+\hline
+\end{tabular}
+
+%
+
+\begin{thebibliography}{00}
+\bibitem{b1} Christ M, Grossmann F, Winter D, Bingisser R, Platz E. Modern triage in the emergency department. Dtsch Arztebl Int. 2010 Dec;107(50):892-8. doi: 10.3238/arztebl.2010.0892. Epub 2010 Dec 17. PMID: 21246025; PMCID: PMC3021905.
+\bibitem{b2} Williams CYK, Zack T, Miao BY, et al. Use of a Large Language Model to Assess Clinical Acuity of Adults in the Emergency Department. JAMA Netw Open. 2024;7(5):e248895. doi:10.1001/jamanetworkopen.2024.8895
+\bibitem{b3} Masanneck L, Schmidt L, Seifert A, Kölsche T, Huntemann N, Jansen R, Mehsin M, Bernhard M, Meuth S, Böhm L, Pawlitzki M. Triage Performance Across Large Language Models, ChatGPT, and Untrained Doctors in Emergency Medicine: Comparative Study J Med Internet Res. 2024;26:e53297. doi: 10.2196/53297
+\bibitem{b4} Goh E, Bunning B, Khoong E, Gallo R, Milstein A, Centola D, Chen JH. ChatGPT Influence on Medical Decision-Making, Bias, and Equity: A Randomized Study of Clinicians Evaluating Clinical Vignettes. medRxiv [Preprint]. 2023 Nov 27:2023.11.24.23298844. doi: 10.1101/2023.11.24.23298844. PMID: 38076944; PMCID: PMC10705632.
+\bibitem{b5} Levine DM, Tuwani R, Kompa B, Varma A, Finlayson SG, Mehrotra A, \& Beam A. The diagnostic and triage accuracy of the GPT-3 artificial intelligence model: an observational study. The Lancet Digital Health. 2024;6(8), e555-e561. doi: 10.1016/S2589-7500(24)00097-9
+\end{thebibliography}
+
+\bigskip
+\bigskip
+\bigskip
+
+I have translated parts of this text from German into English with the help of DeepL (https://www.deepl.com).
+
+Note on the number of pages: I have interpreted the length of the Motivation and Approach sections as 1.5 pages each, i.e. I have adhered to the maximum limit of three pages.

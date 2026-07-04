@@ -1,0 +1,7 @@
+You have implemented a solid BFS framework with efficient input handling and a clear structure for exploring the grid, which is a great foundation for solving this problem.
+
+However, there is a logic error in your movement simulation loop around lines 53 to 54. Currently, your code only checks if the final stopping position has been visited before adding it to the queue. This approach fails to account for the intermediate ice squares the player passes through while sliding toward a rock.
+
+The conceptual misunderstanding here is treating the slide as a single jump to a destination rather than a sequence of steps. In this problem, every ice square touched during the slide is reachable and must be recorded as visited. By only marking the endpoint, your algorithm misses valid squares that act as stepping stones for future moves, leading to an undercount of reachable cells.
+
+To fix this, you need to move the logic that marks squares as visited and adds them to the queue inside the while loop that simulates the sliding. Instead of waiting until the player hits a rock, you should mark and enqueue every ice square immediately as the player moves onto it. This ensures that all passed and resting squares are properly tracked for future exploration.

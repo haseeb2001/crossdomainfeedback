@@ -1,0 +1,12 @@
+BUG LOCATION: 48-50
+CODE: 
+```java
+			//裏が出てカウンタを0にする場合
+			dp[i][0] = 0;
+			for (int j=0; j<i; j++) {
+				dp[i][0] = Math.max(dp[i][0], dp[i-1][j]);
+			}
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly initializes `dp[i][0]` to 0, which assumes that resetting the counter yields 0 total money, ignoring the accumulated money from previous steps; it should be initialized to a very small number (or the first valid previous state) to correctly compute the maximum of previous states.
+FIX: Initialize `dp[i][0]` to a sufficiently small negative value (e.g., `-1` or `Long.MIN_VALUE`) before the loop, or initialize it with `dp[i-1][0]` and then take the maximum with other `dp[i-1][j]` values, ensuring the accumulated sum is preserved.

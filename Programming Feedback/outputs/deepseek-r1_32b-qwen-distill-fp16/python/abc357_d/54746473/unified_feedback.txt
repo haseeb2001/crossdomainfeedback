@@ -1,0 +1,9 @@
+Great effort in tackling this problem! However, there's a critical issue in your approach that needs to be addressed.
+
+The main bug lies in how you're calculating `V_N` modulo 998244353. Specifically, the function `Arithmetic_Sequence_Sum` is incorrectly implemented. This function is intended to compute the sum of an arithmetic sequence, but it's being used here to model the concatenation process, which isn't accurate.
+
+The conceptual misunderstanding stems from treating the concatenation as a simple arithmetic series. In reality, each digit in `N` contributes differently based on its position when concatenated. For example, the first occurrence of `N` affects higher place values than subsequent ones. This requires a more nuanced approach, such as using modular exponentiation to handle the repeated shifts and additions.
+
+To fix this, you should model the concatenation process mathematically. Each time you append `N`, it's equivalent to multiplying the current value by \(10^k\) (where \(k\) is the number of digits in `N`) and then adding `N`. This can be efficiently computed using modular exponentiation to handle large powers, ensuring that intermediate results remain manageable even for very large values of `N`.
+
+By addressing this issue, you'll correctly compute the remainder of `V_N` modulo 998244353 without running into overflow or incorrect summation issues.

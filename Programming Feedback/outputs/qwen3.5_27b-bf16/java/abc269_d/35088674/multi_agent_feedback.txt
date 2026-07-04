@@ -1,0 +1,7 @@
+You did an excellent job setting up the coordinate system and correctly identifying the six adjacent neighbors for the hexagonal grid, which is the most complex part of this problem.
+
+However, there is a logic error in your DFS function at lines 52-53 that prevents the algorithm from working correctly. The condition `if(!occ[x][y] || !vis[x][y])` causes the function to return immediately if a cell has not been visited yet. This is the opposite of what you need, as it stops the traversal before it can even mark the current cell as visited or explore its neighbors.
+
+The conceptual misunderstanding here is regarding the base cases for recursion. You want to stop only if the cell is not black or if it has already been processed. By checking `!vis[x][y]`, you are effectively telling the program to ignore every unvisited black cell, which means your connected components will never be fully explored.
+
+To fix this, simply change the condition to `if (!occ[x][y] || vis[x][y])`. This ensures the function returns early only for invalid or already visited cells, allowing unvisited black cells to proceed to the marking step and continue the search. With this small adjustment, your solution should correctly count all connected components.

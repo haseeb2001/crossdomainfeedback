@@ -1,0 +1,7 @@
+Great effort on tackling this combinatorial problem with a dynamic programming approach! Your logic for precomputing counts and reconstructing the number is fundamentally sound, but there is a critical off-by-one error at the very beginning of your program.
+
+The bug occurs when you read the input value K. You immediately increment it by one with the line `scanner.nextInt() + 1`. This is incorrect because the problem asks for the K-th smallest number using 1-based indexing, which matches how your cumulative sum logic operates. By adding one, you are effectively searching for the (K+1)-th number instead of the K-th, causing your output to be consistently too large for every test case.
+
+This mistake likely stems from a confusion between 0-based and 1-based indexing conventions. In many programming contexts, we adjust indices by one, but here your cumulative counting loop naturally aligns with the 1-based rank provided in the input. The condition `cumulativeNumberOf321LikeNumber >= K` works perfectly for the original K, so the manual adjustment breaks the alignment between your target rank and your search logic.
+
+To fix this, simply remove the `+ 1` operation when reading the integer K. Ensure that the variable K holds exactly the value provided in the input without any modification. This small change will align your search target with your cumulative count logic, allowing your reconstruction algorithm to correctly identify the digits for the intended rank.

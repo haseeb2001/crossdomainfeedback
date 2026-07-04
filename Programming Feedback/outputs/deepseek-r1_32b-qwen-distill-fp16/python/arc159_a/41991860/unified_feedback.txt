@@ -1,0 +1,9 @@
+Great effort! However, there's a critical issue in your approach. The problem involves handling a very large K (up to 1e9), but your current solution only computes distances within a single N x N block of the matrix X, ignoring the structure across multiple blocks.
+
+The main error is that you're treating each query as if it operates within a single N x N block by using `s % n` and `t % n`. This approach fails to account for the fact that vertices are arranged in K rows and K columns of N x N blocks. For example, moving from one block to another requires considering how many steps you can take horizontally or vertically across these blocks.
+
+To fix this, you need to model the problem as a graph where each vertex is represented by its position within an N x N block and its coordinates in the larger K x K grid of blocks. This way, you can compute the shortest path by considering both intra-block and inter-block movements.
+
+The key insight is that the distance between two vertices depends on their positions relative to each other across the K x K grid. You should precompute the distances within a single block and then use these to determine how many steps are needed to move between blocks, considering the constraints of the graph's structure.
+
+By addressing this, you'll be able to handle the large K efficiently without explicitly constructing the entire matrix X.

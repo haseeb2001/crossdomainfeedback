@@ -1,0 +1,44 @@
+{
+  "criteria_scores": {
+    "MO1": 1,
+    "MO2": 1,
+    "MO3": 1,
+    "MO4": 1,
+    "MO5": 1,
+    "MO6": 0,
+    "MO7": 0,
+    "AP1": 0,
+    "AP2": 0,
+    "AP3": 1,
+    "AP4": 0,
+    "AP5": 0,
+    "AP6": 0,
+    "AP7": 0,
+    "BI1": 0,
+    "BI2": 0,
+    "AP8": 1,
+    "MD1": 0,
+    "MD2": 1,
+    "MD3": 0,
+    "MD4": 1,
+    "MD5": 0,
+    "MD6": 0,
+    "MD7": 0,
+    "LA1": 1,
+    "LA2": 1
+  },
+  "dimension_scores": {
+    "Problem_RQ": 5,
+    "Literature_Theory": 1,
+    "Methodology": 3,
+    "Writing_Quality": 2,
+    "Total": 11
+  },
+  "max_scores": {
+    "Problem_RQ": 9,
+    "Literature_Theory": 12,
+    "Methodology": 8,
+    "Writing_Quality": 4,
+    "Total": 33
+  }
+}

@@ -1,0 +1,12 @@
+Your approach to solving the problem is commendable. You correctly identified that each cross must be checked for its size and ensured that all required cells are '#'. However, there's a critical issue with how you're handling grid indices.
+
+The main bug lies in your `check` function where you incorrectly use 0-based indexing for the grid. The problem statement specifies that the grid is 1-based, meaning rows and columns start at 1, not 0. This mismatch causes incorrect boundary checks and cell accesses, leading to wrong results or potential index errors.
+
+The conceptual misunderstanding here is about how grid indices are handled in programming versus the problem's description. In Python, lists are 0-indexed, but the problem uses 1-based indexing for rows and columns. You need to adjust your code to treat the grid as 1-based internally while working with 0-based list indices.
+
+To fix this:
+- Convert all grid indices to 1-based by adjusting the initial loop variables.
+- Modify the `check` function to use 1-based indices for boundary checks and cell accesses.
+- Adjust how you iterate over the grid, using ranges from 1 to H (inclusive) for rows and 1 to W (inclusive) for columns.
+
+With these changes, your code should correctly handle the grid as per the problem's requirements. Keep up the good work, and remember to carefully align your code with the problem's indexing conventions!

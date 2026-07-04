@@ -1,0 +1,36 @@
+The primary bug in the student's code is related to how the rotation count `cnt` is handled. Specifically, when processing type 1 queries, the code increments `cnt` by `x`, but it should instead add `x` and then take modulo `n`. Additionally, for type 2 queries, the calculation of the index is incorrect because it doesn't properly account for the rotation direction.
+
+**BUG LOCATION: Lines where `cnt` is updated and where the character is printed**
+
+**CODE:**
+```python
+if t == 1:
+    cnt += 1
+    cnt = cnt % n
+```
+and
+```python
+print(s[(n - cnt + (x-1))%n])
+```
+
+**ERROR TYPE: Logic Error**
+
+**ROOT CAUSE:** The rotation count `cnt` is not correctly updated by adding the full value of `x`, and the index calculation for accessing characters does not properly reflect the direction of rotation.
+
+**FIX:** Update `cnt` by adding `x` instead of 1, and adjust the index calculation to `(x - 1 + cnt) % n`.
+
+Here's the corrected code:
+
+```python
+n,q = map(int,input().split())
+s = str(input())
+cnt = 0
+
+for i in range(q):
+    t,x = map(int,input().split())
+    if t == 1:
+        cnt += x
+        cnt %= n
+    if t == 2:
+        print(s[(x - 1 + cnt) % n])
+```

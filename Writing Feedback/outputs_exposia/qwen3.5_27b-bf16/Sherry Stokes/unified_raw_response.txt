@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 0
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 0 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 0 | MD6: 0 | MD7: 0
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal effectively highlights the critical issue of teacher shortages in Germany and establishes a strong motivation for exploring AI solutions. The connection between the problem and the potential of Large Language Models is clear, and the inclusion of a multidisciplinary theoretical framework involving cognitive science adds necessary depth. The writing is generally clear, and the schedule demonstrates a logical progression of tasks for a Bachelor's thesis.
+
+However, the research questions are currently too broad and vague for a manageable thesis. Asking about "implications for the role of teachers, experience of students, learning atmosphere, and pedagogical outcomes" simultaneously is unrealistic for a single student project. You must narrow the scope to one specific, measurable aspect, such as the impact of AI on teacher workload or student engagement in a specific subject. Additionally, the methodology lacks critical details regarding feasibility. Accessing a high school class that has used AI for 2-3 years is a significant logistical hurdle that is not addressed; you need a concrete plan for recruitment or a backup data source.
+
+To improve, explicitly formulate a single, precise research question and define the specific metrics you will use to measure success. You must also address potential ethical challenges, such as data privacy with minors, and outline how you will handle the difficulty of finding a suitable case study. Finally, ensure your literature review critically differentiates your work from existing studies like SimClass rather than just summarizing them. With these refinements, your proposal will be much stronger and academically rigorous.

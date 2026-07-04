@@ -1,0 +1,5 @@
+BUG LOCATION: 23
+CODE: int ans[]=new int[n];
+ERROR TYPE: Logic Error
+ROOT CAUSE: The `ans` array is declared as `int`, but the total noodles a person can receive can exceed the maximum value of a 32-bit signed integer (2×10^9) given the constraints (M up to 2×10^5 and W_i up to 10^9), causing integer overflow.
+FIX: Change the declaration of the `ans` array from `int[]` to `long[]` to accommodate the large sum of noodles.

@@ -1,0 +1,102 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{And the Word became Flesh}
+\subtitle{The Holographic AI Assistant}
+\author{Kevin Gallegos}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2647416}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+\begin{quote}
+\textit{"AI agents will become our digital assistants, helping us navigate the complexities of the modern world. They will make our lives easier and more efficient."} — Jeff Bezos, Founder of Amazon.
+\end{quote}
+
+Digital assistants today lack the physical presence humans naturally prefer when seeking support. This limitation reduces their effectiveness in trust-dependent tasks like education, healthcare, and hands-on guidance.
+Efforts to improve AI focus on conversations but neglect the need for physical and visual engagement, leaving these tools feeling detached and underutilized in their potential to transform everyday life.\\
+Now, imagine this assistant not as a voice or a screen but as something that feels physically present, guiding your actions and interacting naturally. This shift could redefine how AI fits into our daily lives.
+Holographic AI assistants could revolutionize the domain of AI assistance by enhancing user interaction through a sense of physical presence, addressing current limitations and transforming how we engage with digital assistants.\\
+This research investigates how integrating these assistants into augmented reality (AR) systems can significantly improve user trust, engagement, and task efficiency across various fields, including education and healthcare.\\
+
+How can holographic AI assistants, integrated into augmented reality (AR), enhance user interaction and address the limitations of current digital assistants?\\
+
+\begin{itemize}
+    \item \textbf{Sub-RQ 1.1:} What technological requirements are necessary to integrate holographic AI assistants into AR systems?
+    \item \textbf{Sub-RQ 1.2:} How do users perceive the physical presence of holographic AI assistants compared to traditional digital assistants (e.g., voice or screen-based)?
+    \item \textbf{Sub-RQ 1.3:} In what ways do holographic AI assistants improve task performance and efficiency in applications such as education or healthcare?
+\end{itemize}
+
+\chapter{Approach}
+
+The demand for engaging digital assistants is rising in education, healthcare, and other fields. While traditional AI assistants like Siri and Alexa handle basic tasks, they lack the emotional engagement and trust required in complex interactions. Augmented reality (AR) has demonstrated its potential for creating immersive user experiences \cite{surveyAR}, and holographic technologies are being developed for realistic 3D projections.
+Despite these advances, the integration of AR, holography, and AI to create assistants with a physical presence remains under-explored. Current voice and visual cues fail to establish trust or emotional connection, limiting their effectiveness in sensitive tasks.\\
+This research will investigate how combining holography, AR, and AI can create a holographic AI assistant with physical presence, revolutionizing user interaction by improving trust and engagement.\\
+
+To better understand how holographic AI assistants can enhance user interaction, it is essential to examine how humans perceive and engage with interactive systems.
+A suitable foundation is provided by Media Equation Theory (Reeves \& Nass, 1996) \cite{mediaEquation}, which posits that people interact with media and technology as if they were real social entities, applying social norms and expectations to digital agents.
+This concept aligns closely with how users engage with AI assistants: users often expect a human-like presence and trustworthiness in their interactions, which current voice-based assistants struggle to fulfill. The addition of a physical-like presence through holographic technology could strengthen these social connections and improve engagement.
+Holographic AI assistants could leverage this theory by offering a more human-like presence, creating richer, more intuitive interactions. This framework helps identify how combining holography, AR, and AI can enhance trust, engagement, and the effectiveness of digital assistants in real-world applications.\\
+
+This study employs a mixed-methods approach to answer the research question and its sub-questions by combining literature research, user studies, and usability evaluations.
+The first step involves a systematic review of existing literature to identify the technological requirements for integrating holographic AI assistants into AR systems (Sub-RQ 1.1). This includes examining hardware, such as AR headsets and holographic projectors, and software frameworks that enable real-time interaction \cite{surveyAR}. The review will provide a foundation for understanding current capabilities and limitations in this field.
+A user study will be conducted to explore how users perceive the physical presence of holographic AI assistants compared to traditional digital assistants (Sub-RQ 1.2). Participants will interact with both holographic and voice-based AI systems in controlled scenarios. The study will measure user engagement, trust, and emotional responses using a combination of Likert-scale \cite{likertscale} surveys and observational data.\\
+
+To assess how holographic AI assistants improve task performance and efficiency, usability evaluations will focus on applications such as education and healthcare (Sub-RQ 1.3). Tasks will be designed to reflect real-world challenges, such as patient communication in healthcare or interactive learning in education. Performance metrics like task completion time and accuracy will be measured, along with qualitative feedback from participants.
+Ethical concerns, such as user data privacy and the psychological impact of interacting with hyper-realistic holograms, will be carefully evaluated. Consent and anonymization protocols will be implemented to ensure participant safety and compliance with ethical standards.
+This combination of literature review, user studies, and usability evaluations ensures a comprehensive investigation into the potential of holographic AI assistants, balancing both technical feasibility and user-centered design principles.
+
+\chapter{Schedule}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week}     & \textbf{Task}                 & \textbf{Description}                                                                                 \\ \hline
+1              & 1                 & Planning                      & Create a detailed work plan and align it with the supervisor.                                       \\ \hline
+              & 2-3               & Literature Research           & Conduct a systematic search for literature on AR, holography, and AI assistants.                   \\ \hline
+              & 4                 & Literature Analysis           & Critically analyze findings to identify AR integration requirements (Sub-RQ 1.1).                  \\ \hline
+2              & 5-6               & Theoretical Framework \& Methodology & Develop the theoretical framework (Media Equation Theory) and document methodology.                 \\ \hline
+              & 7                 & User Study Guide              & Design questions and scenarios for user study (Sub-RQ 1.2, Sub-RQ 1.3).                            \\ \hline
+              & 8                 & Usability Task Design         & Create tasks for real-world applications like education and healthcare for usability evaluation.    \\ \hline
+3              & 9-10              & Participant Recruitment       & Recruit participants for user studies and usability evaluations.                                   \\ \hline
+              & 11                & User Study Execution          & Conduct user studies, collect data on perception and engagement.                                   \\ \hline
+              & 12                & Usability Evaluations         & Execute tasks in education and healthcare scenarios, measure performance and efficiency.           \\ \hline
+4              & 13-14             & Qualitative Data Analysis     & Analyze user feedback and engagement data (Sub-RQ 1.2, Sub-RQ 1.3).                               \\ \hline
+              & 15-16             & Quantitative Data Analysis    & Evaluate performance metrics such as task efficiency and accuracy (Sub-RQ 1.3).                   \\ \hline
+5              & 17                & Results                      & Draft the results chapter, synthesizing qualitative and quantitative findings.                     \\ \hline
+              & 18                & Discussion                   & Interpret results, addressing limitations and ethical considerations.                              \\ \hline
+              & 19                & Methodology \& Theory         & Finalize methodology and theoretical framework chapters.                                           \\ \hline
+              & 20                & Revision                     & Revise all chapters for consistency and clarity.                                                   \\ \hline
+6              & 21                & Editing                      & Refine language, formatting, and citations.                                                        \\ \hline
+              & 22-24             & Buffer                       & Reserve time for unforeseen delays, finalize submission, print, and hand in.                      \\ \hline
+\end{tabular}
+\caption{Project Schedule}
+\label{tab:schedule}
+\end{table}
+
+\chapter*{Note}
+
+The ideas and content presented in this thesis are entirely my own. However, given that this expose is about AI assistants, it only makes sense to use AI for a little assistance in language and sentence formulation! ChatGPT helped refine the text, enhancing clarity and readability. Additionally, I used the link shortener shorturl.at to simplify long URLs, because let’s face it, long links are a bit too much to handle.

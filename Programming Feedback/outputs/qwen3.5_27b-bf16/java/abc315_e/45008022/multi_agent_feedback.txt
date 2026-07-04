@@ -1,0 +1,7 @@
+You have correctly identified the problem as a dependency traversal and implemented a clean recursive DFS to explore the required books, which is a solid foundation for solving this graph problem.
+
+The logic error occurs in your `dfs` method where you add the current book to the answer list only after visiting all its dependencies. This approach generates a reverse topological order, meaning the books you need to read first appear at the end of your list, while the books you read last appear at the beginning.
+
+The conceptual misunderstanding lies in the relationship between the traversal order and the required output sequence. Since you must read a dependency before the book that requires it, the dependency must appear earlier in your final output. Your current code effectively builds the list from the "end" of the reading chain backward to the "start," which is the opposite of the chronological order needed to actually read the books.
+
+To fix this, you should reverse the `ans` list before printing it, or alternatively, change the logic to add the current node to the list before recursively visiting its dependencies if you adjust the traversal strategy. Reversing the list is the simplest correction here, ensuring that the books with no dependencies appear first in your output, followed by the books that depend on them, culminating in book 1's immediate prerequisites.

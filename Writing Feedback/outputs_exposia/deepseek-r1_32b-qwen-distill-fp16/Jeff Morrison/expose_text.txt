@@ -1,0 +1,247 @@
+%!!!!!!
+    %Anonymization for the EiWA course needs to be true for submission!
+    %!!!!!!
+    \newif\ifanonymize
+    \anonymizetrue % Change to \anonymizefalse to show private information
+    %!!!!!!
+    %!!!!!!
+    %!!!!!!
+
+    % You need to update this data even if the anonymization switch is on for EiWA submission!
+
+    \title{Predicting Interval Cancer Through Artificial Intelligence}
+    \subtitle{Generalizing From Mammography to Breast Tomosynthesis}
+    % TODO
+    \author{Jeff Morrison}
+    % \birthplace{}% Usually only required for PhD theses
+    \supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+    \responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+    % TODO
+    \matriculationno{2474029}                       %Matrikelnummer
+    \reviewer{ } %not used
+
+    % The following elements will be placed on the title page.
+    % \department is a required date. See full tudapub documentation for details.
+    \department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+    \institute{Ubiquitous Knowledge Processing Lab}
+    \group{}
+
+    \submissiondate{\today}
+    \examdate{\today}
+
+    %\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+    
+
+    \chapter{Motivation} \label{motivation}
+
+    % What makes your work interesting? The why!
+
+    % \textbf{Hook} - Catch the reader's interest by setting an entry point, for example:
+    % \begin{itemize}
+    %     \item \textit{Concrete} - Quote, Example, or Event from a broader discussion, debate, problems, or concerns (e.g., societal, academic, political)
+    %     \item \textit{Helpful} - Information or tips that provide value or assistance to the audience, making them want to learn more.
+    %     \item \textit{Convincing} - A statement or fact that persuades the audience by presenting a compelling argument or evidence.
+    %     \item \textit{Shocking} - Revealing an unexpected result or discovery in research that challenges existing beliefs.
+    %     \item \textit{Personal} - Providing a personal narrative about a scientist's journey or a real-world application of their work.
+    %     \item \textit{Understandable} - Connecting complex scientific concepts to everyday experiences or common knowledge.
+    % \end{itemize}
+
+    Recent advancements in artificial intelligence (AI) enabled numerous technologies for breast cancer prediction, detection, and treatment, improving patient outcomes such as mortality rate, while reducing costs~\cite{schopf_artificial_2024,hill_cost-effectiveness_2024,mckinney_international_2020,nassif_breast_2022,duggan_national_2021}.
+
+    % \textbf{Anker} - Stage the problem and prepare ground for approach within \underline{limited space}:
+    % \begin{itemize}
+    %     \item In what \textit{discipline}, \textit{field} or \textit{domain} is the problem situated?
+    %     \item How was it \textit{dealt with} the problem \textit{so far}?
+    %     \item Which \textit{relevance} has the problem in current academic research or discussion?
+    %     \item What \textit{deficits} and \textit{points of criticism} can be found in existing literature?
+    % \end{itemize}
+
+    Breast cancer is one of the most common forms of cancer affecting adult women,
+    leading to many countries offering annual or biennial screening programs for early detection since detection in the early stages of cancer leads to far better patient outcomes, especially a lower mortality rate; another positive effect is a decrease cost due to faster treatments~\cite{blumen_comparison_2016}.
+    In many countries, such as all European countries, a double reading by two independent radiologists is the standard procedure for assessing screening results.
+    Interval cancer (IC) is diagnosed between regular screenings~\cite{noauthor_definition_2011}.
+    \citeauthor{kirsh_tumor_2011} found that IC presents a far higher risk of death to patients, concluding that better screening methods are necessary~\cite{kirsh_tumor_2011}.
+    Therefore, not only detection but also prediction of IC is an important issue.
+
+    % \textbf{Teaser} - Identify the gap and position your research
+
+    Regarding breast cancer screening using digital mammography (DM), standalone AI systems outperform radiologists by detecting more cases of IC at lower specificity and higher sensitivity~\cite{yoon_standalone_2023}.
+    Digital breast tomosynthesis (DBT) is an alternative breast scanning technology offering more accurate diagnoses~\cite{kleinknecht_pros_2020}.
+    Currently, standalone AI systems for DBT scans perform worse than radiologists for various reasons, e.g., increased complexity of image processing.
+    However, when assisting a radiologist in their diagnosis, their combined detection performance is better than traditional double readings performed by two radiologists~\cite{diaz_artificial_2024}.
+
+    \citeauthor{lang_can_2021} show that a standalone AI system is superior to two radiologists at predicting IC cases in images produced by digital mammography~\cite{lang_can_2021}.
+    Currently, no studies attempt to predict IC using DBT AI systems, leading to a relevant gap in research.
+
+    % \textbf{Research Questions} - What should be found out (concrete, precise, limited)?
+    % \begin{itemize}
+    %     \item Break down main question into sub questions (Each sub RQ must contribute to main RQ!)
+    %     \item Pay attention to the terminology (if not defined in literature → provide definition)
+    %     \item Set clear boundaries (What is absolute necessary for the study?)
+    % \end{itemize}
+
+    Therefore, we formulate the following research questions:
+
+    \begin{displayquote}
+        (\textbf{RQ 1}) How can AI systems assist radiologists in detecting IC in DBT screenings?
+    \end{displayquote}
+
+    \begin{displayquote}
+        (\textbf{Sub-RQ 1.1}) How does an AI-supported radiologist perform compared to double reading?
+    \end{displayquote}
+
+    \chapter{Approach} \label{approach}
+
+    % How do you want to tackle the problem?
+
+    % \textbf{SOTA} - State of the art in existing relevant work
+
+    % \textit{Position your RQs against existing research and clearly outline your contribution to existing work}
+
+    % \begin{itemize}
+    %     \item Refer to existing work in the thematically closer research area
+    %     \item Point out research deficits and points of criticism
+    %     \item Combine (potentially unrelated) different traditions of addressing the issue and relevance
+    % \end{itemize}
+
+    % \textbf{Theoretical Framework} - Theories and concepts you will use
+
+    % \textit{Theoretical framework connect your work and your thinking to existing knowledge}
+
+    % \begin{itemize}
+    %     \item Introduce a theory that you use (if it is a new theory, do it more properly)
+    %     \item Explain concepts and definitions from that theory relevant to your topic
+    %     \item Describe the need for certain approaches or concepts, contribution to understanding the RQs
+    % \end{itemize}
+
+    % \underline{Note:} Theories do not need to follow SOTA but should be related to it
+
+    % \textbf{Methodology} - How will you answer the RQ(s)?
+
+    % Select the method you will use:
+    % \begin{itemize}
+    %     \item Quantitative Methods (e.g., Surveys, Experiments, ...)
+    %     \item Qualitative Methods (e.g., Interviews, Case studies, ...)
+    %     \item Source Research (i.e., identifying, analyzing, and evaluating existing literature or data
+    %     \item Mixed Methods (i.e., combination of different methods)
+    %     \item ...
+    % \end{itemize}
+
+    % And describe usage in more detail:
+    % \begin{itemize}
+    %     \item Target population (Define the group or subjects you intend to study or collect data from)
+    %     \item Data source (Availability of appropriate materials and data, e.g., pre-existing empirical studies, interviews, or primary documents)
+    %     \item Declarations of intent and agreements (e.g., with archives, laboratories, cooperation partners)
+    %     \item Address potential difficulties (issues that could arise) (e.g., ethical concerns, data access issues, unforeseen technical difficulties)
+    %     \item Possibilities/Limitations of certain methods (e.g., analytic and pragmatic limitations)
+    %     \item Explain the relevance and further thematic delimitation
+    %     \item Explain how they allow you to access certain dimensions of key concepts/issues
+    %     \item Describe connections to similar/different approaches
+    %     \item Explain relationships among the different variables you identify in the problem
+    %     \item Details on the practical realization of the method (e.g., input/output documents, software used, number of people you are planning to include, i.e., not only target population but also helpers)
+    %     \item Clarify the epistemic goals of the research (i.e., what knowledge or understanding the study aims to produce)
+    %     \item If you are building on previous work, present the current state of preparation and highlight the most important results so far.
+    % \end{itemize}
+
+    % Literature example: \cite{balzertetall2011}
+
+    DM is a two-dimensional breast screening technique that is widely used for detecting breast cancer.
+    DBT is a three-dimensional technique, allowing for a more detailed view of the breast tissue, leading to more accurate diagnoses~\cite{kleinknecht_pros_2020}.
+    \citeauthor{yoon_standalone_2023} conclude in their literature review that standalone AI systems perform at least as well as radiologists at detecting breast cancer in DM scans~\cite{yoon_standalone_2023}.
+    They emphasize the need for studies on standalone AI for DBT. However, contemporary studies point towards promising results:
+    Equipping a radiologist with an AI system improves multiple measurements, e.g., sensitivity and recall, directly translating to more accurate diagnoses~\cite{pinto_impact_2021,van_winkel_impact_2021,conant_improving_2019}.
+    Furthermore, the system decreases reading times and recall, reducing the radiologist's workload~\cite{conant_improving_2019,raya-povedano_ai-based_2021,shoshan_artificial_2022}.
+    DBT AI systems perform inferiorly compared to the double review procedure on their own~\cite{resch_ai-enhanced_2024}, which is caused by multiple reasons, mainly the lower amount of training data, the higher difficulty of analysis through both the three-dimensional nature of the screening technology and vendor differences between DBT scanning systems~\cite{raya-povedano_ai_2024}.
+    \citeauthor{lang_can_2021} conducted a reader study that found a significant correlation between an AI system's rating and classification by two radiologists working in consensus when reviewing mammograms that preceded a case of interval cancer~\cite{lang_can_2021}.
+    We aim to answer whether this holds when generalized to a system classifying DBT scans.
+
+    For this purpose, we will conduct a quantitative reader study comparing the classification of two independent radiologists against one radiologist with the assistance of an AI system.
+    The AI system we intend to test is the commercial \textit{iCAD ProFound solution} with the latest version when conducting the study.
+    The \textit{Mammographie-Screening-Zentrum Gießen}, a German breast cancer screening facility, agreed to provide the data set  to evaluate both groups (a single radiologist with an AI system and two radiologists), enabling us to conduct this research in the first place since collecting a sufficient amount of data is impossible with our given time and budget constraints.
+    The study population consists of women diagnosed with interval cancer.
+    For our retrospective analysis, the preceding and diagnostic screenings are required.
+    In order to mimic the double reading process, both radiologists then classify the entries in the new set.
+    However, contrary to the double reading guidelines, the radiologists are expected to reach a consensus together should the individual classifications differ.
+    A clinical setting would require a decision by a third radiologist; we simplify this due to budget and time constraints.
+    The AI-assisted radiologist performs the same classification task while utilizing the findings of the AI system to support their classification.
+    Both parties have access to a patient's clinical history if it is relevant and available, as would be the case in a clinical setting.
+    The classification classes are the relevant types of IC:
+    True negative, where the cancer was not present at the screening;
+    false negative, where a cancer was present but not detected;
+    showing minimal signs, where the cancer was missed due to an ambiguous preceding mammogram~\cite{messinger_review_2019}.
+    The fourth type, occluded, is present when the cancer is not visible on the preceding screening.
+    Classification of this type is impossible in a retrospective screening study, so we omit it.
+
+    We then perform a statistical analysis on the resulting classification of both groups to compare performance.
+    For this analysis, we intend to interpret the findings of the double reading as the reference interpretation and perform appropriate statistical analysis on the calculated AUCs.
+    We will opt for a concrete analysis method once we studied the dataset's tropes.
+
+    % TODO: further problems
+
+    The patients in the data set are anonymized, and personal data is handled in compliance with the GDPR.
+    For this reason, we expect clearance from the ethics committee without major issues as multiple comparable studies have already been conducted and, therefore, approved.
+
+    \chapter{Schedule} \label{schedule}
+
+    %     (Graphic) tabular schedule from start to completion in chronological order
+
+    % Tips:
+    % \begin{itemize}
+    %     \item Sit down → think what needs to be done
+    %     \item Be realistic and build checkpoints
+    %     \item Go into details (don’t pick headlines “literature review”)
+    %     \item Plan for unexpected events → buffer (sickness, vacation)
+    %     \item Weekly schedule for small projects, monthly for larger ones (several small work steps within these units)
+    %     \item Consult someone experienced
+    % \end{itemize}
+
+    % Example:
+
+    \begin{figure}[h]
+        \centering
+        \renewcommand\cellalign{l}
+        \resizebox{\textwidth}{!}{
+            \begin{tabular}{|c|c|c|l|}
+                \hline
+                \textbf{Month} & \textbf{Week} & \textbf{Task}                     & \textbf{Description}                                                                                                               \\
+                \hline
+                1              & 1             & Planning                          & \makecell{Creating a detailed work plan \\ Establishing contacts necessary for resource acquisitions/reservations}                 \\
+                1              & 2             & Dataset preparation               & Obtain DBT data set from screening centre, Parsing the data set                                                                    \\
+                1              & 3             & Dataset cleansing                 & Structuring and cleansing the data set to only include relevant population                                                         \\
+                1              & 4             & Radiologist recruitment           & Selecting and acquiring radiologists suited for the study                                                                          \\
+                \hline
+                2              & 5-6           & Literature review and evaluation  & Expanding bibliography, checking whether existing literature is up to date                                                         \\
+                2              & 7             & Statistical methods               & Developing the statistical methodology, further literature research on this topic                                                  \\
+                2              & 8             & Radiologist and AI classification & Obtaining data of the radiologist supported by AI                                                                                  \\
+                \hline
+                3              & 9             & AI data preparation               & \makecell{Preparing the data collected from the AI-assisted classification \\ Checking for errors during collection/processing}    \\
+                3              & 10            & Interview development             & Draft instructions for the radiologists, Prepare data                                                                              \\
+                3              & 11-12         & Radiologist data collection       & Obtain double reading classification                                                                                               \\
+                \hline
+                4              & 13            & Radiologist data preparation      & \makecell{Preparing the data collected from the double reading classification \\ Checking for errors during collection/processing} \\
+                4              & 14            & AI data analysis                  & Detailed analysis of AI-assisted classification set                                                                                \\
+                4              & 15            & Radiologist data analysis         & Detailed analysis of the double reading radiologist classification set                                                             \\
+                4              & 16            & Combined data analysis            & Analysis of the data resulting from the comparison between the selected data sets                                                  \\
+                \hline
+                5              & 17            & Begin writing                     & Writing introduction and results chapter                                                                                           \\
+                5              & 18            & Write discussion                  & Writing a scientific interpretation of the results                                                                                 \\
+                5              & 19            & Write methodology                 & Writing methodology chapter, reflect on experiment procedure                                                                       \\
+                5              & 20            & Revision                          & Proofreading, editing and reviewing entire document                                                                                \\
+                \hline
+                6              & 21            & Final revision                    & Final proofreading, stylistic and formal adjustments                                                                               \\
+                6              & 22            & Submission                        & Final submission, deletion of all data since it is no longer needed, Buffer time                                                   \\
+                6              & 23-24         & Buffer time                       & Buffer time in case of unexpected delays such as issues or sickness                                                                \\
+                \hline
+            \end{tabular}
+        }
+        \caption{Schedule draft}
+    \end{figure}
+
+    Research is expected to be finished after the fourth month.
+    The writing is expected to take a month, leaving enough time for finishing touches and to account for disruptions to the original schedule.
+
+    \subsubsection*{Use of AI in this work}
+
+    This work has been fully handwritten by the author of this text.
+    Grammarly was used for spelling and punctuation checks, none of its explicit AI features have been used.

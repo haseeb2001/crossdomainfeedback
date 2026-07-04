@@ -1,0 +1,98 @@
+# abc303_d
+Source: https://atcoder.jp/contests/abc303/tasks/abc303_d
+
+
+## Problem Statement
+
+Your computer has a keyboard with three keys: 'a' key, Shift key, and Caps Lock key. The Caps Lock key has a light on it. Initially, the light on the Caps Lock key is off, and the screen shows an empty string.
+
+You can do the following three actions any number of times in any order:
+
+  - Spend X milliseconds to press only the 'a' key.  If the light on the Caps Lock key is off,ais appended to the string on the screen; if it is on,Ais.
+  - Spend Y milliseconds to press the 'a' key and Shift key simultaneously.  If the light on the Caps Lock key is off,Ais appended to the string on the screen; if it is on,ais.
+  - Spend Z milliseconds to press the Caps Lock key.  If the light on the Caps Lock key is off, it turns on; if it is on, it turns off.
+
+Given a string S consisting of A and a , determine at least how many milliseconds you need to spend to make the string shown on the screen equal to S.
+
+
+## Constraints
+
+  - 1 ≤ X,Y,Z ≤ 10^9
+  - X, Y, and Z are integers.
+  - 1 ≤ |S| ≤ 3 × 10^5
+  - S is a string consisting ofAanda.
+
+
+## Input
+
+The input is given from Standard Input in the following format:
+
+```
+X Y Z
+S
+
+```
+
+
+## Output
+
+Print the answer.
+
+
+## Sample Input 1
+
+```
+1 3 3
+AAaA
+
+```
+
+
+## Sample Output 1
+
+```
+9
+
+```
+
+The following sequence of actions makes the string on the screen equal to AAaA in 9 milliseconds, which is the shortest possible.
+
+  - Spend Z(=3) milliseconds to press the CapsLock key.  The light on the Caps Lock key turns on.
+  - Spend X(=1) milliseconds to press the 'a' key.Ais appended to the string on the screen.
+  - Spend X(=1) milliseconds to press the 'a' key.Ais appended to the string on the screen.
+  - Spend Y(=3) milliseconds to press the Shift key and 'a' key simultaneously.ais appended to the string on the screen.
+  - Spend X(=1) milliseconds to press the 'a' key.Ais appended to the string on the screen.
+
+
+## Sample Input 2
+
+```
+1 1 100
+aAaAaA
+
+```
+
+
+## Sample Output 2
+
+```
+6
+
+```
+
+
+## Sample Input 3
+
+```
+1 2 4
+aaAaAaaAAAAaAaaAaAAaaaAAAAA
+
+```
+
+
+## Sample Output 3
+
+```
+40
+
+```

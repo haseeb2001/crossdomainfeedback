@@ -1,0 +1,18 @@
+The student's code has a logic error in how it tracks visited cells. It uses a set to store coordinates, but the problem requires checking if the values on the path are distinct. The current implementation incorrectly checks for duplicate coordinates instead of duplicate values.
+
+BUG LOCATION: Lines 16-20
+CODE:
+```python
+visited = set([field[0][0]])
+now_x, now_y = 0, 0
+
+for x, y in perm:
+    now_x += x; now_y += y
+    if field[now_y][now_x] in visited:
+        is_ok = False
+        break
+    visited.add((now_x, now_y))
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly tracks coordinates instead of the values on the grid cells.
+FIX: Change `visited` to store the values from `field` and check for duplicates in these values.

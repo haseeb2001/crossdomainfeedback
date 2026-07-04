@@ -1,0 +1,146 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{A Step Towards Accessible Healthcare: Leveraging Large Language Models to Generate Treatment Plans for Common Muscle Injuries}
+\subtitle{Fine-tuning and Evaluating the LLaMA-3.1 Model to Bridge the Gap in Medical Accessibility}
+\author{Diana Dyer}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2544894}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+\emph{When did you last see a doctor? Do I really have to seek medical advice for this injury?} The answer to these questions may differ based on numerous factors 
+(e.g. locality, income, sex, just to name a few). However, in a study conducted on US citizens from 2015, the three most common reasons for not going to see a doctor were 
+the following: Cost is too high, not enough time/too busy, lack of health insurance (all under the ``traditional barriers to medical care category''). 
+This also coincides with the ``low perceived need to seek medical care'' category, as issues being seen as not worth the money or time investment
+would, in turn, not receive any medical attention \cite{taber_why_2015}. Nevertheless, this implies that there are numerous medical issues, although maybe perceived 
+as not that important, which are not being cared for properly,
+leading to overall worse quality of health. Using a large language model (LLM), which is fine-tuned to help with common, easy to diagnose medical 
+problems and capable of outputting \emph{reliable} information and treatment plans could be an easy, fast, and essentially \emph{good} way to get medical attention, if that 
+would be otherwise hindered by the aforementioned factors. Improving general health, one small step at a time. Wanting to make huge strides by attempting to create 
+the be-all and end-all LLM for medical care, like Google's Med-PalM 2 \cite{noauthor_med-palm_nodate}, is a noble goal, but tackling small and actionable problems for 
+immediate (or at least quick) improvement tends to be often overlooked. There also seems to be a focus on helping medical professionals with their jobs 
+\cite{noauthor_fine-tuning_nodate}, whereas this work focuses more on trying to improve the way patients approach their own medical care directly. 
+
+\section{Research Questions}
+For the purpose of this work, the focus is set on fine-tuning Meta's LLaMA-3.1, so that it may generate an accurate and reliable treatment plan for, specifically, a muscle 
+injury described by the prompt. The focus will further be set on injuries sustained while playing football/soccer. So the research questions are as follows:
+
+\textbf{RQ1: How effective is a fine-tuned version of LLaMA-3.1 in generating treatment plans for the most common muscle injuries sustained in football/soccer compared to 
+medical guidelines addressing those same injury types?}
+\begin{enumerate}
+    \item[1.1] How well does the fine-tuned LLaMA-3.1 perform in generating treatment plans for muscle injuries commonly sustained in football/soccer 
+    when evaluated against medical guidelines?
+    \item[1.2] What is the minimum viable dataset needed to fine-tune LLaMA-3.1 for generating treatment plans for muscle injuries commonly sustained in football/soccer?
+    \item[1.3] Are the resulting treatment recommendations understandable and actionable for a general audience?
+\end{enumerate}
+
+\chapter{Approach}
+
+% How do you want to tackle the problem?
+% 
+% \textbf{SOTA} - State of the art in existing relevant work
+% 
+% 
+% 
+% \textit{Position your RQs against existing research and clearly outline your contribution to existing work}
+% 
+% \begin{itemize}
+%     \item Refer to existing work in the thematically closer research area
+%     \item Point out research deficits and points of criticism
+%     \item Combine (potentially unrelated) different traditions of addressing the issue and relevance
+% \end{itemize}
+% 
+% \textbf{Theoretical Framework} - Theories and concepts you will use
+% 
+% \textit{Theoretical framework connect your work and your thinking 
+% to existing knowledge}
+% 
+% \begin{itemize}
+%     \item Introduce a theory that you use (if it is a new theory, do it more properly)
+%     \item Explain concepts and definitions from that theory relevant to your topic
+%     \item Describe the need for certain approaches or concepts, contribution to understanding the RQs
+% \end{itemize}
+% 
+% \underline{Note:} Theories do not need to follow SOTA but should be related to it
+
+As already alluded to earlier, the large language model used in this work will be Meta's LLaMA-3.1, because it is, as of writing, their latest model, which is
+freely available and also suited for manual fine-tuning \cite{noauthor_llama_nodate}. Furthermore, other research has already seen success in fine-tuning the older LLaMA-2 for 
+the purpose of answering medical questions \cite{noauthor_fine-tuning_nodate}. In contrast to those findings, this work will focus on the patient interacting with the model, 
+instead of a doctor. This requires that the answers given by the model need to be understandable and actionable by a general audience. The limitation to injuries sustained in 
+football/soccer 
+is chosen simply because football/soccer is one of the largest sports in the world, the most common injuries which come with that are muscle injuries, and therefore it 
+should be easy to find enough usable data to, on one hand, compare the output of the LLM with, and on the other hand, to fine-tune the model in the first place. The model will 
+be fine-tuned incrementally to get a grasp on how much data is really required for injuries of the examined type, so that this can be referenced in future expansion of the 
+model and research. This has the overarching goal of actually having a practically usable model at some point in the future. If the model's answers meet the medical 
+guidelines in quality, a survey will be conducted to evaluate the understandability and actionability for a general audience. In this survey, it is imperative that the 
+academic background and prior medical knowledge of the participants be established, so that a skew in the results may be interpreted and analysed correctly. The 
+significance of this is such, that understandability and actionability are highly subjective and dependent on general textual understanding and prior medical knowledge. 
+Age, country of origin and language proficiency in English fall under the same category, as these variables may influence the results, so it is best to isolate them.
+The tool used for the survey will be LimeSurvey \cite{noauthor_umfrage-tool_nodate}, kindly provided by TU Darmstadt.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|l|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination\\ 
+1 & 2 & Literature Review & Searching for relevant literature, initial analysis\\ 
+1 & 3 & Collecting Data & Searching for relevant data sets and studies\\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature\\ 
+\hline
+2 & 5-8 & Fine-tuning and Evaluation of the model & Incrementally fine-tune and evaluate the model,\\
+& & & continuously compare outputs to medical\\
+& & & guidelines, until the results are satisfactory\\ 
+\hline
+3 & 9 & Creation of the survey & Creating questions for the survey on the\\
+& & & understandability and actionability\\
+& & & of the model's outputs\\ 
+3 & 10-12 & Conducting the Survey & Conducting the survey on as many participants\\
+& & & as possible in the available time frame\\
+\hline
+4 & 13 & Data Preparation & Preparing and pre-analysing the collected answers\\ 
+4 & 14-15 & Data Analysis & Detailed analysis of collected answers, \\ 
+4 & 16 & Processing and Preparation & Process and prepare the gained insights,\\
+& & & so that they can be presented meaningfully \\
+\hline
+5 & 17-20 & Writing process & Writing everything down\\
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Full Revision & Editing and reviewing all chapters\\ 
+5 & 20 & Writing Boilerplate and Buffer & Writing abstract etc. \\
+& & & and extra time for writing in case of delays\\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal \\
+& & & adjustments \\ 
+6 & 22-24 & Finalization & Additional buffer time, printing, \\
+& & & and final submission\\ 
+\hline
+\end{tabular}
+
+Should it turn out, that fine-tuning the model takes longer than expected, or the results are not satisfactory, the survey will be cancelled and fine-tuning will continue, 
+within reason. This is due to the time limit of six months in total. In that case, the focus shifts to trying to make the LLM usable for the application at all and further 
+research has to be conducted at another point in time.

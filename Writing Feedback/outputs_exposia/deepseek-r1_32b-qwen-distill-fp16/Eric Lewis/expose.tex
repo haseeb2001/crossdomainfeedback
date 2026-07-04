@@ -1,0 +1,232 @@
+%% This is file `DEMO-TUDaThesis.tex' version 2.09 (2020/03/13),
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%%  Copyright (C) 2018--2020 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%   Markus Lazanowski <latex@ce.tu-darmstadt.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+
+\documentclass[
+	english,
+	ruledheaders=section,%Ebene bis zu der die Überschriften mit Linien abgetrennt werden, vgl. DEMO-TUDaPub
+	class=report,% Basisdokumentenklasse. Wählt die Korrespondierende KOMA-Script Klasse
+	thesis={type=bachelor},% bachelor or master
+	accentcolor=9c,% Auswahl der Akzentfarbe
+	custommargins=false,% Ränder werden mithilfe von typearea automatisch berechnet
+	marginpar=false,% Kopfzeile und Fußzeile erstrecken sich nicht über die Randnotizspalte
+	%BCOR=5mm,%Bindekorrektur, falls notwendig
+	parskip=half-,%Absatzkennzeichnung durch Abstand vgl. KOMA-Sript
+	fontsize=11pt,%Basisschriftgröße laut Corporate Design ist mit 9pt häufig zu klein
+%	logofile=example-image, %Falls die Logo Dateien nicht vorliegen
+]{tudapub}
+
+% Der folgende Block ist nur bei pdfTeX auf Versionen vor April 2018 notwendig
+%\usepackage{iftex}
+%\ifPDFTeX
+%	\usepackage[utf8]{inputenc}%kompatibilität mit TeX Versionen vor April 2018
+%\fi
+
+%%%%%%%%%%%%%%%%%%%
+%Sprachanpassung & Verbesserte Trennregeln
+%%%%%%%%%%%%%%%%%%%
+\usepackage[english]{babel}
+\usepackage[autostyle]{csquotes}% Anführungszeichen vereinfacht
+\usepackage{microtype}
+
+
+%%%%%%%%%%%%%%%%%%%
+%Literaturverzeichnis
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{bibtex}   % Literaturverzeichnis
+%\bibliography{DEMO-TUDaBibliography}
+
+
+%%%%%%%%%%%%%%%%%%%
+%Paketvorschläge Tabellen
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{array}     % Basispaket für Tabellenkonfiguration, wird von den folgenden automatisch geladen
+\usepackage{tabularx}   % Tabellen, die sich automatisch der Breite anpassen
+%\usepackage{longtable} % Mehrseitige Tabellen
+%\usepackage{xltabular} % Mehrseitige Tabellen mit anpassarer Breite
+\usepackage{booktabs}   % Verbesserte Möglichkeiten für Tabellenlayout über horizontale Linien
+
+%%%%%%%%%%%%%%%%%%%
+%Paketvorschläge Mathematik
+%%%%%%%%%%%%%%%%%%%
+\usepackage{mathtools} % erweiterte Fassung von amsmath
+\usepackage{amssymb}   % erweiterter Zeichensatz
+\usepackage{siunitx}   % Einheiten
+
+
+%%%%%%%%%%%%%%%%%%%
+%Paketvorschläge Plots
+%%%%%%%%%%%%%%%%%%%
+\usepackage{graphicx}
+
+%Formatierungen für Beispiele in diesem Dokument. Im Allgemeinen nicht notwendig!
+%\let\file\texttt
+%\let\code\texttt
+%\let\tbs\textbackslash
+
+\usepackage{pifont}% Zapf-Dingbats Symbole
+\newcommand*{\FeatureTrue}{\ding{52}}
+\newcommand*{\FeatureFalse}{\ding{56}}
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+\Metadata{
+	title=The Holographic AI Assistant,
+	author=David Le
+}
+\title{The Holographic AI Assistant}
+\subtitle{enhancing augmented reality devices by providing a physical presence}
+\author{Eric Lewis}     %Name
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2605270}                       %Matrikelnummer
+
+%Diese Felder werden untereinander auf der Titelseite platziert.
+%\department ist eine notwendige Angabe, siehe auch dem Abschnitt `Abweichung von den Vorgaben für die Titelseite'
+\department{inf} % Das Kürzel wird automatisch ersetzt und als Studienfach gewählt, siehe Liste der Kürzel im Dokument.
+\institute{Ubiquitous Knowledge Processing Lab}
+
+\addTitleBox{\includegraphics[width=0.9\linewidth]{UKP_logo.pdf}}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%	\tuprints{urn=1234,printid=12345}
+%	\dedication{Für alle, die \TeX{} nutzen.}
+
+\maketitle
+
+
+\chapter{Motivation}
+
+In recent years, students have increasingly relied on AI tools to assist with homework and understand course material independently.
+This shift is driven by several challenges in the education sector, including a shortage of teachers to provide individualized support and the frequent underfunding of public schools. Growing student populations make it difficult for educational institutions to address the diverse needs of learners effectively.
+
+By finding out how AI teaching assistants (AI TA) is perceived by intuitive use in AR the mentioned challenges can be addressed through e.g. a higher engagement rate with the AI TAs. This paper explores the potential of a holographic AI assistant to bridge the gap in student support by leveraging augmented reality (AR) technology. Research about the perception of AI TAs is not thoroughly researched yet. [1] [2]By providing a "physical presence" in AR, such an assistant could offer an engaging, convenient and interactive learning experience that supplements traditional teaching methods and motivates further self studies closing the gap to the unkown a little bit further. The study will examine the conceptualization, impact of this approach, and the limits focusing on educational support.
+
+\textbf{Research Question}
+How can a holographic AI assistant be implemented on mobile devices to create a sense of physical presence in augmented reality, and how does this impact user experience compared to non-embodied AI?
+\textbf{RQ 1.1}
+How can a physical presence for a holographic AI assistant be defined and which one has the greatest experience impact?
+\textbf{RQ 1.2}
+What are the limits to the enhancements?
+\textbf{RQ 1.3}
+What impact will the physical presence have on students in their academic lives?
+
+\chapter{Approach}
+
+Increasing the engagement rate of self-learning tools is essential for reducing the strain on the education sector, where limited resources and teacher shortages often make it difficult to provide individualized support. By fostering greater student interaction with these tools, it becomes possible to create a more effective and personalized learning environment, allowing students to better understand course material independently. This not only eases the workload on educators but also empowers students to take control of their education, ultimately improving outcomes for both.
+
+\textbf{SOTA}
+
+The current state of the art (SOTA) includes AI teaching assistants, such as OpenAI's ChatGPT, which are already being deployed, tested, and utilized. [3] However, the aspect of physical presence has not been a focus of these implementations.
+
+This study aims to identify the specific factors that enhance the sense of physical presence in AI teaching assistants. By addressing this overlooked element, the research seeks to narrow the existing gap and contribute to a more comprehensive understanding of AI's role in augmented reality environments.
+
+\textbf{Theoretical Framework}
+
+The effects of physical presence will be analyzed with the following theoretical frameworks:
+- **Theory of Presence**: Explains how users perceive a virtual entity as "being there" physically. [4]
+- **Cognitive Load Theory**: Helps evaluate whether the physical presence reduces or increases mental effort in learning. [5]
+- **Technology Acceptance Model (TAM)**: Examines how usability and technical barriers affect user adoption. [6]
+
+\textbf{Methodology}
+
+The methodology includes the following steps:
+
+- **Literature Review**: Evaluate existing research and findings related to AI teaching assistants and physical presence.
+- **Prototype Testing**: Develop a basic AI teaching assistant prototype. Create a task with accompanying instructions, allowing one group of users to learn independently by reading the instructions while another group receives guidance from the AI assistant.
+- **User Experience Surveys**: Gather feedback from both groups to assess the effectiveness and user perception of the AI teaching assistant.
+
+\chapter{Schedule}
+
+
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Review & Searching for relevant literature, initial analysis \\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework and methodology \\ 
+2 & 7 & Concept Development & Drafting an interview or analysis guide \\ 
+2 & 8 & Scenario Planning & Designing simulation scenarios or experiments \\ 
+\hline
+3 & 9-10 & Recruitment & Selecting and acquiring participants \\ 
+3 & 11 & Data Collection & Conducting interviews or experiments \\ 
+3 & 12 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & Detailed analysis of qualitative data \\ 
+4 & 15-16 & Quantitative Analysis & Analysis of quantitative results \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+
+
+% Hier die Bibliographie-Datei von BibTeX eintragen!
+\bibliographystyle{apalike}
+\bibliography{ExposeBibliography}
+
+[1] Kim, J., Merrill, K., Xu, K., & Sellnow, D. D. (2020). My Teacher Is a Machine: Understanding Students’ Perceptions of AI Teaching Assistants in Online Education. _International Journal of Human–Computer Interaction_, _36_(20), 1902–1911. https://doi.org/10.1080/10447318.2020.1801227 
+[2] The Future of Interaction: Augmented Reality, Holography and Artificial Intelligence in Early Childhood Science Education 
+[3] OpenAI. Teaching with AI. URL: https://openai.com/index/teaching-with-ai/
+[4] https://www.sciencedirect.com/topics/computer-science/social-presence-theory
+[5] https://www.sciencedirect.com/topics/psychology/cognitive-load-theory
+[6] https://www.sciencedirect.com/topics/social-sciences/technology-acceptance-model
+
+\textbf{Tools Used:}
+\begin{itemize}
+    \item DeepL for translating from German to English.
+    \item ChatGPT for refining translations and restructuring certain sentences.
+\end{itemize}
+
+\end{document}
+
+

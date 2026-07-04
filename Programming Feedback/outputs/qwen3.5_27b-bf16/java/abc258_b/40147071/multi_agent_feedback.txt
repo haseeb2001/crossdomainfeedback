@@ -1,0 +1,7 @@
+You have successfully implemented the core logic for handling the toroidal grid boundaries and iterating through all eight possible directions, which is the most complex part of this problem.
+
+However, there is a critical variable error on line 78 within your solve method. When calculating the next position to visit, your code incorrectly uses the row index twice instead of using the row and column indices separately. Specifically, the line creating the next coordinate array adds the horizontal offset to the row index rather than the column index.
+
+This mistake stems from a misunderstanding of how 2D coordinates are updated during movement. In a grid, moving horizontally changes the column index while the row index remains constant, and moving vertically changes the row index while the column index stays the same. By using the row index for both calculations, your program fails to traverse the grid correctly in diagonal or horizontal directions, causing it to read the wrong sequence of digits and produce an incorrect maximum value.
+
+To fix this, you need to change the second element of the next array from now[0] + w to now[1] + w. This ensures that the horizontal offset is correctly applied to the column coordinate, allowing your recursion to visit the intended squares in the correct order. Once this small adjustment is made, your solution should correctly calculate the greatest possible integer for all test cases.

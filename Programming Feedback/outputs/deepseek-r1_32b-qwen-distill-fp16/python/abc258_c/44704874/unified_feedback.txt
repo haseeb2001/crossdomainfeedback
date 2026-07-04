@@ -1,0 +1,9 @@
+Great effort! However, there's a subtle issue in your approach that needs to be addressed.
+
+The problem lies in how you're handling the rotation count `cnt`. Specifically, when processing type 1 queries, each operation is supposed to move the last character of S to the beginning **x times**. In your code, you're only incrementing `cnt` by 1 for each query, regardless of the value of x. This means that if a query has x=2, it's treated as a single rotation instead of two rotations.
+
+The conceptual misunderstanding here is that you're treating each type 1 query as a single rotation, whereas the problem specifies that each query can perform multiple rotations (up to N times). The variable `cnt` should accumulate the total number of rotations modulo N, but your current implementation doesn't account for the x value correctly.
+
+To fix this, when processing a type 1 query, you should add x to `cnt`, not just increment by 1. This way, each query's rotation count is properly accumulated. Additionally, since rotating N times brings the string back to its original state, taking modulo N ensures that `cnt` remains within bounds.
+
+By making this adjustment, your code will correctly handle multiple rotations per query and provide accurate results for type 2 queries.

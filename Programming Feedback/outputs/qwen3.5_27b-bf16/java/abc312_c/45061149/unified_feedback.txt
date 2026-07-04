@@ -1,0 +1,7 @@
+Great effort on implementing a binary search approach; this is the correct strategy for efficiently finding the minimum price X. Your logic for counting sellers and buyers is sound, and sorting the arrays is a necessary first step.
+
+However, there is a critical bug in your binary search initialization. You set the upper bound `ok` to `A[A.length - 1] + 1`, which assumes the answer must be near the maximum selling price. This is incorrect because the answer can be significantly larger than any seller's price, as seen in Sample 2 where the answer is 201 despite the maximum selling price being 100,000. The condition might only be satisfied at a price where no buyers remain, requiring X to exceed the maximum buying price.
+
+This error stems from a misunderstanding of the search space boundaries. The problem asks for the minimum integer X, which could theoretically be as high as the maximum possible value in the constraints (10^9) or even slightly higher if needed to satisfy the inequality when buyers drop to zero. By capping your search range too low, your algorithm fails to explore valid solutions that lie beyond the highest selling price.
+
+To fix this, you should expand your search range to cover the full possible domain of prices. Instead of using the maximum value in array A, set your upper bound `ok` to a sufficiently large constant, such as 10^9 + 1 or the maximum value found in both arrays plus one. This ensures your binary search can correctly identify the answer even when it lies far beyond the sellers' initial price points.

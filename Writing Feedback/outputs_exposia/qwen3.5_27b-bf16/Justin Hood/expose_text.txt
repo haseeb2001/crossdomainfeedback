@@ -1,0 +1,146 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Enhancing Preoperative Planning with Holographic AI Assistant}
+\subtitle{3D Visualization of Patient-Specific Anatomy for Improved Surgical Precision.}
+\author{Justin Hood}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2281542}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+Globally, approximately 300 million main procedures are performed annually, with approximately 50 million of these procedures taking place in the United States each year.\cite{Prevention} Because of their prevalence and possible for catastrophic results, surgical mistakes remain a hot issue for debate. According to a methodical analysis of notable reportable events projected in 2015, one incidence of wrong-site surgery would arise for every 100,000 surgical operations carried out in the United States.\cite{Hempel_2015} A 2016 study claimed that the death certificates and recorded mortality rates of the United States did not include deaths resulting from medical errors, thereby implying an underestimation of the mortality rates owing to errors.\cite{McGivern2017} \medskip 
+\\ \\
+\underline{Current methodologies:}\\
+\textbf{Two-Dimensional Imaging:} In the past, surgeons have relied on CT scans, MRI, and X-rays to comprehensively understand a patient's anatomy, thereby facilitating surgical planning.  \medskip
+\\
+\textbf{Intuitive planning:}In order to mentally construct a 3D anatomical model, surgeons must manually assess the data from these 2D scans. Although successful, this method is prone to errors due to the inherent complexity of the human body and the constraints of 2D representations.
+\medskip \\
+ The integration of 3D imagery, Virtual Reality (VR), and Augmented Reality (AR) in surgical procedures is becoming increasingly popular.\cite{2021}
+The efficacy of patient-specific 3D modelling in neurosurgery, orthopaedics, and cardiovascular surgery is the subject of many studies, and it is becoming increasingly popular as a method for devising customised surgical strategies.\cite{Benayoun_2022}
+
+Limited Integration of AI with Holographic Visualization:
+
+    Despite significant progress in AI-driven surgical planning and holographic technology, the combination of AI with real-time holographic visualisation for preoperative planning is still inadequately investigated. The utilisation of 3D imaging tools, VR/AR platforms, or AI-based simulations in isolation is the primary focus of current research. The collaborative application of these technologies to create interactive, patient-specific 3D holographic models that integrate real-time AI-driven insights for adaptive preoperative planning is still a developing field. 
+
+\textbf{Research question:}\\
+\begin{itemize}
+    \item How can a Holographic AI Assistant improve preoperative planning by improving the accuracy, interaction, and usability of the 3D visualisation of patient-specific anatomy? 
+    \item What are the technical specifications and functionalities necessary for a Holographic AI Assistant to generate precise and interactive 3D visualisations in 3D using patient-specific data, such as CT or MRI scans? 
+    \item In comparison to conventional methods, what is the impact of utilising a Holographic AI Assistant on the surgical planning capabilities of surgeons? 
+\end{itemize}
+
+\chapter{Approach}
+
+In order to provide surgeons with an intuitive, patient-specific interface, our methodology implements holographic AI assistants that utilise dynamic 3D modelling and real-time data processing. The goal is to improve spatial comprehension, reduce the duration of planning, and increase the accuracy of surgical procedures. 
+
+\textbf{SOTA} - \\
+Relevant Work
+\begin{itemize}
+    
+    \item Two-Dimensional and Three-Dimensional Imaging Technologies: Modern surgery commonly relies on complicated imaging technologies like MRI and CT scans, which lack interactivity. 3D reconstructions are aided by tools such as DICOM viewers, however they are inert and do not allow for real-time changes or user interactions.\cite{Mora_2008} 
+    \item Augmented and Virtual Reality (AR/VR): The utilization of AR/VR in surgical training has been the subject of research, including "The Role of Augmented Reality in Surgical Training: A Systematic Review" (2022),\cite{Williams_2020} which has demonstrated improved learning outcomes. However, these programs are not frequently customised to the specific needs of individual patients and are primarily intended for educational purposes rather than real-time preoperative planning.
+\end{itemize}
+
+Despite these advances, current systems lack real-time interactivity with patient-specific data. Cost and accessibility remain challenges, as AR/VR technologies usually necessitate specialised hardware and training.\cite{Ivanova_2018} Additionally, the insufficient integration of AI for complex decision-making in surgical planning remains a concern. 
+
+\textbf{Theoretical Framework}
+
+\begin{itemize}
+ \item Human-Computer Interaction (HCI)
+
+    HCI examines the design and implementation of interactive computing systems, with a focus on user satisfaction, accessibility, and usability. The development of efficient systems is informed by principles, such as user-centered design and iterative development, ensuring that the system effectively communicates its potential actions, such as enabling surgeons to intuitively rotate or close in on a 3D model, the provision of immediate responses to user interactions, such as the emphasis of critical anatomical regions or the replication of surgical scenarios. The ability to create an interface that is easily comprehensible and can be used effectively with minimal instruction. The holographic assistant will be designed in accordance with HCI principles to satisfy the specific needs of surgeons, hence increasing its use and acceptability in crucial circumstances.\cite{Gulliksen_2005} \cite{RITVO2017222}
+
+  \item  Situated Cognition Theory (SCT)
+
+    Situated Cognition posits that the context and environment of their application are intrinsically linked to knowledge and comprehension. In this viewpoint, the engagement with real-world contexts and instruments has a profound impact on the development of learning and decision-making. The most effective method of acquiring knowledge is for learners to engage with tools and environments that closely resemble their practical application (e.g., planning surgery using patient-specific holograms). Comprehension and problem-solving abilities can be enhanced by engaging tangibly with tools, such as moving holographic models. This study will apply SCT principles to surgical planning by using holographic tools, which enable surgeons to interact with data in a contextually rich and realistic manner, thereby enhancing accuracy and comprehension.\cite{2024} \cite{STRUBE20012158}
+
+    
+\end{itemize}
+
+\textbf{Methodology}
+
+In order to resolve the study's concerns regarding the improvement of preoperative planning with holographic AI assistance, a Mixed Methods approach will be implemented, which will incorporate qualitative, quantitative, and source research methodologies.
+\\
+The research will involve medical students or residents, as well as surgeons who specialise in complex operations, including neurosurgery and orthopaedics. Quantitative assessments will involve approximately 30 to 50 surgeons, while qualitative interviews will involve 10 to 15 surgeons.
+\\
+ Experiments that are conducted through simulations and conversation with participants. The development of the test model would be facilitated by anonymised medical imaging datasets (MRI, CT) from various medical institutions. 
+
+Methodological Steps:
+
+        Semi-structured interviews will be used to analyse surgeons' requirements, challenges, and expectations. Case studies will focus on the holographic assistant's function in assisting preoperative planning during simulations.
+
+Tools and Procedures:
+\begin{itemize}
+    \item Software: Microsoft HoloLens (holographic display); TensorFlow, PyTorch (artificial intelligence integration); Unity, Blender (three-dimensional modelling).
+    \item Workflow: Create interactive, patient-specific 3D models, conduct training sessions, and assess the instrument in simulation laboratories.
+\end{itemize}
+
+Addressing Challenges:
+
+    Regulatory compliance shall be maintained in the management of ethical considerations, including data anonymisation.
+    Repeated testing will be implemented to resolve technical obstacles, such as rendering fidelity. Access to data and participants is ensured through partnerships with hospitals and medical colleges. \\
+
+    Epistemic Goals:
+    The project aims to demonstrate quantifiable improvements in the efficiency and precision of preoperative planning, optimise the tool based on user feedback, and determine its feasibility for integration into surgical practice. The prospective influence of the tool on surgical accuracy is guaranteed to be rigorously evaluated by this comprehensive methodology.
+
+    \cite{balzertetall2011}
+\chapter{Schedule}
+\renewcommand{\arraystretch}{1.5} % Adjust row height
+\begin{tabular}{|c|c|c|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Project Planning & Define objectives, create a work plan, coordinate with advisors. \\ 
+\hline
+1 & 2-3 & Literature Search & Gather relevant papers, datasets, and case studies. \\ 
+\hline
+2 & 4-5 & Theoretical Framework & Develop the framework using key theories. \\ 
+\hline
+2 & 6 & Methodology Design & Define methods, target groups, and data sources. \\ 
+\hline
+2 & 7 & Scenario Planning & Design testing scenarios for the holographic assistant. \\ 
+\hline
+3 & 8 & Participant Recruitment & Identify and secure agreements with surgeons. \\ 
+\hline
+3 & 9-11 & Prototype Development & Build the assistant; integrate AI and 3D modeling tools. \\ 
+\hline
+3 & 12 & Data Collection (Qualitative) & Conduct interviews and focus groups. \\ 
+\hline
+4 & 13 & Data Collection (Quantitative) & Run controlled experiments with participants. \\ 
+\hline
+4 & 14-15 & Data Preparation & Organize data for analysis (e.g., coding, transcription). \\ 
+\hline
+5 & 16-18 & Data Analysis & Analyze qualitative and quantitative results. \\ 
+\hline
+5 & 19-20 & Writing Results & Draft the results section with key findings. \\ 
+\hline
+6 & 21 & Full Review & Revise all sections for cohesion and accuracy. \\ 
+\hline
+6 & 22-23 & Finalization & Proofread, finalize document, and prepare for submission. \\ 
+\hline
+6 & 24 & Submission & Submit the completed project. \\ 
+\hline
+\end{tabular}

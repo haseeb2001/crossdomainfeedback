@@ -1,0 +1,27 @@
+The primary bug in the student's code is related to how transitions between states are handled when processing each character of the string. Specifically, the logic for updating `res[i+1][0]` and `res[i+1][1]` does not correctly account for all possible actions that can be taken at each step.
+
+**BUG LOCATION:** Lines 12-23
+**CODE:**
+```python
+if S[i] == 'a':
+    if res[i][0] != INF:
+        res[i+1][0] = min(res[i+1][0], res[i][0] + X)
+        res[i+1][1] = min(res[i+1][1], res[i][0] + Z + Y)
+
+    if res[i][1] != INF:
+        res[i+1][0] = min(res[i+1][0], res[i][1] + Z + X)
+        res[i+1][1] = min(res[i+1][1], res[i][1] + Y)
+
+elif S[i] == 'A':
+    if res[i][0] != INF:
+        res[i+1][1] = min(res[i+1][1], res[i][0] + Z + X)
+        res[i+1][0] = min(res[i+1][0], res[i][0] + Y)
+
+    if res[i][1] != INF:
+        res[i+1][1] = min(res[i+1][1], res[i][1] + X)
+        res[i+1][0] = min(res[i+1][0], res[i][1] + Z + Y)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code incorrectly assumes that pressing Caps Lock (Z) and then another action can be combined in a way that may not always lead to the optimal solution. For example, when processing an 'a' character, the code considers toggling Caps Lock and using Shift together, but this might not always be necessary or optimal.
+
+**FIX:** The transitions should consider all possible actions (pressing 'a', pressing Shift+'a', or toggling Caps Lock) independently for each state. Additionally, the order of operations when combining actions needs to be carefully considered to ensure that all possibilities are explored without unnecessary steps.

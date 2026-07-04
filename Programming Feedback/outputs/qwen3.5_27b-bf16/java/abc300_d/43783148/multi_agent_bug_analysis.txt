@@ -1,0 +1,5 @@
+BUG LOCATION: 53
+CODE: if (isPrime[(int) c]) continue;
+ERROR TYPE: Logic Error
+ROOT CAUSE: The condition `if (isPrime[(int) c]) continue;` incorrectly skips prime numbers for `c`, whereas the problem requires `c` to be a prime number, so the logic is inverted.
+FIX: Change the condition to `if (!isPrime[(int) c]) continue;` to skip non-prime numbers and process only primes for `c`.

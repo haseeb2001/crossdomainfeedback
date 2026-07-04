@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 0
+AP1: 1 | AP2: 2 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 2
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 0
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal demonstrates a strong grasp of the current landscape regarding Large Language Models in healthcare, particularly the critical issue of hallucinations. The motivation is compelling, and you have successfully identified a relevant gap by proposing the application of generative fusion models like LLM-Blender to this specific domain. Your literature review effectively synthesizes recent works, and the selection of the Med-HALT benchmark shows good alignment with your research goals.
+
+However, the primary weakness lies in the scope and feasibility of your research questions for a Bachelor's thesis. RQ2, which involves fine-tuning both the PairRanker and GenFuser components on multiple datasets, is likely too ambitious given the computational resources and time constraints typical for this level. Additionally, the methodology lacks sufficient detail on how you will handle the conversion of structured QA datasets to open-ended tasks and how you will validate the "ground truth" without relying solely on another LLM, which introduces circular reasoning risks.
+
+To improve, you should narrow your scope significantly. Consider focusing solely on evaluating the off-the-shelf LLM-Blender performance (RQ1) or proposing a lightweight adaptation strategy rather than full fine-tuning. You must also explicitly address the evaluation methodology, detailing how you will ensure the reliability of your hallucination metrics beyond automated LLM-based scoring. Finally, refine your language to be more precise and academic, avoiding colloquial phrases like "huge impact" or "our hope is," and ensure your schedule includes buffer time for the inevitable technical challenges of model training.

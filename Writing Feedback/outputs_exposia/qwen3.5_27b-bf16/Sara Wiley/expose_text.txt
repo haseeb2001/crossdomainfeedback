@@ -1,0 +1,92 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{ChatGBT for the Eyes}
+\subtitle{How can augmented reality glasses help AI assitants provide a better and more effective user experience?}
+\author{Sara Wiley}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2861658}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+\textbf
+Just last month ChatGBT had its 2nd anniversary since its release on the 30th November 2022 <LINK>. Ever since then the discourse around Artificial Intelligence has become a much more real and tangible to a lot of people who might not have thought of AI as anything real outside of of Sci-Fi movies with talking humanoid robots. A lot of teachers and professors now have to double check every assignment and check if Artificial Intelligence Tools were used by using AI-Tools themselves. Lots of marketing teams have recognized the "AI-Hype" and started incorporating lots of AI-adjacent Buzz words in their marketing. <Example?> 
+ChatGBT is a powerful tool and consequential one as well. Yet it is merely a text-based tool. Even tho some image generation is supported in the paid version, it remains largely focused on text-based user interactions. Adding a visual element to this can create a whole new dimension of possibilities. Lets take the example of a professor checking if AI-Tools were used in the work of their students: This professor would have to copy paste the texts manually or upload the files to their AI-checking-Tools. If AI-Tools however had the ability to "see" or take in visual input then you could just "show" the assignments to the AI and could make the task less tedious. 
+An example for this addition of visual elements in AI are augmented reality glasses like the prototype of the Orion AR Glasses released by META, the company formerly known as Facebook. It looks regular glasses maybe just a bit thicker than most. The glass panels are able to project virtual images on them to add virual objects to the users reality. VR or virtual reality which aims to isolate the user from their outside real world and create a completely new reality that is virtual, whereas AR add to the users already perceived real world.
+I wonder how AR-Tech can enhance Large Language Models like ChatGBT and the User Experience on a day to day basis. I want to specificaly focus on incorporating LLM models in AR glasses like the prototype of META. A consideration is: Are there some technical constraints in terms of actual implementation? For example are thing glasses able to detect input and react fast enough to create a fluid visual. What are some potential use cases of these glasses and how much of it is a nice to have and how much of it could fundamentally change how LLMs can be utilized. Could it even be possible to let doctors use these glasses to detect skin cancer on their patients? And lastly do users actually report better experiences with AR-assisted LLMs in comparison to regular text-based AI-Tools.
+AR glasses are not largely available and most of them are still in a experimental state.
+
+\chapter{Approach}
+
+In terms of approach I would try to work with students who will give me feedback on their user experience with a given AR glass that includes a LLM-Tool. It would be important to let those students test those glasses for extensive time to then report on their experience. They would be given tasks to solve with the AR glasses and compared to a Test-Group with regular text-based-LLMs and people using regular means of solving tasks (e.g. google for research tasks or calculator for math-related tasks). They would then be measured by metrics like time neeed, user feedback (scale of 1 to 5 how intuitive was the task solving) and other additional factors like: Does motion sickness occur.
+My target audience is mainly regular users above the age of 18 using AI-Tools for professional or educational purposes. I would test this on students mainly so the age group in the testing will be 18 to 30. Using students for this might provide me with a bit of bias towards people who are usually more effective with using new technologies in comparison to the average person and will probably scew towards people who find problem solving easier. I need to take that bias into account and also asess prior skills of how good are these students at problem solving:E.g. How good are there math skills?
+
+Literature example: \cite{balzertetall2011}
+https://apnews.com/article/meta-connect-zuckerberg-quest-ai-orion-dc8228049dea6a00b0f818ddb35f0c31
+
+\chapter{Schedule}
+
+(Graphic) tabular schedule from start to completion in chronological order
+
+Tips:
+\begin{itemize}
+    \item Sit down → think what needs to be done
+    \item Be realistic and build checkpoints
+    \item Go into details (don’t pick headlines “literature review”)
+    \item Plan for unexpected events → buffer (sickness, vacation)
+    \item Weekly schedule for small projects, monthly for larger ones (several small work steps within these units)
+    \item Consult someone experienced
+\end{itemize}
+
+Example:
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Review & Searching for relevant literature, initial analysis \\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework and methodology \\ 
+2 & 7 & Concept Development & Drafting an interview or analysis guide \\ 
+2 & 8 & Scenario Planning & Designing simulation scenarios or experiments \\ 
+\hline
+3 & 9-10 & Recruitment & Selecting and acquiring participants \\ 
+3 & 11 & Data Collection & Conducting interviews or experiments \\ 
+3 & 12 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & Detailed analysis of qualitative data \\ 
+4 & 15-16 & Quantitative Analysis & Analysis of quantitative results \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}

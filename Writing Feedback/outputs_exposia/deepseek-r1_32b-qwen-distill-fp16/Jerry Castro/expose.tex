@@ -1,0 +1,258 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Interactive LLM-Based Teaching Agents}
+\subtitle{Learning takes a new form : Metrics for Evaluating Teaching Agents}
+\author{Jerry Castro}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2811789}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+Recent studies revealed that more than 60\% of students are not satisfied by traditional teaching methods and struggle in one-size-fits-all classrooms. On the other hand, advancements in Large Language Models (LLMs), such as OpenAI's GPT-4, will revolutionize education.
+
+Advanced models now have the possibility of offering extremely personalized learning experiences by providing tailored content, feedback, and instruction for the unique needs of each student.
+
+However, there is a lack of robust metrics to evaluate their effectiveness in personalized learning. Current measures often relate to generic performance indicators, leaving a gap in the understanding of how these systems contribute to individual learning outcomes, engagement, and satisfaction. 
+
+This research aims to bridge this gap by identifying metrics that can reliably measure the impact of LLM-based learning agents in creating personalized learning pathways.
+
+How can the effectiveness of LLM-based teaching agents be evaluated in fostering personalized learning experiences?
+
+\textbf{Main Research Question:}  
+How can the effectiveness of LLM-based teaching agents be evaluated in fostering personalized learning experiences?
+
+To answer the question mentioned above , we need to further divide it to subquestions as following ;
+
+1. 
+How do students interact with LLM-based teaching agents, and what metrics can effectively measure the engagement levels of students ?
+
+2. 
+How do LLM-based teaching agents impact learning outcomes, such as skill improvement?
+
+3. 
+How do students and educators perceive the usability and effectiveness of the teaching agents in an educational sense ?
+
+4. 
+What are the constraints and challenges in deploying LLMs for personalized learning ?
+
+
+
+\chapter{Approach}
+
+\textbf{SOTA}
+
+ Previous research like Brusilovsky and Millán’s work (2007) \cite{brusilovsky2007} , has mentioned the potential of  AI-driven means to customize content for individual learners.
+ However, these approaches rely primarily on static, rule-based personalization techniques. Recent advances, such as OpenAI's GPT models, demonstrate dynamic capabilities in generating personalized and context-aware responses \cite{openai2023}.
+ 
+ Despite this, existing research often lacks metrics to comprehensively evaluate their effectiveness, particularly in promoting personalized learning.
+ 
+This research aims to address these shortcomings by developing am evaluation framework that combines insights from educational psychology, human-computer interaction and AI research.
+
+\textbf{Theoretical Framework} 
+
+To understand the use of Large Language Models (LLMs) in fostering personalized education, it is essential to analyze how students engage with learning processes and how customized content affect the outcomes. Bloom’s Taxonomy (1956) \cite{balzertetall2011}, which categorizes cognitive skills into hierarchical levels, like remembering, understanding, applying, analyzing, evaluating and creating, provides a good foundation for this analysis. In personalized learning, students progress through these levels at their own pace, using teaching methods that adapt to their needs.
+
+LLMs could facilitate this process by providing content tailored to a student’s current cognitive level, offering explanations, practice tasks, whilst providing real-time feedback \cite{luckin2016}. However, higher-order tasks, such as evaluating and synthesizing, require a deeper understanding of context, which may still necessitate human guidance. 
+
+This framework helps define the boundaries of LLM capabilities, identifying where automation can improve efficiency and where human intervention stays crucial.
+
+
+
+
+\textbf{Methodology} -
+
+To answer the RQ, this study employs a mixed-methods approach combining quantitative and qualitative techniques:
+
+\textbf{Quantitative Methods:}
+
+Metrics: measure engagement (time spent, frequency of interactions), learning outcomes (pre- and post-test scores), and retention rates.
+
+
+Experiments: a scenario where students interact with a teaching agent to gather data on performance and usage.
+
+\clearpage
+
+\textbf{Qualitative Methods:}
+
+Interviews: do an interview with students and teachers to record perceptions of LLM  usability.
+
+Case Studies: Analyze specific instances of LLM use in different educational contexts to identify unique challenges and successes.
+
+\textbf{Source Research:}
+
+literature review to identify the existing evaluation frameworks and adapt them for LLM teaching agents.
+
+\textbf{Target:}
+
+The study will focus on university students from different disciplines and age groups, to get a representative sample for testing the prototype.
+
+
+\textbf{Data Source:}
+
+Data will include interaction logs from the LLM , survey responses, and transcripts of interviews with participants.
+
+\textbf{Practical realization:}
+
+Tools: Use software like Python and data analysis platforms (e.g., SPSS or Python libraries) for processing quantitative results.
+
+\textbf{Challenges:}
+
+Ethical: Address privacy and data security issues related to collecting user interactions with LLMs.
+
+Methodological limitations : Balancing generalizability with specific insights from a limited sample size.
+
+\textbf{Epistemic goals:}
+
+
+
+By combining theoretical insights with practical experiments, the research seeks to inform both academic and practical applications of LLMs in learning contexts.
+
+
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Create a work plan and set milestones.\\ 
+1 & 2-3 & Literature Review & Gather and analyze relevant research. \\ 
+1 & 4 & Literature Evaluation & Evaluate sources to refine focus for Sub-RQ(1.1 and 1.4) \\ 
+\hline
+2 & 5-6 & State of the Art & Write the SOTA on LLMs in education. \\ 
+2 & 7 & Theoretical Framework & Develop the theoretical framework Sub-RQ(1.2). \\ 
+2 & 8 & Concept Development & Define metrics Sub-RQ(1.1 and 1.2). \\ 
+\hline
+3 & 9-11 & Scenario Planning & Prepare test scenarios Sub-RQ(1.3).\\ 
+3 & 12 & Data Setup & Prepare tools for data collection.\\ 
+\hline
+4 & 13-14 & Data Collection & Collect data through experiments and case studies.\\ 
+4 & 15-16 & Data Analysis & Analyze data.\\ 
+\hline
+5 & 17 & Writing Results & Draft results with a focus on findings for each subquestion.\\ 
+5 & 18 & Discussion & Interpret findings.\\ 
+5 & 19 & Methodology Refinement & Revise the methodology to address challenges Sub-RQ(1.4).\\ 
+5 & 20 & Draft & Organize and refine the document.\\ 
+\hline
+6 & 21 & Final Editing & Finalize the document.\\ 
+6 & 22-24 & Submission & Submit the final version.\\ 
+\hline
+\end{tabular}
+
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

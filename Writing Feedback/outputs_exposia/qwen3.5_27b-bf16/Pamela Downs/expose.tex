@@ -1,0 +1,191 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Interactive LLM-based teaching agents offering personalized learning paths for students in different subjects}
+\subtitle{Creating a platform that integrates LLM technologies to design personalized learning paths}
+\author{Pamela Downs}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2641108}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+After the explosion of  AI technologies in 2022, especially Large Language Models, the day when every student has a personal tutor to explain what they don’t fully understand in a short time is closer than ever.
+With this situation, no student will feel left behind anymore and learning may transform from a struggle into a passion.
+The cognitive abilities of each student in different subjects are different. Due to this reason, in many years, teaching in a way that ensures all students understand is extremely challenging.
+The use of LLMs, such as ChatGPT and Copilot, not only facilitates the synthesis of information from various sources more effortlessly but also adapts to the learning capabilities of individual users. This will cut a huge amount of  time, which is required to understand a given problem.
+Despite many advancements and a rising number of users, the application of LLM-based teaching agents still has numerous limitations. But we can’t deny the potential for further development. The purpose of this research is to research deeper into how these agents impact individual students, thereby establishing specific criteria for designing personalized learning paths tailored to each student's needs.
+
+
+
+\chapter{Approach}
+
+In the widespread application of AI technology in education, research on utilizing LLM-based agents to offer personalized learning paths for students in different subjects is being conducted rapidly but cautiously.\newline
+Several studies have already explored the use of LLMs to optimize specific aspects of designing personalized learning paths. A great example is chatbots, a crucial tool for representing interaction between humans and AI technology. Another example is SimClass, a recently developed multi-agent classroom simulation teaching framework. \newline
+These examples are a big step toward the goal of creating optimal learning paths for each student. However, they solve only a fraction of the broader challenge.\newline
+Thus, this research aims to focus on the effective integration of existing technologies and the development of new technologies using LLMs as a bridge between these components, creating a cohesive and comprehensive solution for personalized learning.\newline
+The application of Large Language Models (LLMs) in offering personalized learning paths for students across different subjects should be analyzed with not only human’s observation, but also with the self learning process of the models. \newline
+This research focuses on finding ways to integrate various applications utilizing LLMs into a complete process to create a perfect teaching agent. Different LLM-based applications will contribute to collecting data on various aspects, thereby supporting the calculation formula to recommend a suitable learning path for each student.\newline
+The fundamental formula used is inspired by the article by Colace, F., De Santo, M., \& Vento, M. (2005), Personalized Learning Path Based on Metadata Standards. The elements constituting the formula remain relevant to this day. Additionally, new factors will be introduced and integrated through this research.
+The use of LLMs is the backbone of this research. It facilitates the calculation of relevant factors and shapes the core components of the personalized learning path.\newline
+First, suitable applications utilizing LLMs will be selected and thoroughly examined for their functionality, strengths, and weaknesses. Once the necessary tools are understood, each factor in the formula for determining the best personalized learning path will be mapped to the respective applications. Concurrently, a group of students will be recruited to conduct teaching practices using LLM-powered applications, aiming to gather the most realistic data.\newline
+For factors that are not yet accessible by any existing application, the research will employ custom solutions developed within this study to collect data as accurately and realistically as possible. With the collected input data, a model will be trained to recommend the best learning paths. The group of students will then continue to experiment with the newly designed learning paths. An application will be developed to record every piece of feedback from students regarding the learning paths, which will then be compiled into a formula to further optimize the paths. This iterative loop will continue until the experimental students are most satisfied with their personalized learning paths.
+
+\chapter{Schedule}
+
+
+\begin{tabular}{|c|c|p{5cm}|p{8cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+ & 2-3 & Literature Review & Searching for relevant literature, initial analysis  \\ 
+ & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Developing the theoretical framework and methodology \\ 
+ & 7 & Application and demo & Prepare LLMs-based applications \\ 
+ & 8 & Recruit  & Volunteers recruitment - students for lectures \\ 
+\hline
+3 & 9-10 & \sloppy Scenario and demo & Finish recruitment and make a demo lecture with LLM and measure time
+
+ \\ 
+ & 11-12 &2 lectures and design data collecting application & Make 2 lectures with feedback after each lecture. In parallel, make a data collecting application \\ 
+\hline
+4 & 13-14 & Data analysis and evaluation & Analyse and evaluate data, which was collected from lectures \\ 
+
+ & 15 & 3rd lecture & Make the 3rd lecture, collect feedback and evaluate the impact after using collected data in 2 first lectures \\ 
+ & 16 & Data analysis, formula utilization & Use the collected data from the 3rd lecture to analyse, evaluate and utilize agents \\ 
+\hline
+5 & 17 & 4th lecture & Make the 4th lecture, collect feedback \\ 
+ & 18 &Data analysis and formula utilization & Use the collected data from the 4rd lecture to analyse, evaluate and utilize agents \\ 
+ & 19 & Result  & Summarize all the results of lectures, the evolution of volunteers \\ 
+ & 20 & Discussion and methodology review & Intepretation of result in a scientific context and revising, finalizing the methodology  \\ 
+\hline
+6 & 21 & Final Revision & Editing and reviewing all chapters \\ 
+& 22 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+ & 23-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\chapter {Bibiliography}
+\cite{ExposeBibliography1} \\
+\printbibliography
+\cite{ExposeBibliography2}\\
+\printbibliography
+\cite{ExposeBibliography3}\\
+\printbibliography
+
+
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

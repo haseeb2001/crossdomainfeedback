@@ -1,0 +1,11 @@
+{
+  "task": "abc264_d",
+  "submission_id": "36569376",
+  "language": "Java",
+  "source_paths": {
+    "question": "./java_intermediate/abc264_d/question.txt",
+    "faulty_code": "./java_intermediate/abc264_d/Java/36569376/faultyVersion.java",
+    "correct_code": "./java_intermediate/abc264_d/Java/36569376/correctVersion.java",
+    "fault_location": "./java_intermediate/abc264_d/Java/36569376/faultLocation.txt"
+  }
+}

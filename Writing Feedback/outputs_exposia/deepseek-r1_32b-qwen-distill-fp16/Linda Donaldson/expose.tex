@@ -1,0 +1,202 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+%\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{AI for Every Patient: Generative AI in Individualized Treatment Plans }
+\subtitle{Exposé - Generative AI in Healthcare
+creating personalized treatment plans through advanced data analysis - EIWA WS 2024/25}
+\author{Linda Donaldson}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2472322}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+There could be a major change in medicine in future. This is because today's technology, such as generative artificial intelligence (AI), opens up new possibilities. Currently, it is often the case that doctors rely on standardised treatment plans \cite{bmg2023}, but AI could be used to develop individual treatments for each patient that are adapted to their unique needs. A recent study shows that large language models (LLM) are capable of suggesting personalised treatment plans for cancer patients. It should be noted that these models do not have the precision of human experts, but the proposed approaches have potential to revolutionise medicine in the future \cite{jamanetwork2023}.
+
+For personalised medicine, it is important to take data integration and data-driven research as a basis. This is the only way to create the prerequisites for integrating new technologies such as generative AI into clinical practice \cite{bmg2023}. Nevertheless, it must be emphasised that even with these prerequisites, integration into clinical processes remains complex. There are other challenges that make adoption difficult, such as data fragmentation, regulatory barriers and the lack of interoperability between healthcare systems \cite{bfarm2023}. To make progress in personalised medicine, interdisciplinary collaboration must take place. A combination of machine learning and clinical expertise is needed to ensure that AI-supported tools are reliable and ethical \cite{pmc8826344}.
+
+Publications in the Nature article \cite{nature2022} and the PubMed Central \cite{pmc8826344} highlight clear research gaps that need to be addressed. Generative AI has the potential to revolutionise personalised treatment plans, but faces significant challenges such as bias in model training, interpretation of complex results and the need for robust validation frameworks \cite{nature2022}. These gaps provide opportunities for innovative research to develop scalable, trustworthy and clinically relevant AI solutions. By addressing these challenges, medical staff such as doctors could use AI in the future to better respond to the individual needs of individual patients.
+
+The aim of this study is to investigate the current state of generative AI in medicine and to examine the role of generative AI, particularly in developing personalized treatment plans for individual patients. It seeks to address questions, such as how generative AI can be effectively integrated into existing healthcare systems and how challenges like data fragmentation and bias can be resolved. Additionally, the study aims to show the ethical considerations that may emerge from the application of generative AI in patient care.
+
+\chapter{Approach}
+
+%Generative AI like Large Language Models (LLMs) have the potential to change medicine. In personalised medicine, LLMs have the potential to analyse large data sets, generate patient-specific treatment recommendations and support clinical decisions.  However, hurdles in the integration of AI systems into clinical workflows make their adoption difficult. Data fragmentation, a lack of interoperability and ethical concerns in particular make it clear that robust framework conditions are required for an introduction. Studies such as the one by JAMA Network Open (2023) already show that LLMs can provide personalised treatment suggestions for cancer patients. However, such technologies are currently difficult to integrate into everyday clinical practice. Especially with such major changes, the combination of informatics, clinical medicine and ethics is essential to overcome both technical and moral challenges. 
+
+Generative AI, especially LLMs, has the potential to change medicine by suggesting personalised treatment plans based on the needs of individual patients. Such models can analyse complex data sets such as genetic profiles and medical histories to recommend treatment plans or support clinical decisions. For example, studies like the one from JAMA Network Open (2023) show how LLMs have suggested personalised treatment plans for cancer patients \cite{jamanetwork2023}.
+
+There are still hurdles to enable the integration of AI systems into clinical workflows. These include fragmented medical data, lack of interoperability between healthcare systems \cite{bfarm2023} and ethical concerns such as algorithmic bias and privacy issues \cite{aerzteblatt2023}. These challenges in particular make it clear that a robust framework is needed to ensure the reliable and ethical use of AI.
+
+To overcome these hurdles, the combination of computer science, clinical medicine and ethics is essential. Clear standards must be set for the use of data, transparency of models must be improved and it must be ensured that AI complements, rather than replaces, human expertise. If these hurdles can be overcome, generative AI could be a changer in personalised medicine.
+
+In order to integrate generative AI in medicine, high-quality data is required. According to the BfArM Research Data Centre, a key challenge is the fragmentation of medical data and the lack of interoperability between systems \cite{bfarm2023}. Without these prerequisites, LLMs can neither be reliably trained nor used. In addition, other obstacles such as bias and inadequate model interpretation represent a limitation for clinical use \cite{nature2022}.
+
+Furthermore, not only technical aspects play a role, but ethics are also important for the use of generative AI. Ethical considerations are critical in the development and deployment of generative AI in medicine. Algorithmic biases, stemming from unbalanced training data, could lead to disparities in treatment recommendations \cite{aerzteblatt2023}. Additionally, the lack of transparency in AI-driven decision-making processes poses challenges for accountability and trust. This study aims to propose ethical guidelines that ensure AI technologies align with clinical values and patient rights. According to the Ärzteblatt, algorithmic bias and a lack of transparency in decision-making processes could affect trust in AI-supported medical systems \cite{aerzteblatt2023}. A report by the German Federal Ministry of Health also shows that regulatory barriers make the introduction of such technologies more difficult. Clear compliance with ethical standards and robust validation frameworks are therefore required \cite{bmg2023}.
+
+The main question of this study is how generative AI can be effectively integrated into existing healthcare systems in order to create personalised treatment plans. The following aspects will be investigated: how data fragmentation and bias can be minimised, the ethical implications of using AI in patient care and the extent to which generative AI models can support healthcare professionals without replacing human expertise.
+
+The study is conducted in two phases. First, a systematic literature review will be conducted, analysing studies and reports that explore the current state of generative AI in medicine. The systematic literature review will include peer-reviewed articles, government reports, and clinical studies published in leading journals.The focus will be on identifying patterns, gaps, and best practices in the application of LLMs for personalized medicine. In the empirical phase, a simulated personalized treatment plan will be developed using a state-of-the-art LLM. This plan will be evaluated against traditional approaches based on predefined criteria such as accuracy, time efficiency, and patient-specific relevance. The focus here is on identifying challenges such as data integration and bias. Furthermore, the second phase includes an empirical analysis to assess the practical applicability of generative AI. For this purpose, a case study is considered in which the simulation of a personalised treatment plan is carried out using an LLM and the results are compared with traditional approaches. In addition, qualitative interviews will be conducted with healthcare professionals to capture their perspectives on the integration of AI into clinical practice.
+
+The combination of computer science, medicine and ethics is essential to address both technological and moral challenges. Studies emphasise the need for close collaboration between these disciplines to ensure that AI-based systems are both efficient and ethical \cite{aerzteblatt2023} \cite{pmc8826344}.
+
+The aim of this work is to evaluate the potential benefits of generative AI in personalised medicine and to develop solutions for existing challenges. The focus is on improving data integration, minimising bias and the ethical use of these technologies. By combining theoretical findings and practical analyses, both clinical efficiency and moral integrity will be emphasised. The aim is also to create an understanding of these issues.
+
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Organisation & read TUDA thesis instructions, setup accounts/Latex-project...
+\\ 
+1 & 2 & Planning & Creating a detailed work plan.
+\\ 
+1 & 3-4 & Overview & Get an overview of the topic.  \\ 
+\hline
+2 & 5-6 & Literature research & Searching for literature. 
+\\ 
+2 & 7 & Organizing the literature & Selecting and organizing qualitative literature.
+\\ 
+2-3 & 8-9 & Literature Evaluation & Critical review and selection of literature. \\ 
+\hline
+3 & 10 & Preparation  & Preparation for interviews.  
+\\ 
+3 & 11 & Interview & Conduct interviews.
+\\ 
+3-4 & 12-14 & Collect Data/ Preparation & Collect data, Preparing and pre-analyzing the collected data. \\ 
+\hline
+4 & 15 & Analysis & Compare and analyse theoretical and practical experience.
+\\ 
+4 & 16 & Discussion & Write a Discussion.
+\\
+\hline
+5 & 17-18 & Writing Result & Writing the results chapter based on the data.
+\\ 
+5 & 19 & Conclusion &  Write final conclusion based on the last two step
+\\ 
+5 & 20 & Finalizing & Work out final things, like summary.. \\ 
+\hline
+6 & 21 & Full Revision & Editing and reviewing all chapters \\ 
+6 & 22 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 23-24 & Buffer time/Submission & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+ChatGPT \footnote{\url{https://chatgpt.com/}} and DeepL\footnote{\url{https://www.deepl.com}} were used for the linguistic revision of this work.
+
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

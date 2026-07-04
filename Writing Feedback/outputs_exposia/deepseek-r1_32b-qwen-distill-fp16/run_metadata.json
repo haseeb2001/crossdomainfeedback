@@ -1,0 +1,26 @@
+{
+  "input": "./Exposia/exposes/",
+  "model": "deepseek-r1:32b-qwen-distill-fp16",
+  "approach": "both",
+  "approaches_resolved": [
+    "unified",
+    "multi_agent"
+  ],
+  "limit": 55,
+  "timeout": 300,
+  "cleanup_every": 3,
+  "resume": true,
+  "thinking": false,
+  "timestamp": "2026-03-28T23:02:47.450298",
+  "n_samples": 55,
+  "framework": {
+    "dimensions": [
+      "Problem_RQ",
+      "Literature_Theory",
+      "Methodology",
+      "Writing_Quality"
+    ],
+    "n_criteria": 24,
+    "max_total": 33
+  }
+}

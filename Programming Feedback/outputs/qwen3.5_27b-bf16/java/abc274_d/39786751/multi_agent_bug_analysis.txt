@@ -1,0 +1,33 @@
+BUG LOCATION: 33-56
+CODE: 
+```java
+		switch(whichXY) {
+		case 1:
+			for(int j = 10000 - maxRangeX;j < 10001 + maxRangeX; j++) {
+				//System.out.println(dpX[j][i - 2]);
+				if(dpX[j][i - 2]) {
+					dpX[j + a][i] = true;
+					dpX[j - a][i] = true;
+				}
+			}maxRangeX += a;
+			whichXY *= (-1);
+			lastX = i;
+			break;
+			
+		case -1:
+				for(int j = 10000 - maxRangeY;j < 10001 + maxRangeY; j++) {
+					if(dpY[j][i - 2]) {
+						//System.out.print("j" + j + "a" + a);
+						dpY[j + a][i] = true;
+						dpY[j - a][i] = true;
+					}
+				}
+				maxRangeY += a;
+				whichXY *= (-1);
+				lastY = i;
+				break;
+		}
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly initializes `whichXY` to -1 and uses `i-2` as the previous state index, causing the first iteration (i=2) to read from an uninitialized state (index 0) and skip the correct transition from the initial state at index 1, while also failing to alternate axes correctly starting from the second segment.
+FIX: Initialize `whichXY` to 1 (or handle the first step separately), change the previous state index from `i-2` to `i-1`, and ensure the loop correctly processes the alternating X and Y movements starting from the second segment.

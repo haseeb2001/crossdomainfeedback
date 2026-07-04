@@ -1,0 +1,15 @@
+BUG LOCATION: 33-38
+CODE: 
+```java
+    private static void dfs(int current) {
+        for (Integer next : g[current]) {
+            if (done.contains(next)) continue;
+            done.add(next);
+            dfs(next);
+        }
+        ans.add(current);
+    }
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The DFS traversal adds the current node to the result list *after* visiting its dependencies, which produces a reverse topological order (dependencies appear before dependents in the list), but the problem requires the reading order where dependencies must be read *before* the book that depends on them, meaning the current node should be added *before* its dependencies in the output sequence (or the list should be reversed).
+FIX: Change the logic to add the current node to the answer list *before* recursively visiting its dependencies, or reverse the `ans` list before printing.

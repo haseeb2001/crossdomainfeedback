@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of using dynamic programming to track reachable coordinates, which is the correct approach for this problem. However, your implementation contains a critical logic error in the state transition loop that prevents the algorithm from correctly processing the sequence of moves.
+
+The bug occurs in your switch statement where you initialize `whichXY` to -1 and reference the previous state using `i-2`. This causes the loop to skip the valid transition from the first segment to the second, effectively reading from an uninitialized state. Additionally, starting with -1 misaligns your axis alternation, causing the code to attempt Y-moves when it should be processing X-moves for the second segment.
+
+Conceptually, you misunderstood how the state index should propagate through the sequence. Since each segment $i$ depends directly on the result of segment $i-1$, your code must read from `dp[i-1]` rather than `dp[i-2]`. Furthermore, the first segment is fixed along the X-axis, so your alternation logic must start by processing the second segment as a Y-move, not an X-move.
+
+To fix this, initialize `whichXY` to 1 to correctly represent the first move direction, and change your state reference from `i-2` to `i-1` in both cases. Ensure your loop updates the current state based on the immediately preceding step so that the alternating X and Y movements are calculated correctly from the very first transition.

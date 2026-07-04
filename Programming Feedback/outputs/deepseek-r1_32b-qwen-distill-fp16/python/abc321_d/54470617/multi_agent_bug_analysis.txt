@@ -1,0 +1,22 @@
+The primary bug in the student's code is an off-by-one error in the binary search loop. The condition `A[i] + B[m] <= P` incorrectly uses `B[m]`, which should be replaced with `S[m]` to correctly compute the sum of prices up to index `m`. Additionally, the variable `r` is initialized as `M`, but it should be `len(B)` since `B` has length `M`.
+
+BUG LOCATION: Lines 10-12
+CODE:
+```python
+if A[i] + B[m] <= P : l = m
+else : r = m
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The binary search incorrectly uses `B[m]` instead of the prefix sum array `S`.
+FIX: Replace `B[m]` with `S[m]`.
+
+BUG LOCATION: Line 9
+CODE:
+```python
+r = M
+```
+ERROR TYPE: Off-by-One
+ROOT CAUSE: `M` is the length of `B`, but indices go up to `M-1`.
+FIX: Change `r = M` to `r = len(B)`.
+
+The corrected code should use the prefix sum array correctly and adjust the binary search bounds.

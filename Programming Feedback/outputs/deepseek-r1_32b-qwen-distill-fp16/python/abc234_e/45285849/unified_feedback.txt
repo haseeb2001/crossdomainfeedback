@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you generate arithmetic numbers. Specifically, the way you're constructing digits by incrementing `number` with `l` doesn't correctly model the arithmetic sequence of digits.
+
+The conceptual misunderstanding here is that an arithmetic number requires each digit to form an arithmetic progression, where the difference between consecutive digits is constant. However, your code incorrectly treats the entire number as a single value being incremented, rather than treating each digit individually and ensuring their differences are consistent.
+
+To fix this, you need to generate numbers by explicitly constructing each digit based on a starting digit `d` and a common difference `l`. For example, for a 3-digit number starting with `d=1` and `l=2`, the digits should be `[1, 3, 5]`, forming the number `135`. This approach ensures that each digit follows the arithmetic progression rule.
+
+Additionally, you should handle cases where digits might go out of bounds (e.g., negative or greater than 9) by checking each digit individually before constructing the number. This will ensure all generated numbers are valid and meet the problem's requirements.

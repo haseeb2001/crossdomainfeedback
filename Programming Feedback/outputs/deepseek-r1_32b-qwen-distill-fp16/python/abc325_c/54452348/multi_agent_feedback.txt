@@ -1,0 +1,20 @@
+Your approach to solving the problem using Union-Find is a good start! However, there's an issue with how the `find` function handles non-sensor cells and path compression.
+
+The bug is in the `find` function (lines 25-30). The function incorrectly returns `-2` for non-sensor cells, which are marked as `-2`. This prevents proper union operations between sensors because it treats non-sensor cells as valid parents. Additionally, the path compression logic isn't correctly implemented.
+
+The conceptual misunderstanding is that the Union-Find structure should only process sensor cells (marked as `-1`) and ignore non-sensor cells. Non-sensor cells shouldn't be part of any group or union operation. The `find` function needs to handle this distinction properly.
+
+To fix this, modify the `find` function to:
+1. Only process sensor cells.
+2. Use proper path compression for efficient lookups.
+
+Here's how you can adjust the code:
+
+```python
+def find(x):
+    if mtx[x] != x:
+        mtx[x] = find(mtx[x])
+    return mtx[x]
+```
+
+This change ensures that only sensor cells are processed, and path compression is correctly applied. Keep up the good work, and let me know if you have any questions!

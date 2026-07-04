@@ -1,0 +1,113 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Holographic AI Assistants}
+\subtitle{Realigning the human perception of an AI Assistants with their capabilities}
+\author{Cassandra Blankenship}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2308577}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+Adoption of artificial intelligence (AI) technologies has reached a tipping point across domains. In many scientific endeavours AI is now a core part, like in natural language processing or computer vision. This however can not be said for user focused applications. While AI certainly gained in popularity through \textit{ChatGTP, Midjourney} and the like, applications that can not simply rely on the novelty of using AI are still largely seen as annoying or untrustworthy. AI-based chat bots still frequently fail to meet customer expectation\cite{AI-based_chatbots_in_customer_service_and_their_effects_on_user_compliance} and AI assistants often can't shake the connection to their impersonal, dry and quite frankly gimmicky predecessors like Alexa and Siri. All this in spite of the massive improvements in AI that we have seen in the last decade, especially with Large Language Models (LLMs) like GPT-4 or Claude \cite{A_Survey_of_Large_Language_Models}. \\
+So the question now becomes, how does one realign the user perception with the actual power of these systems?
+
+The most promising approach to raise perceived capabilities, that isn't improving the AI model outright, has been anthropomorphising AI systems. Giving AI traits usually associated with humans increases trust and loyalty towards them \cite{Virtual_Customer_Service_Agents:_Using_Social_Presence_and_Personalization_to_Shape_Online_Service_Encounters}. This is already being done in many ways, for example Alexa and Siri both have a female voice and name, but evidently not enough. \\
+While human voices as well as avatar pictures do increase perceived sociability \cite{Virtual_Customer_Service_Agents:_Using_Social_Presence_and_Personalization_to_Shape_Online_Service_Encounters},the next step forward is for our virtual assistants to come to life through holographic projections. Lending AI a physical presence through holograms might be the key step in building the next generation of AI, by realigning our perception of these models with their usefulness.
+
+This study will focus on this aforementioned gap by posing the following research questions:
+\begin{description}
+    \item[\textbf{Research Questions:}] How much does providing an anthropomorphic visual representation improve the perceived capabilities of an AI system?
+\end{description}
+\begin{itemize}
+    \item How do augmented, virtual, and mixed reality compare to simple picture avatars, in regards to fostering social presence? 
+    \item How does the level of realism impact this perception?
+\end{itemize}
+
+\chapter{Approach}
+In the last decades there has been a massive increase in scientific as well as commercial incentive to design social conversational agents (CAs)%, that can be trusted in
+\cite{Towards_Designing_Cooperative_and_Social_Conversational_Agents_for_Customer_Service}. This can decrease cost while providing better and more personalized services. Actors that have greater social presence are also linked with greater customer satisfaction \cite{Virtual_Customer_Service_Agents:_Using_Social_Presence_and_Personalization_to_Shape_Online_Service_Encounters}.
+
+The demand for conversational agents is not limited to working with customers. The educational sector has long been experimenting with AI assistants. Be it in museums or classrooms, chatbots have seen a general increase in e-learning applications \cite{Self-regulated_learning_with_approximate_reasoning_and_situation_awareness}. In this use AI assistants create an interactive learning experience and take on the role of a one-to-one interaction with a teacher \cite{Chatbot:_An_Education_Support_System_for_Student}. In such a context the social connection one feels has a crucial impact on learning speed and motivation. 
+
+These endeavours rarely exceed a simple 2d avatar. So the question now becomes, does this trend of  more human like characteristics leading to a better response in users continue into the third dimension?
+
+The technologies to facilitate this kind of social conversational agent fall into three main categories:
+\begin{description}
+    \item[\textbf{Virtual Reality:}] Virtual Reality systems like the \textit{Meta Quest} completely replace ones vision with a virtual rendering, allowing for immersion and versatility.  
+    \item[\textbf{Augmented and Mixed Reality:}] Augmented and mixed reality systems like the \textit{Microsoft HoloLens} enrich your view of the real world with digital assets. Where AR mostly uses visuals overlays that are fixed to screen space, mixed reality often uses tracking to place objects into the world.
+    \item[\textbf{Stationary Projections:}] Stationary Projections use techniques like pepper ghost pyramid projection to project a 3d image in real life. This has the advantage of removing the need for clunky headsets or glasses, but confine the 3d model to a single spot.
+\end{description}
+
+This paper will mostly focus on the first two categories, as they are more suited for AI assistants. This is due to most needing to be accessible at all times and therefore relying on portability. 
+Because of this, wearable solutions are preferred for AI assistants
+
+In museums and cultural heritage sites there have already been successfully combinations of both chatbots and holographic displays\cite{A_Survey_of_Augmented_Virtual_and_Mixed_Reality_for_Cultural_Heritage}. When integrated into their pedagogy, it has been shown that augmented and mixed reality can enhance the sense of presence as well as aid in the learning process \cite{Discovering_Leonardo_with_artificial_intelligence_and_holograms:_A_user_study}.
+
+When considering which technology to choose, the perceived capabilities may also depend on the type of problem that is to be solved. In the context of more educationally focused uses, different technologies are usually chosen dependent on the use case \cite{A_Survey_of_Augmented_Virtual_and_Mixed_Reality_for_Cultural_Heritage}.
+This is important as it is likely that the perceived capabilities may also depend on the fit of the AI system to the problem that is being solved.
+
+\newpage
+
+To help understand how much the presentation impacts the perceived capabilities of an AI system (\textbf{RQ1}), a user study will be conducted. In this study users will be given a task, that is to be solved with the help of an AI system. The users then will interact with the same AI system using different representations to solve the task. The participants of the study will be of mixed age, gender and social background. This is important, as the domain of holographic AI assistants encompasses anywhere from schools to home assistants. 
+\\
+The different representations will range from only using audio, to using avatars in form of pictures up to 3d holographic avatars and spanning both VR and AR (\textbf{RQ1.1 \& RQ1.2}). The visualisation as well as task will be randomized, all while using the same underlying LLM to isolate the impact of the different representations.\\ 
+The study will be conducted as a blind experiment, meaning the participants won't know the actual research questions before they give their answers.
+
+To evaluate the experiment, the users will rate their experiences on a 5-point Likert scale for each of the different AI systems. On top of that they will also give free form text feedback, too gain both quantitative and qualitative data.
+
+It has been shown\cite{Development_of_Human-Computer_Interaction_for_Holographic_Ais} that previous experience with AR, or systems like it, can increase the adoption speed and impact the baseline attitude towards such systems. Because of this, the survey will also contain a section to evaluate the participants prior interaction with systems like Augmented and Virtual Reality as well as AI in general. This will try to minimize the effect of bias for or against AI assistants, but it will not be removed entirely.\\
+Another limitation will be the avatars used for the advanced AI visualisations, as these technologies are still being developed and are therefore hard to get a hold of.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Review & Searching for relevant literature, initial analysis \\ 
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5 & Concept Development & Drafting qualitative and quantitative questions \\
+2 & 6-7 & Scenario Planning & Designing the mock 3d avatars \\
+2 & 8 & Study Preparation & checking test setup for working soft- and hardware\\ 
+\hline
+3 & 9 & Administration & Acquiring/lending AR and VR headsets\\
+3 & 9-10 & Recruitment & Selecting and acquiring participants \\
+3 & 11 & Data Collection & Conducting the user study \\ 
+3 & 12 & Data Preparation & Preparing and pre-analyzing the collected data \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & Detailed analysis of the free-form texts \\ 
+4 & 15-16 & Quantitative Analysis & Analysis of quantitative results \\ 
+\hline
+5 & 17 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 18 & Discussion & Interpretation of results in a scientific context \\ 
+5 & 19 & Methodology Review & Revising and finalizing the methodology \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}

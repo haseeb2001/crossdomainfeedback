@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of Breadth-First Search by correctly implementing a queue and map to explore state transitions, which is a great foundation for solving shortest path problems on graphs.
+
+However, your solution contains a logic error in the main loop where you simulate every possible swap to find the target string. While your BFS correctly finds the minimum steps, it is computationally inefficient because it treats this as a generic graph traversal problem rather than leveraging the specific mathematical properties of permutations.
+
+The core misunderstanding is that the minimum number of adjacent swaps required to transform one permutation into another is exactly equal to the number of inversions between them. Your current approach explores up to 5,040 states, whereas the optimal solution calculates the answer directly by counting how many pairs of characters are out of order relative to the target string "atcoder". This transforms the problem from an exponential search into a simple linear or near-linear calculation.
+
+To fix this, replace your entire BFS simulation with an algorithm that counts inversions. Specifically, map each character in your input string to its target index in "atcoder", create an array of these target indices, and then count the number of pairs where a larger index appears before a smaller one. This direct calculation will provide the correct answer instantly without needing to generate intermediate strings.

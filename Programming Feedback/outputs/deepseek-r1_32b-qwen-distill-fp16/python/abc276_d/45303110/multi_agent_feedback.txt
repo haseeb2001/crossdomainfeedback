@@ -1,0 +1,9 @@
+Your approach to solving the problem is commendable. You correctly identified the need to reduce each element by dividing it by factors of 2 and 3, and you also considered calculating the GCD to simplify the problem.
+
+However, there's a critical bug in your code that affects how you handle division by 3. Specifically, in the loop where you divide by 3, you mistakenly use `a //= 2` instead of `a //= 3`. This mistake leads to incorrect counts for divisions by 3 and can cause elements to not be reduced properly.
+
+The conceptual misunderstanding here is that dividing by 3 requires using `a //= 3`, not `a //= 2`. Using the wrong division operation means you're not correctly removing factors of 3, which can lead to infinite loops or incorrect results when checking if all elements can be equalized.
+
+To fix this issue, simply replace `a //= 2` with `a //= 3` in the loop where you handle divisions by 3. This change ensures that each element is properly reduced by its factors of 3, allowing the algorithm to work as intended.
+
+Keep up the good work, and remember to carefully review your code for such small but critical errors!

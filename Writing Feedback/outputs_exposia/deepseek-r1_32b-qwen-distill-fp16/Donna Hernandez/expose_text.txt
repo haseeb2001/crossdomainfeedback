@@ -1,0 +1,162 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Analyze Sitting Places for Holographic AI's}
+\subtitle{Using procedual generation and deep learning to find the right sit}
+\author{Donna Hernandez}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2831206}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+When you're talking to a good friend, does that friend stand in a random corner of the room? The answer is probably no.\\
+Holograms of AI assistants aim to enable lifelike interactions with a convincing interface. With today's technology, head-mounted displays come pretty close to this goal, which is why I would like to limit this work to these devices.\\
+While the spatially coherent assignment of points within real-time recordings works well, the interpretation of the meanings of these points is difficult. This is enough to place the agent in a place. However, this only seems to be copied in. In order to get a convincing result, the environment must be able to be captured in its basic features so that our agent can fit naturally into the environment and thus simulate the appearance of interaction with it.\\
+Why does this matter?\\
+For holograms to be accepted, people must be able to interact with them in a natural way. This enables the use of AI in environments that require a high level of empathy, such as therapists or in elderly care. Therefore, seating analysis becomes a necessary step for natural interaction.\\
+How can we determining the orientation and dimensions of a suitable sitting place?\\ This involves extracting key metrics such as the sitting plane's inclination, position, and dimensions to ensure the AI assistant hologram is realistically posed on the sitting place. This specific focus not only enhances the assistant’s natural interaction capabilities but also contributes to the broader challenge of embedding virtual agents into physical environments in a coherent and realistic manner. Our methodology will include pose estimation for orientation determination, and geometric transformations for aligning the data to the ground plane. Challenges such as occlusions or unclear geometry will be mitigated through advanced computer vision techniques and multi-view analysis, where applicable.\\\\
+\textbf{How was it dealt with the problem so far}\\
+Current methods can reliable detect objects and its bounding box with a "You only look once"-Approach \cite{Chen2023}. But analyzing the exact parameters of a sitting place, so you can place a virtual character on it, does not seem to be well researched at the moment.
+\begin{itemize}
+    \item AI Agents doesn't know how to make use of the surroundings
+    \item Sitting places can be occluded or out of view
+    \item Sitting places can differ violently in appearance
+    \item Hand crafted image annotations can be imprecise and labour intensive
+\end{itemize}
+\textbf{Research question}\\
+Can procedurally generated datasets be effectively used to train deep learning models for detecting and retrieving key parameters of sitting places, such as orientation and dimensions, in real-world images?\\
+This question can be broken down to the following sub questions:
+\begin{itemize}
+    \item How are sitting places composed?
+    \item How do we annotate these?
+    \item What model represents sitting places accessible for use of character placement?
+    \item Which layers do we need for deep learning?
+    \item How to make the image data digestable for deep learning?
+    \item Which criterias must a good sitting place fulfill?
+\end{itemize}
+
+\chapter{Approach}
+\textbf{State of the art}\\
+The current State of the art can identify, locate and place 3D bounding boxes on objects in a scene, with relative cheap devices, by leveraging the work to external servers \cite{Chen2023}. We want to extend the functionality to refine this data, to get exact metrics of the potentially found sitting place, as the current approach stops at finding the 3d bounding box. Procedural generation in reinforcement learning shows promising results to train our model, so we want to use this method as encouraged \cite{cobbe2020}. \\\\
+\textbf{Generate annotated data}\\
+We procedural generate our annotated data in several steps like in \ref{fig:ProcGen}.
+\begin{enumerate}
+    \item \emph{Annotate:} Generate random metrics for the sitting place. These are of interest for the placement of the hologram.
+    \item \emph{Compose:} Compose the sitting place out of random selected components with different materials.
+    \item \emph{Add noise:} Add unrelated stuff to our sitting place to improve stability. This step can be skipped at first, to not overwhelm the model.
+    \item \emph{Render:} Render the sitting place from different angles and environments, with the help of photo realistic renderers like Blender \cite{blender}.
+\end{enumerate}
+\begin{figure}[h]
+\includegraphics[width=8cm]{procedual_generation.eps}
+\caption{Procedural generation process}
+  \label{fig:ProcGen}
+\end{figure}
+\textbf{Train a model with reinforcement learning}\\
+To guess all parameters exactly by looking at a image once is very hard. To check how far you are from the solution by directly comparing your guess with the image is manageable. So we want to train a model that gives us the direction to the solution. Than we can hopefully converge the parameters from a wild guess of a precalculated bounding box \cite{Chen2023} to a exact fit by feedback looping our trained model. Additionally, this approach might have the advantage that we can transfer our method from a YOLO (You only look once) principle to a video stream to react to temporal changes. \\
+We can orientate our iterative refinement process like in \cite{Pirinen2018DeepRL} shown.\\
+We want to split the sitting place in several planes like the annotations of \ref{fig:ProcGen}. We project the image data limited by these planes to square images, so we can incorporate our current estimate into the image data to have our model check its validity. These serve as our input for our model. The output should be the estimated deviations of the parameters from the true solution. How we can best weight the results from the different planes of the sitting place to improve our estimates is under further investigation.\\\\
+\textbf{Challenges}\\
+\begin{itemize}
+    \item This model must be validated with real images, if the procedural generated data can be used in real scenarios.
+    \item Trained model could converge unstable
+    \item Crafting 3D Parts and Material for composing sitting places can be time consuming
+    \item Discrepancy between real world images and digital images could be to great
+    \item Algorithm could be to hardware intensive for AR-Devices
+    \item Model could be easily confused with unrelated things on the image
+\end{itemize}
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & \makecell[l]{
+• Refine tasks and research questions\\
+• Make detailed work plan with milestones\\
+• Plan for the supervisor's requirements
+}\\ 
+\hline
+1 & 2-3 & Literature Evaluation & \makecell[l]{
+• Search for "procedural generation", \\
+"reinforcement learning"\\
+• Setup and use tools to organize the bibliography\\
+• Select and review papers in relevance to the topic
+}\\ 
+\hline
+1 & 4 & \makecell[c]{Theoretical Framework\\and methodology} & \makecell[l]{
+• Develop theoretical concepts for procedural generation\\
+and the reinforcement learning\\
+• Draft pipeline for procedural generation and model\\
+structure based on given YOLO-based bounding box 
+} \\ 
+\hline
+2 & 5-6 & Procedural Dataset Creation & \makecell[l]{
+• Define procedural parameters \\
+• Model and collect data for sub models and materials\\ 
+• Generate synthetic data with a tool for 3d rendering
+} \\ 
+\hline
+2 & 7-8 & Model Implementation & \makecell[l]{
+• Implement reinforcement learning model structure\\
+with tools like TensorFlow or PyTorch\\
+• Integrate synthetic datasets\\ 
+• Initial tests
+} \\ 
+\hline
+3 & 9-10 & Model Training & \makecell[l]{
+• Train the model on synthetic datasets \\
+• Adjust hyperparameters\\ 
+• Document results and identify shortcomings 
+} \\ 
+\hline
+3 & 11-12 & Validation on real data & \makecell[l]{
+• Collect a small set of real world data samples \\
+• Apply the model to real world data\\ 
+• Address gaps between synthetic and real-world results
+} \\ 
+\hline
+4 & 13-14 & Qualitative Analysis & \makecell[l]{
+• Examine the model’s outputs to understand its\\ decision-making process. \\
+• Identify and understand edge cases where the\\ model struggles\\ 
+} \\ 
+\hline
+4 & 15-16 & \makecell[c]{Quantitative Benchmark} & Perform statistical analysis of model performance. \\ 
+\hline
+5 & 17 & Result Analysis & Write results with detailed analysis and visualizations. \\ 
+\hline
+5 & 18 & Discussion and Drafting & Interpret results, revise methodology and finalize chapters. \\ 
+\hline
+5 & 19-20 & Editing and Submission & Conduct thorough reviews and prepare for submission. \\ 
+\hline
+6 & 21-24 & Buffer time & \makecell[l]{
+• Illness\\
+• Complications\\
+• Vacation
+} \\ 
+\hline
+\end{tabular}
+
+This text has been partially revised linguistically with a LLM.

@@ -1,0 +1,212 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{The role of gender in intelligent virtual assistants and its impact on reducing task load}
+\subtitle{Studying the effects of gender in the desert survival problem scenario}
+\author{Kaitlin Wright}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2730611}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+The desert survival problem is a team building exercise, in which participants rank 15 survival items by relevance in helping them during a survival situation.\cite{lafferty_desert_1974}\cite{noauthor_desert_nodate}
+Using this exercise, research indicated that intelligent virtual assistants can increase task performance. Moreover, providing an embodiment does so by keeping the perceived task load lower than by having a voice-only assistant.\cite{kim_reducing_2020}
+In the past years, different variations of this setting were studied to explore what variables have an effect when interacting with virtual assistants utilizing augmented or virtual reality (AR/VR) and how.\cite{kim_reducing_2020}\cite{chidambaram_designing_2012}\cite{walker_influence_2019}\cite{takayama_im_2009} It appears though, that effects of gender on the embodied virtual assistant haven't been explored to this day. %One group of researchers found no significant effect of gender regarding the perceived competence, warmth or pleasure in a voice-only scenario\cite{kim_effects_2019}, whereas others found significant impact regarding perceived intelligence but not on how much the persuasiveness is affected by gender when testing robots.\cite{chidambaram_designing_2012}
+A literature review from 2022 found several variables regarding gender that should be explored through experimental approaches, but haven't yet.\cite{craiut_is_2022} Advances in this field can help in understanding how people interact with virtual assistants and how this interaction can be optimized and improved. This research aims to close part of the gap in this field by using an experimental approach to test the effects of gender in the desert survival problem scenario by answering the following questions:
+
+\textbf{Research Questions} \\
+\textbf{RQ1:} - What effect does the gender of the embodied virtual assistant have on task load and acceptance?
+\begin{itemize}
+    \item \textbf{Sub-RQ1.1:} - What effect does the gender have regarding perceived task load?
+    \item \textbf{Sub-RQ1.2:} - What effect does the gender have regarding accepted change suggestions?
+    \item \textbf{Sub-RQ1.3:} - What effect does the gender have regarding perceived friendliness, competence and helpfulness?
+\end{itemize}
+
+\chapter{Approach}
+
+Current research has studied numerous variables regarding virtual assistants and how they are perceived. 
+It was discovered by Osmers et al. \cite{osmers_role_2021} that human representations seem to have a positive impact on the social presence of a virtual assistant.
+Guo et al. \cite{guo_collaborating_2024} studied the effects of assistants having a similar voice and appearance to the participant, concluding a higher co-presence and perceived intelligence but also more eeriness with a self similar appearance.
+Studying the effect of appearance on robots, Strathearn and Ma \cite{strathearn_modelling_2020} concluded that younger participants preferred younger looking robots for interaction and more senior ones older looking versions.
+According to the results of Nam et al. \cite{nam_watch_2024}, perceived usefulness and satisfaction and acceptance of virtual assistants is enhanced with providing expression. It was explicitly stated that gender implications were not part of the experiment. \\
+\\
+Of course, gender was part of past research in the domain of virtual assistants:
+Kim et al. \cite{kim_effects_2019} studied the effects of gender and relationship type on conversational Agents and concluded no significant effects of gender regarding competence, warmth or pleasure. It was stated, that this is contrary to past research. The experiment also studied casual conversation with voice agents, not embodiment or solving of tasks.
+The effects on gender when helping in a quiz assignment was studied with text-chat-based agents by Pfeuffer et al. \cite{pfeuffer_mr_2019}. It was concluded, that female representations were perceived more competent than male representations in male knowledge fields, with the hint that this result could vary when interfacing over a longer period of time.
+That gender is an important trait was concluded in a literature review conducted by Craiut and Iancu \cite{craiut_is_2022}. Variables affecting perception and competence of gendered technology were identified in the research, with the comment that future research can explore these variables in an experimental approach. \\
+\\
+The desert survival situation scenario was also part of past studies:
+Kim et al. \cite{kim_reducing_2020} showed, that embodied and voice-only assistants improve scores in the scenario, with the embodied assistant doing so by having a better task load, higher social presence and higher social richness. 
+Bodily cues also seem to have a high effect on getting participants to change their ranking compared to no cues and vocal cues, a study by Chidambaram et al. showed \cite{chidambaram_designing_2012}.
+Walker et al. \cite{walker_influence_2019} also showed that an equally sized avatar is significantly more influential than a small-sized one.
+And lastly, a disagreeing robot was shown to be more change-inducing than an agreeing one, according to Takayama et al. \cite{takayama_im_2009}.\\
+\\
+The desert survival situation is great to compare results with other research to see, what effect changes have on embodied virtual assistants. Gender was also part of past research. However, it was studied with chat or voice-based agents \cite{kim_effects_2019} \cite{pfeuffer_mr_2019} or with the lack of experimental approaches \cite{craiut_is_2022}. Existing research also lacks studying the gender of embodied virtual agents in specific scenarios, like the desert survival task, but could prove beneficial for understanding how to improve the effectiveness and acceptance of intelligent virtual assistants. Research shows, that gender can have a substantial effect on tasks and perceived properties. \cite{craiut_is_2022} This research aims to provide valuable insight into this through an experimental approach.\\
+\\
+To better understand the effects of gender in terms of task load and acceptance, the desert survival problem is a great tool. It puts participants in a situation where the virtual assistant can help in achieving a better score, but is also dependent on the participant to listen to the assistant and agree. \cite{kim_reducing_2020} \\
+\\
+Craiut et al. \cite{craiut_is_2022} also emphasize on the role of stereotypes when it comes to gender. As the assistants will not be answering differently depending on their gender, varying scores are expected to appear because of these stereotypes.\\
+\\
+This study will conduct a within-subjects-study based on the desert survival problem. Participants will be placed into one of three conditions: 1. (Control) The intelligent virtual assistant will be embodied by a gender-neutral model and no voice (text-output) 2. (Same gender) The intelligent virtual assistant will be embodied by a model and voice of the same gender 3. (Opposite gender) The intelligent virtual assistant will be embodied by a model and voice of the opposite gender.
+
+First, cards for the desert survival problem will be designed and printed. Then, using existing models like Microsoft rocket box \cite{gonzalez-franco_rocketbox_2020} a working AR visualization of the assistant will be implemented for the Microsoft HoloLens\footnote{https://www.microsoft.com/hololens} using Unity\footnote{https://unity.com}, as it is being used by the TU Darmstadt.\\
+Once the functionality is implemented, a system will be developed to 1. get the current state of the desert survival problem through a user interface, 2. input the state, and the solution into ChatGPT\footnote{https://chatgpt.com/} LLM, 3. Revise the prompt to return a dialog text hinting the participant on what to improve with relative position updates like "move XXX higher/lower", 4. Convert the text to speech using text to speech functionality from OpenAI \footnote{https://help.openai.com/en/articles/8555505-tts-api} if not in the control group and 5. Play the audio to the participant through the HoloLens or show the text output.\\
+\\
+During the experiment, participants will then be assigned to one of 6 groups, determining the order of the conditions they will be participating in (Counterbalanced design). Each condition will be time-limited to 10 minutes. The virtual assistant will give a hint after each passed minute. During the experiment, the current state of the survival items will be input to the developed software by a human assistant in another room, seeing the current state through a camera mounted facing down on the desert survival problem setup. The assistant will also note the number of by changes, the Virtual Assistant proposed, and the participant accepted / followed. After participants concluded a condition, they will answer a survey regarding their experience. The survey will contain questions of the NASA-TLX (Task load) questionnaire \cite{hart_nasa-task_2006} (RQ1.1) and questions regarding helpfulness, friendliness and competence on a scale from one to seven (RQ1.2). \\
+\\
+After the experiment has concluded, the results will be evaluated. The task load will be calculated by summing the weighted sub-dimension scores as done by Kim et al.\cite{kim_reducing_2020} and established for the NASA-TLX questionnaire\cite{hart_nasa-task_2006} (RQ1.1). The questions regarding helpfulness, friendliness and competence will be evaluated using a student T-test (RQ1.2). The values collected for the accepted changes count will be evaluated using analysis of variance (ANOVA) (RQ1.3). This will allow the evaluation of this experiment and understanding of the effects of gender in this scenario.\\
+\\
+The target population of participants will focus on students of TU Darmstadt, due to the participants having to physically attend the experiment. The expected participant count is at least 30. Data analysis and questions have been selected similar to Kim et al.\cite{kim_reducing_2020} to achieve comparability and rely on proven methods to conduct this experiment. Because of time constraints, manual updating of the current state of items was chosen over automatically recognizing it through the HoloLens cameras. To conduct this study, access to a room to conduct the experiment, the HoloLens and OpenAI API is required and should be guaranteed beforehand.\\
+\\
+Potential difficulties could arise in the development of the software and AR model. Technical difficulties that haven't been accounted for beforehand are possible. Other difficulties could arise with recruiting participants. To mitigate part of this risk, buffer weeks have been implemented into the schedule.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & DSP Material & Design/Print desert survival problem cards \\ 
+1 & 1 & 3D Models & Collecting 3D Models for embodiment \\ 
+1 & 2-4 & AR Implementation & Developing the AR model \\ 
+\hline
+2 & 5 & TTS and ChatGPT & Developing the TTS and ChatGPT functionality \\
+2 & 6 & Buffer & Buffer to account for unexpected delays \\
+2 & 7 & Experiment preparation & Drafting Evaluation questions and setting up google form \\
+2 & 8 & Documentation & Current progress, Part of Methodology, other \\
+2 & 8 & Recruitment & Starting with the recruitment of participants \\
+\hline
+3 & 9-10 & Recruitment & Recruitment and selection of participants \\ 
+3 & 11-12 & Experiment & Conducting the experiment \\ 
+\hline
+4 & 13 & Pre-Analysis & Pre-analyzing / Preparing the collected data \\
+4 & 14-15 & Qualitative Analysis & Detailed analysis of qualitative data \\ 
+4 & 16 & Buffer & Buffer to account for unexpected delays \\ 
+\hline
+5 & 17 & Results & Write the results chapter with the data collected \\ 
+5 & 18 & Interpretation & Discussion chapter interpreting the results \\ 
+5 & 19 & Methodology & Writing the methodology chapter \\ 
+5 & 20 & Revision & Reviewing all chapters, finishing first version \\ 
+\hline
+6 & 21 & Format and Proofreading & Last changes, proof-reading and finalization \\ 
+6 & 22-23 & Submission & Uploading submission, printing if required, Buffer \\
+6 & 24 & Buffer & Buffer to account for unexpected delays \\
+\hline
+\end{tabular}
+
+\printbibliography
+\textbf{Note:} This work has been created independently and was linguistically revised using DeepL\footnote{https://www.deepl.com} and LanguageTool\footnote{https://languagetool.org}
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

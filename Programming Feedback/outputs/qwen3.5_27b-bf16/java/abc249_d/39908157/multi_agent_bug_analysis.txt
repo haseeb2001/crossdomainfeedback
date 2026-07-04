@@ -1,0 +1,5 @@
+BUG LOCATION: 33
+CODE: int kNum = count[i / div];
+ERROR TYPE: Wrong Variable
+ROOT CAUSE: The code incorrectly uses the loop index `i` (which is an index into the array `a`) instead of the actual value `a[i]` when calculating the quotient `A_i / A_j`.
+FIX: Replace `i` with `a[i]` in the expression so it becomes `count[a[i] / div]`.

@@ -1,0 +1,7 @@
+You demonstrated a solid understanding of the problem by correctly using a frequency array to count occurrences and efficiently iterating through divisors to find valid triplets. This approach is much faster than a brute-force solution and shows good algorithmic thinking.
+
+However, there is a critical error on line 33 where you calculate the count for the third element of the triplet. The code currently uses `count[i / div]`, which incorrectly divides the loop index `i` by the divisor. Since `i` represents the position in the array rather than the actual value stored there, this calculation produces incorrect quotients and accesses the wrong indices in your frequency array.
+
+The root cause is a confusion between array indices and the values they hold. The problem requires checking if the value at index `i` divided by the value at index `j` equals the value at index `k`. Therefore, you must perform the division using the actual number `a[i]`, not the index `i` itself. Using the index leads to logic errors because the index does not represent the magnitude of the number being processed.
+
+To fix this, simply replace the variable `i` with `a[i]` in the expression `count[i / div]`. This ensures you are dividing the actual value from the sequence by the divisor, allowing you to correctly look up the frequency of the resulting quotient in your count array. Making this small change will align your logic with the mathematical condition required by the problem.

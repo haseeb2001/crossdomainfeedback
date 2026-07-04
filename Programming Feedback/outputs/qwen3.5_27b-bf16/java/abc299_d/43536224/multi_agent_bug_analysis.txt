@@ -1,0 +1,5 @@
+BUG LOCATION: 36
+CODE: System.out.println(leftPointer);
+ERROR TYPE: Logic Error
+ROOT CAUSE: The program prints the answer without the required `!` prefix and fails to flush the output, causing the judge to not recognize the answer and potentially resulting in a Time Limit Exceeded or Wrong Answer verdict.
+FIX: Replace the print statement with `System.out.println("! " + leftPointer);` and ensure the output is flushed (e.g., by calling `System.out.flush()` or using the `out` PrintWriter correctly).

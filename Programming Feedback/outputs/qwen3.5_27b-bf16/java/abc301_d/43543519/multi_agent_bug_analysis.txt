@@ -1,0 +1,11 @@
+BUG LOCATION: 13-17
+CODE: long t = 1, sum = 0;
+        for (int i = 0; i < s.length; ++i) {
+            if (s[i] == '1') {
+                sum += t;
+            }
+            t *= 2;
+        }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly interprets the binary string by treating the first character (index 0) as the least significant bit (value 1) instead of the most significant bit, causing the calculated value to be the reverse of the intended binary number.
+FIX: Iterate through the string from the last character to the first (or calculate powers of 2 based on `s.length - 1 - i`) to correctly assign bit weights where the leftmost character is the most significant bit.

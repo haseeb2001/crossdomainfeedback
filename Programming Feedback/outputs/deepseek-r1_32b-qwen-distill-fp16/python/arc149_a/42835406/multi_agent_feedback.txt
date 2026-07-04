@@ -1,0 +1,9 @@
+Your approach to solving the problem is creative, and you've made an effort to handle different cases based on the divisibility of M by 2 or 5. However, there's a critical issue in your implementation that affects the correctness of the solution.
+
+The bug lies in how you're handling the number of digits (keta) and updating the remainder (resunit) within the loop. Specifically, when keta is incremented, the way resunit is recalculated doesn't correctly account for the new digit length. This leads to incorrect remainder calculations, causing valid numbers to be missed or invalid ones to be included.
+
+The root of the problem is a misunderstanding of how modular arithmetic works with increasing digit lengths. When you add a new digit (e.g., from 888 to 8888), the remainder isn't simply resunit multiplied by 10; it needs to consider the entire number formed so far. Your current approach doesn't reset or update res correctly when moving to a new keta, leading to incorrect divisibility checks.
+
+To fix this, you need to properly handle each possible digit length up to N. For each length, calculate the remainder from scratch using modular arithmetic, ensuring that you don't reuse previous calculations incorrectly. This means resetting res for each new keta and correctly computing the remainder based on the current number of digits.
+
+With these adjustments, your code should correctly identify all valid X values and select the maximum one as required by the problem statement. Keep up the good work, and let me know if you'd like further clarification!

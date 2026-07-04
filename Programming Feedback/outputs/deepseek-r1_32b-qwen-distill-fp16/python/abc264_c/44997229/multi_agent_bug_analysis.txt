@@ -1,0 +1,27 @@
+The student's code has a bug in how it constructs the `after` matrix. Specifically, when iterating through rows and columns to build the resulting matrix after deletions, the inner loop for columns is incorrectly appending elements to `after_row`, but the outer loop for rows does not correctly handle the construction of each row.
+
+**BUG LOCATION:** Lines 12-16
+**CODE:**
+```python
+for shift_r in range(h1):
+    if bit_r>>shift_r &1==0:
+        after_row=[]
+        for shift_c in range(w1):
+            if bit_c>>shift_c &1==0:
+                after_row.append(a[shift_r][shift_c])
+            after.append(after_row)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The `after_row` is being appended to `after` inside the column loop, which results in each row being added multiple times instead of once per row.
+**FIX:** Move the `after.append(after_row)` outside the column loop so that each constructed row is added only once after processing all columns.
+
+Here's the corrected code segment:
+```python
+for shift_r in range(h1):
+    if (bit_r >> shift_r) & 1 == 0:
+        after_row = []
+        for shift_c in range(w1):
+            if (bit_c >> shift_c) & 1 == 0:
+                after_row.append(a[shift_r][shift_c])
+        after.append(after_row)
+```

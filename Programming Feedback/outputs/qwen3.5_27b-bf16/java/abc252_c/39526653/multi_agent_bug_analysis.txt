@@ -1,0 +1,27 @@
+BUG LOCATION: 33-44
+CODE: 
+```java
+      int sLoop = 0;
+      int stopNum = 0;
+      // temp 数字毎のスロットループ回数確認
+      int tempCount = 0;
+      int tempNum = -1;
+      for(int sIndexCheck = 0; sIndexCheck < num; sIndexCheck++) {
+        if(tempNum != numList.get(sIndexCheck)) {
+          tempNum = numList.get(sIndexCheck);
+          tempCount = 0;
+          continue;
+        }
+        tempCount++;
+        if(tempCount >= sLoop) {
+          sLoop = tempCount;
+          stopNum = tempNum;
+        }
+      }
+      
+      stopNum = tempNum;
+      maxT = sLoop * 10 + stopNum;
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly attempts to find the minimum time by counting consecutive duplicate indices in a sorted list, which fails to calculate the actual time required (which is `10 * (number of reels with index > current_index) + current_index`) and ignores the case where the first element of the list is the optimal stopping point.
+FIX: Replace the loop with logic that iterates through each unique index `k` in the list, calculates the time as `10 * (count of indices in the list greater than `k`) + k`, and updates the minimum time found so far.

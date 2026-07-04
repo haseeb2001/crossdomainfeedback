@@ -1,0 +1,7 @@
+You demonstrated a solid grasp of the greedy strategy by correctly identifying that replacing question marks with ones is beneficial as long as the total remains within the limit. Your logic for iterating through the string and conditionally adding values is fundamentally sound for this type of optimization problem.
+
+However, there is a critical logic error in your initial loop where you calculate the base value of the fixed bits. Specifically, lines 13 through 17 incorrectly treat the first character of the string as the least significant bit with a weight of one. In standard binary representation, the leftmost character is actually the most significant bit, meaning your code is effectively reversing the binary number before processing it.
+
+This misunderstanding causes the calculated sum to represent the reverse of the intended integer, leading to incorrect comparisons against N and wrong final outputs. For example, the string "10" would be interpreted as 2 instead of 4, completely skewing your result. To fix this, you need to adjust how you assign bit weights so that the leftmost character corresponds to the highest power of two.
+
+You should modify your loop to iterate from the end of the string to the beginning, or calculate the power of two based on the formula length minus one minus the current index. By ensuring the first character gets the weight of 2 to the power of length minus one, your greedy approach will correctly construct the largest possible value less than or equal to N.

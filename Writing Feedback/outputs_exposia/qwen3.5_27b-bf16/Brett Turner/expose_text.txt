@@ -1,0 +1,80 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+
+\chapter{Approach}
+
+\textbf{SOTA} 
+
+Neural rendering is a relatively new part of Computer graphics, but there has been immense progress in recent years \cite{Tewari2022}. With many different ways in which it is used, from Neural Radiance Fields(NERFS) and Gaussian Splatting \cite{Qian2024} to more novel approaches like Codec avatars from Meta Platforms, Inc.\cite{Shugao2021}. In comparison, the development of classical human head rendering has been more gradual, with less big breakthroughs in the last couple of years. Instead, older techniques traditionally used in offline applications have increasingly been adopted to a real-time environment. 
+A big example of this is ray tracing, which imitates real light by tracing rays through the scene. In recent years it has been able to be displayed in many modern video games in real-time\cite{deng2017toward}, through the use of hardware acceleration.
+
+It is customary that the novel neural approaches are compared to their classical counterparts \cite{remondino2023critical}, but there has been a lack of research comparing the different methods when it comes to photorealistic avatars. The comparisons that do exist are often secondary aspects of papers that primarily focus on introducing new techniques. 
+This research aims to provide a broader perspective on the subject, with a bigger focus on the strengths and weaknesses of both approaches.
+
+\textbf{Theoretical Framework} 
+
+I have identified three different metrics, which are important to be evaluated when choosing a rendering approach for realistic AI avatars. 
+
+The first is efficiency, which evaluates the performance one can expect when implementing the given method. This is crucial for all real-time applications such as AI avatars, where rendering must occur within tight time constraints.
+
+The second metric is realism. It describes how far away the resulting image is from a real picture of a person, a ground truth. I will use the Structural Similarity Index measure (SSIM)\cite{wang2004image}, which measures how similar two images appear for humans, to get a more accurate evaluation.
+
+The last one is adaptability, which assesses how easy it is to implement and adapt the given method. I will evaluate how much experience is necessary for the implementation of the technique and how easily it is adapted to ones needs.
+
+Evaluating and comparing these metrics allows one to robustly compare the different approaches and draw an accurate conclusion on which methods work best for each use case.
+
+\textbf{Methodology} 
+
+The methodology will combine source research and quantitative methods.
+
+The first step will be to extensively research, analyse and evaluate the most relevant papers on neural rendering and classical rendering relevant to photorealistic avatars. This means I will focus mostly on papers by computer graphics and AI researchers. Presentations by developers, held during conferences like the Game Developers Conference will also be relevant. Once I have an overview I can select comparable methods on both sides. This allows me to apply my theoretical framework to directly compare the approaches.
+
+After having chosen the methods, I will start with my implementation. 
+For the approaches where the creation is based on real pictures, I will use my personal DSLR camera to capture a high-quality scan of a fellow student's head. For the more manual methods, I will try to match the look of the head to the already scanned head.
+
+During this phase, I will take note of any difficulties that arise and will take note of the time it takes to implement. This allows me to better judge the adaptability of each method.
+To test efficiency I will benchmark each method on the Lichtenberg Cluster. This means I will request the Hochschulrechenzentrum(HRZ) of the TU Darmstadt for access. I will use the latency in milliseconds as a unit for measurement. 
+
+After having gathered all the results in a single table in Microsoft Excel, I can move on to evaluate the realism. I will run the resulting image of each method through my implementation of the Structural Similarity Index measure in Python and compare each of them with a ground truth, which I already captured with my DSLR.
+After this phase is over I will go through each method and look at the efficiency, realism and my notes on adaptability, which will allow me to then make a final evaluation and conclusion of each method
+
+In some neural rendering techniques like NeRFs \cite{gao2023nerf}, only the creation of the scene involves a neural network. The actual rendering is done using traditional volume rendering techniques. 
+This will make simple comparisons more difficult because I will also need to take the creation of the classical scene into account. This distinction needs to be made on a case-by-case basis for the most fair comparison.
+Another problem is that the metrics laid out in the framework don't cover everything. An example of this is the amount of data required, which is typically a lot higher on the neural side. I will need to identify issues like these individually as well.
+
+Thus, the theoretical framework should only be taken as a basis for the comparison. Because of this, the final assessment, while based on objective metrics, will be somewhat subjective.
+
+\chapter{Schedule}
+
+\begin{xltabular}{\textwidth}{|c|c|c|X|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+\endfirsthead
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+\endhead
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2-3 & Literature Search for Appropriate Methods & Searching for relevant literature, initial analysis \\ 
+1 & 4 & Literature Evaluation and Selection & Critical review and selection of literature to implement \\ 
+\hline
+2 & 5-6 & Theoretical Framework & Further developing the theoretical framework and methodology \\ 
+2 & 7 & Creating the Basis for Measuring the Metrics & Creating a benchmark for testing latency and implementing the Structural Similarity Index \\ 
+2 & 8 & Capturing Ground Truth & Capturing initial images/scans using a DSLR \\ 
+\hline
+3 & 9-10 & Implementing Classical Methods & Implementing selected classical rendering methods \\ 
+3 & 10-12 & Implementing Neural Methods & Implementing selected neural rendering methods \\ 
+\hline
+4 & 13-14 & Benchmarking Efficiency & Testing the latency of all methods \\ 
+4 & 15-16 & Benchmarking Realism & Testing the realism of all methods using the SSI \\ 
+\hline
+5 & 17 & Analysis and Results Writing & Analyzing results for the metrics efficiency, realism, and adaptability \\ 
+5 & 18-19 & Discussion & Writing an interpretation for each method's results and identifying use cases for each method \\ 
+5 & 20 & Full Revision & Editing and reviewing all chapters \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{xltabular}

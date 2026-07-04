@@ -1,0 +1,7 @@
+Your proposal effectively identifies a compelling problem regarding the cognitive limitations of 2D interfaces in high-stakes 3D environments like surgery. The motivation is clear, and the proposed mixed-methods approach involving a prototype and user study is generally feasible for a Bachelor's thesis.
+
+However, the document critically lacks a specific, academically formulated research question, which is essential for guiding your study and evaluating your methodology. Additionally, the proposal completely omits a literature review, failing to cite state-of-the-art sources or ground your theoretical framework in existing academic research. Without these elements, the connection between your work and the broader field remains undefined.
+
+To improve, you must explicitly define one or two precise research questions that your study aims to answer. You also need to conduct a thorough literature review to support your claims about embodied cognition and multimodal interaction, citing relevant prior studies to demonstrate academic rigor. Furthermore, refine your writing to maintain a consistent academic tone, avoiding promotional language, and ensure your section headers follow a logical, numbered hierarchy.
+
+Addressing these gaps will significantly strengthen the academic quality and feasibility of your project. By grounding your work in existing literature and clarifying your research objectives, you will create a robust foundation for a successful thesis. I encourage you to revise these sections immediately to align with standard academic expectations.

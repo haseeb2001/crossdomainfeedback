@@ -1,0 +1,9 @@
+Great effort! You're on the right track, but there's a small issue in your code that needs fixing. Let me explain.
+
+The main problem is in how you handle the `y` values for each `x`. Specifically, after calculating `y = math.floor(math.sqrt(D - x*x))`, you increment `y` by 1 using `y+1`, but this doesn't actually update the value of `y`. As a result, when you compute `abs(x*x + y*y - D)` for `y+1`, it's not being considered correctly. This means you're missing some potential candidates that could give a smaller difference.
+
+The conceptual misunderstanding here is that simply incrementing `y` doesn't update its value in the loop. To properly check both `y` and `y+1`, you need to explicitly compute the values for both cases and compare them.
+
+To fix this, instead of just incrementing `y`, you should calculate the difference for both `y` and `y+1` separately. This way, you ensure that all possible nearby values are considered, which is crucial for finding the minimum difference.
+
+By making this adjustment, your code will correctly evaluate all potential pairs `(x, y)` and find the optimal solution. Keep up the good work!

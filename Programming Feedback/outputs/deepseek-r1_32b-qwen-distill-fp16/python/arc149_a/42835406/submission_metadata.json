@@ -1,0 +1,11 @@
+{
+  "task": "arc149_a",
+  "submission_id": "42835406",
+  "language": "Python",
+  "source_paths": {
+    "question": "./python_intermediate/arc149_a/question.txt",
+    "faulty_code": "./python_intermediate/arc149_a/Python/42835406/faultyVersion.py",
+    "correct_code": "./python_intermediate/arc149_a/Python/42835406/correctVersion.py",
+    "fault_location": "./python_intermediate/arc149_a/Python/42835406/faultLocation.txt"
+  }
+}

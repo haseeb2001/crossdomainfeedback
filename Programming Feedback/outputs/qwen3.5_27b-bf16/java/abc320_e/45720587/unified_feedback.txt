@@ -1,0 +1,7 @@
+Great effort on implementing the event simulation using priority queues; your logic for managing the timeline and person availability is fundamentally sound. However, there is a critical data type error that will cause your solution to fail on larger inputs.
+
+The bug is located in the `ans` array declaration and the accumulation step. You declared `ans` as an array of `int`, but the problem constraints allow the total noodles a person receives to exceed the maximum value an integer can hold. Since each event can add up to 10^9 noodles and there are up to 2×10^5 events, the total can reach 2×10^14, which overflows a 32-bit integer.
+
+This overflow leads to incorrect negative or wrapped-around values in your output, causing a Wrong Answer verdict on test cases with large inputs. The conceptual misunderstanding here is underestimating the potential magnitude of the accumulated sum relative to standard integer limits in Java.
+
+To fix this, you must change the data type of the `ans` array from `int` to `long`. Additionally, ensure that the variable used to store the noodle quantity `w` is treated as a long during the addition operation to prevent any intermediate overflow before it is stored in the array. This simple type change will allow your program to handle the full range of possible inputs correctly.

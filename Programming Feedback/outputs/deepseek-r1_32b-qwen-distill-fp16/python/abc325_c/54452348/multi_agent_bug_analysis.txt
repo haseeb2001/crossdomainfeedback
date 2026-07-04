@@ -1,0 +1,29 @@
+The primary bug in the student's code is related to how the Union-Find (Disjoint Set Union) structure is implemented and used. Specifically, the `find` function incorrectly handles the parent pointers when a node is not its own parent. Additionally, the way sensors are processed and connected may lead to incorrect groupings.
+
+**BUG LOCATION: Lines 25-30**
+```python
+def find(x):
+    global mtx
+    if mtx[x] == -1:
+        return(x)
+    elif mtx[x] == -2:
+        return(-2)
+    else:
+        mtx[x] = find(mtx[x])
+        return mtx[x]
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The `find` function incorrectly returns `-2` for non-sensor cells, which are marked as `-2`. This leads to incorrect parent lookups and prevents proper union operations between sensors.
+
+**FIX:** Modify the `find` function to only process sensor cells (marked as `-1`) and ignore non-sensor cells. Additionally, ensure that path compression is correctly applied.
+
+Here's the corrected code:
+
+```python
+def find(x):
+    if mtx[x] != x:
+        mtx[x] = find(mtx[x])
+    return mtx[x]
+```
+
+This change ensures that only sensor cells are processed, and proper path compression is used for efficient lookups.

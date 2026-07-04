@@ -1,0 +1,7 @@
+Great effort on implementing a depth-first search to count connected components on a hexagonal grid. Your approach of mapping coordinates to a 2D array and using recursion is fundamentally sound for this problem size. However, there is a critical logic error in your DFS function that prevents it from correctly traversing the grid.
+
+The bug is located in the condition `if(!occ[x][y] || !vis[x][y])` inside your `dfs` method. This logic is inverted; it causes the function to return immediately if the cell is unvisited, which stops the traversal before it can mark the current cell as visited or explore its neighbors. You intended to skip cells that are either not black or already visited, but the current condition does the opposite.
+
+This mistake stems from a misunderstanding of how to structure the base case for a recursive traversal. You should only return early if the cell is invalid, not black, or already processed. By returning when a cell is unvisited, you effectively block the algorithm from ever entering a new component, leading to an incorrect count of connected components.
+
+To fix this, you need to change the condition so that the function returns only if the cell is out of bounds, not black, or already visited. Specifically, the logic should check if the cell is valid and black and unvisited before proceeding to mark it and recurse. Correcting this condition will allow your DFS to properly explore each connected group of black cells.

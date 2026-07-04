@@ -1,0 +1,7 @@
+Your approach shows a good understanding of handling large numbers as strings and manipulating digits. However, the bug lies in how you process each digit to compute the sum.
+
+The issue is that your code incorrectly uses a prefix sum array and tries to simulate the division process by powers of 10. This approach doesn't correctly account for how each digit contributes to the final sum when divided by increasing powers of 10. Specifically, the way you reverse the digits and use a prefix sum array leads to incorrect calculations of the contributions from each digit.
+
+The correct approach is to iterate through each digit from the most significant to least significant and calculate its contribution based on its position. For example, for each digit at position i (from left), it contributes digit * (10^i) / 9 times across all divisions by powers of 10. This can be done efficiently without reversing the digits or using a prefix sum array.
+
+To fix this, you should process each digit in its original order and compute its contribution directly based on its position. This will ensure that each digit's contribution is accurately calculated and summed up to give the correct result.

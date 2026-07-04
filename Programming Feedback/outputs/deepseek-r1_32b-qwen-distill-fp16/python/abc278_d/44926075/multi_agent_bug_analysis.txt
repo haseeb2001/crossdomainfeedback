@@ -1,0 +1,53 @@
+The student's code has a logic error in handling the updates and queries. The main issue is that the `tmp` dictionary is not correctly tracking which elements have been updated after a global assignment (type 1 query). Specifically, when a type 2 query adds to an element, it should check if the element was affected by the last global assignment or not. However, the current logic incorrectly uses `x in tmp['list']` to determine this, leading to incorrect values being printed for some queries.
+
+**BUG LOCATION:** Lines where `tmp['list']` is used to track updated indices.
+**CODE:**
+```python
+if tmp['value'] == -1 or x in tmp['list']:
+    ans[x] = aa + y
+else:
+    ans[x] = tmp['value'] + y
+    tmp['list'].add(x)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The `tmp['list']` is not correctly maintained to reflect which elements have been individually updated after a global assignment.
+**FIX:** Instead of using a set, track the last global value and whether individual updates should override it. For each element, if it has been updated since the last global assignment, use its stored value; otherwise, use the global value.
+
+Here's the corrected code:
+
+```python
+def main():
+    n = int(input())
+    a = list(map(int, input().split()))
+    q = int(input())
+    ans = {}
+    base_value = -1
+    for _ in range(q):
+        parts = list(map(int, input().split()))
+        if parts[0] == 1:
+            x = parts[1]
+            base_value = x
+            ans.clear()
+        elif parts[0] == 2:
+            i = parts[1] - 1
+            val = parts[2]
+            if i in ans:
+                ans[i] += val
+            else:
+                if base_value != -1:
+                    ans[i] = base_value + val
+                else:
+                    ans[i] = a[i] + val
+        elif parts[0] == 3:
+            i = parts[1] - 1
+            if i in ans:
+                print(ans[i])
+            else:
+                if base_value != -1:
+                    print(base_value)
+                else:
+                    print(a[i])
+
+if __name__ == '__main__':
+    main()
+```

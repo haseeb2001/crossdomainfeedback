@@ -1,0 +1,207 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+\usepackage{longtable}
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{The Holographic AI Assistant}
+\subtitle{enhancing augmented reality devices by providing a physical presence}
+\author{Natalie Howell}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2632447}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+\textbf{\textit{What if your colleague were a hologram instead of a person?}} I want you to think about an  holographic AI assistant by your side,  answering your  questions with no effort , analyzing data, or guiding you to solve  complex tasks—all with a simple projection and the power of advanced tools of  artificial intelligence. In a world where seamless, human-like interactions with machines are becoming essential, holographic assistants might be an effective  solution that feels as natural as handling a conversation  with a friend. This innovation is on the verge  to challenge our technological expectations and redefine what’s possible.
+\\
+
+A significant portion of digital assistant capabilities are overlooked because of their reliance on flat screens, which feel impersonal and awkward to use. While AI and AR/VR have explored ways to enhance usability, they don't fully leverage the immersive potential of holography. This brings to the forefront an important research gap of developing real-time, practical systems for sectors like education and healthcare. Holographic AI assistants offer potential solutions in that they can provide a type of 3D interaction that resembles working with a human partner rather than just an interaction with a machine. The functionality could potentially lower the threshold on tasks like learning and problem-solving by placing augmented reality  to increase  both engagement and performance in the user experience which renders the situation more intuitive, interactive and effective.
+\\
+
+This transition from traditional, flat-screen-based systems to immersive, 3D environments raises several key questions:
+\begin{itemize}
+    \item How can holographic AI assistants improve the efficiency and usability of interactive systems in fields like education and healthcare?
+\textit{    \item What role does the integration of artificial intelligence with augmented reality (AR) play in enhancing holographic interactions?}
+   \textit{ \item In what ways can real-time contextual awareness be improved in holographic AI assistants?}
+    \textit{\item What are the potential ethical concerns regarding data privacy and security in holographic AI systems?}
+\end{itemize}
+
+
+\chapter{Approach}
+\textbf{SOTA:}
+Today's holographic AI technologies develop immersive systems that facilitate human-computer interaction. Research like \textit{"Development of Virtual Hologram Assistant Using Artificial Intelligence"} \cite{ijcrtHologramAI} and \textit{"3D Holographic and Interactive Artificial Intelligence System"}\cite{ieee3DInteractiveAI} concerns the combinative application of both AI and holography to create dynamic, three-dimensional user interfaces. Works such as \textit{"Holographic AI Assistance"} \cite{academiaHolographicAI} further investigate integrating these systems into everyday settings for real-time tasks. However, existing solutions often fall short in fully utilizing holography and AI, especially in real-world applications. They lack contextual awareness and nuanced interactivity, creating a research gap in developing practical, user-friendly systems for sensitive sectors like healthcare and education as an example.
+
+
+\textbf{Theoretical Framework:}
+This study will base on  the \textit{\textbf{Embodied Cognition Theory}} \cite{researchgateGroundedCognition}, stating that human cognition is closely tied to the physical body and environmental interactions . The theory is relevant to the holographic AI context since it proposes that real learning and problem-solving are achieved through physical engagement in the world, instead of pure abstraction. This theory of thought propounds the view that vermicular AI systems equipped for 3D interactivity will allow for more effective and intuitive learning and finishing a task compared to 2D interfaces. Through this theoretical framework, we shall argue that holographic features of AI assistants can immerse and integrate users into an environment that feels natural and encourages physical actions that synchronize with human cognitive processes.
+
+
+\textbf{Methodology:}
+This study will focus on healthcare and education professionals as the target population, specifically those who interact with or are impacted by AI-driven holographic technologies. The data will be sourced from a combination of primary (interviews, surveys, case studies) and secondary (empirical studies, articles on holography, AI in healthcare and education) data. Declarations of intent will be made with partner institutions such as hospitals and educational bodies, ensuring ethical considerations such as informed consent and data privacy. Potential difficulties include ethical concerns, technical challenges related to hardware compatibility (e.g., HoloLens), and data access issues. Despite these, the qualitative methods (interviews, case studies) are ideal for understanding user experiences and gathering in-depth feedback on the interaction with holographic AI systems. The study will examine the relationship between user engagement, task completion efficiency, and system performance in real-world settings, distinguishing it from purely theoretical works. Data will be analyzed using qualitative techniques, while survey results will provide quantitative insights. The practical realization of this method will involve approximately 50 participants from each sector, using AR systems like Microsoft HoloLens and AI assistants for user testing. The epistemic goal is to generate insights into how these systems can improve interaction and task completion in healthcare and education, providing foundational knowledge for their broader implementation. The initial preparations are focused on securing necessary hardware and software (e.g., Microsoft HoloLens) and establishing partnerships with healthcare and education providers. Preliminary studies and literature reviews on holographic AI and immersive technologies have identified key challenges such as real-time interaction and system integration. The first results will focus on testing the system’s interaction quality and user acceptance.
+
+
+
+
+\chapter{Schedule}
+
+\begin{longtable}{|p{2cm}|p{2.5cm}|p{3.5cm}|p{7cm}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+\endfirsthead
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+\endhead
+\hline
+\endfoot
+
+1 & 1 & \textbf{Planning \newline and Overview} & Define project goals, scope, and deliverables. Align with findings from \newline \textit{"Development of Virtual Hologram Assistant Using Artificial Intelligence."} \cite{ijcrtHologramAI} \\
+\hline
+1 & 2--3 & \textbf{Initial Literature \newline Review} & Review foundational works, including \textit{"3D Holographic and Interactive Artificial Intelligence System"}\cite{ieee3DInteractiveAI} and \textit{"Holographic AI Assistance"}\cite{academiaHolographicAI} identifying gaps. \\
+\hline
+1 & 4 & \textbf{Focused Literature Study} & Deep dive into papers like \textit{"Augmented Reality Affects People's Behavior in the Real World"}\cite{stanfordAR} to frame behavioral impacts in healthcare and education settings. \\
+\hline
+2 & 5 & \textbf{Define Research Questions} & Use insights from the literature to define questions such as real-time contextual awareness and ethical concerns in holographic systems. \\
+\hline
+2 & 6 & \textbf{Theoretical\newline Framework Draft} & Develop the framework using \textit{Embodied Cognition Theory}\cite{researchgateGroundedCognition} and relate findings from holographic studies to practical human-computer interaction. \\
+\hline
+2 & 7--8 & \textbf{Scenario Planning} & Draft practical use cases based on scenarios discussed in \textit{3D Holographic and Interactive AI System.}\cite{ieee3DInteractiveAI} Develop prototypes for healthcare and education use. \\
+\hline
+3 & 9 & \textbf{Recruitment\newline Planning} & Partner with hospitals and schools for data collection. Ensure ethical agreements, informed consent, and permissions are in place for approximately 50 participants. \\
+\hline
+3 & 10--11 & \textbf{Data\newline Collection Preparation} & Secure required hardware like Microsoft HoloLens, ensure compatibility, and prepare surveys/interview questions for healthcare and education professionals. \\
+\hline
+3 & 12 & \textbf{Initial Data\newline Collection} & Conduct interviews and surveys with professionals, focusing on usability, engagement, and ethical concerns of holographic AI systems. \\
+\hline
+4 & 13--14 & \textbf{Qualitative Analysis} & Analyze interview and case study data to evaluate user feedback on interaction quality. Use qualitative methods to identify patterns. \\
+\hline
+4 & 15--16 & \textbf{Quantitative Data Analysis} & Process survey data to quantify engagement, task completion efficiency, and system usability metrics. \\
+\hline
+5 & 17 & \textbf{Draft Results Section} & Write results, emphasizing how holographic systems impact engagement and usability, referencing insights from \textit{Holographic AI Assistance.}\cite{academiaHolographicAI} \\
+\hline
+5 & 18 & \textbf{Discussion and Refinement} & Interpret results in the context of \textit{"Development of Virtual Hologram Assistant"}\cite{ijcrtHologramAI} and \textit{"Augmented Reality Affects People's Behavior in the Real World."}\cite{stanfordAR} \\
+\hline
+5 & 19 & \textbf{Preliminary Revision} & Edit and refine drafts, ensuring integration of all key concepts and theories. \\
+\hline
+6 & 20 & \textbf{Finalize Draft} & Conduct detailed proofreading, style adjustments, and finalize all sections. \\
+\hline
+6 & 21 & \textbf{Presentation Preparation} & Create slides and visuals for presenting findings, referencing user scenarios from \textit{"3D Holographic and Interactive AI System."}\cite{ieee3DInteractiveAI} \\
+\hline
+6 & 22--24 & \textbf{Submission and Feedback} & Submit the exposé for review and address feedback for final improvements. \\
+\hline
+ 
+\end{longtable}
+
+\printbibliography
+
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

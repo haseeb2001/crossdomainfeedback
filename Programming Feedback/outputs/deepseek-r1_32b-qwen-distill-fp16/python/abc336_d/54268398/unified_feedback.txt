@@ -1,0 +1,9 @@
+Great effort! You're on the right track by trying to model the problem using two passes (left-to-right and right-to-left) to compute potential heights. However, there's a critical issue in your approach that prevents it from correctly identifying valid Pyramid Sequences.
+
+The main bug lies in how you calculate `L` and `R`. Specifically, the way you're incrementing `height` and resetting it when `A[i] < height` doesn't accurately capture the constraints of a Pyramid Sequence. A Pyramid Sequence requires a strict increase to `k`, followed by a strict decrease back to 1. Your current logic allows for plateaus or decreases in the middle, which isn't valid.
+
+For example, consider the sample input 2: `[1, 2, 3, 4, 5]`. The correct maximum Pyramid Sequence is of size 3 (`[1,2,1]`), but your code might incorrectly identify a larger sequence because it doesn't enforce the strict increase and decrease pattern.
+
+To fix this, you need to adjust how `L` and `R` are computed. Instead of incrementing `height` each time, you should ensure that each element in the Pyramid Sequence is exactly one more than the previous (up to the peak) and then exactly one less after the peak. This means resetting the height whenever the current element doesn't meet this strict condition.
+
+By addressing this issue, your code will correctly identify valid Pyramid Sequences and find the maximum possible size. Keep up the good work!

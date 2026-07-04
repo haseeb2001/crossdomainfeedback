@@ -1,0 +1,7 @@
+You have demonstrated a strong grasp of the combinatorial approach by correctly precomputing the counts of valid numbers and using a digit-by-digit reconstruction strategy to find the target value. Your logic for building the answer array based on cumulative sums is sound and efficiently handles the constraints.
+
+However, there is a critical off-by-one error on line 10 where you increment the input value K by one immediately after reading it. This adjustment shifts your target index, causing the algorithm to search for the (K+1)-th number instead of the K-th number you are actually asked to find.
+
+The conceptual misunderstanding here likely stems from confusing zero-based indexing with one-based problem statements. While many programming loops start at zero, the problem explicitly asks for the K-th smallest number in a one-based sequence, meaning the input K should be used directly as the target count without modification. Adding one effectively skips the first valid number in your search logic.
+
+To fix this, simply remove the `+ 1` operation so that the variable K stores the exact integer provided in the input. By making this small change, your cumulative sum logic will correctly align with the problem's requirements, and your code will output the precise K-th 321-like number as expected.

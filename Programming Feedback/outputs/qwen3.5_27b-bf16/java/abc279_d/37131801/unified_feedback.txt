@@ -1,0 +1,7 @@
+Great effort on implementing a ternary search to find the minimum time; this is a solid approach for convex functions. However, there is a critical logic error in how you handle the search variable and the final output calculation.
+
+The main bug lies in treating the number of operations as a continuous variable during the search but then rounding it to an integer only at the very end. The function you are minimizing is defined over discrete integers (0, 1, 2...), not continuous real numbers. By searching over a continuous range and rounding the result, you risk selecting a suboptimal integer because the true minimum might lie between two integers, and simple rounding does not guarantee checking the correct neighbor.
+
+Additionally, your search range initialization is flawed. You set the lower bound to 1, which corresponds to performing the operation once (since g starts at 1). This completely ignores the valid case of performing zero operations, which is often the optimal solution as seen in Sample 2. You must include 0 in your search domain to ensure you evaluate the baseline scenario where no superpowers are used.
+
+To fix this, you should adjust your search range to start from 0 instead of 1. More importantly, after your ternary search converges to a continuous value, you must explicitly evaluate the objective function for the floor and ceiling of that value, then return the minimum of those two integer results. This ensures you correctly identify the optimal integer number of operations without relying on potentially inaccurate rounding.

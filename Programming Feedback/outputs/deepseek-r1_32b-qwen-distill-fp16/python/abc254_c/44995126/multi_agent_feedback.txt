@@ -1,0 +1,15 @@
+Your approach to grouping elements by their modulo with K and sorting each group is a good start. However, there's a flaw in how you're comparing the sorted groups to the fully sorted array.
+
+The bug is in lines 13-15 of your code. You're trying to directly map the sorted groups back to the original indices, but this doesn't correctly account for how elements are swapped within their respective groups. The way you're reconstructing the array from the sorted groups isn't accurate because it assumes a one-to-one mapping between group indices and the final sorted array, which isn't always valid.
+
+The conceptual misunderstanding here is that simply sorting each group independently and then placing them back into their original positions doesn't guarantee that the entire array will be sorted. You need to reconstruct the array from the sorted groups and then compare it to the fully sorted version of the original array.
+
+To fix this, you should modify your code to first sort each group, then flatten these sorted groups into a single list, and finally check if this reconstructed list matches the fully sorted array. This ensures that all elements are in the correct order after considering the allowed swaps.
+
+Here's how you can implement the fix:
+
+1. After sorting each group, create a new list by extending it with each sorted group.
+2. Compare this new list to the fully sorted version of the original array.
+3. If they match, print "Yes"; otherwise, print "No".
+
+This approach correctly accounts for all possible swaps and ensures that the entire array can be sorted as required. Keep up the good work, and remember to always test your logic with different scenarios!

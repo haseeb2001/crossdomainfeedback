@@ -1,0 +1,7 @@
+Great effort! You're on the right track, but there's a critical issue in your approach. The main problem lies in how you're handling the sliding window for both rows and columns. Specifically, when moving the window vertically (changing `i`), you're not correctly updating the dictionary to account for the new row entering the blackout area and the old row leaving it.
+
+The conceptual misunderstanding here is that you're treating the vertical and horizontal movements separately, but they need to be handled together. When you move the window down by one row (`i` increases by 1), you should remove all elements from the previous top row of the blackout area and add all elements from the new bottom row outside the blackout area. Similarly, when moving horizontally (`j` increases by 1), you need to adjust for the leftmost column leaving and the rightmost column entering.
+
+To fix this, you should process each possible window position independently rather than trying to incrementally update the dictionary based on previous states. For each `(k, l)`, iterate over all cells not in the blackout area and count their occurrences. This brute-force approach might seem inefficient, but given the constraints (H, W ≤ 300), it's manageable.
+
+Alternatively, you can optimize by maintaining a frequency dictionary that dynamically updates as the window slides both vertically and horizontally. However, this requires carefully tracking which cells are added or removed when either `k` or `l` changes.

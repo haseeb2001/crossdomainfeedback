@@ -1,0 +1,12 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you calculate the required points to reach an average of at least 3 stars.
+
+The error occurs when determining the deficit or surplus of points. You're subtracting `(i-3) * a` for each star rating `i`, but this doesn't correctly represent the total point difference needed. For example, a 1-star review contributes -2 points (since it's 2 below 3), while a 5-star review contributes +2 points. However, your current calculation incorrectly treats all stars as contributing `(i-3)` points, which is correct for the deficit but doesn't account for how adding reviews can offset this deficit.
+
+Additionally, you're assuming that the optimal way to cover the deficit is by either buying two 4-star reviews or one 5-star review. This approach is too simplistic and doesn't consider all possible combinations of adding reviews (e.g., mixing different star ratings) to minimize the cost.
+
+To fix this, you need to:
+1. Correctly calculate the total point deficit as `sum((i - 3) * A[i] for i in 0..4)` (note that Python uses 0-based indexing).
+2. If the deficit is already ≤ 0, no bribery is needed.
+3. Otherwise, determine the minimum cost to cover this deficit by considering all possible ways of adding reviews (e.g., buying any combination of 4-star and 5-star reviews) and choose the cheapest option.
+
+This requires a more comprehensive approach to evaluate different strategies for covering the deficit efficiently.

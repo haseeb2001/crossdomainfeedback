@@ -1,0 +1,7 @@
+Great effort! However, there's a critical issue in your approach to handling deletions. The problem arises when you try to compute `ans` after removing the first digit of the string. Specifically, subtracting `front * mod_pow(10, len(queue)-1, MOD)` from `ans` doesn't correctly account for the modular arithmetic properties.
+
+The mistake stems from misunderstanding how modular inverses work in such operations. When you remove a digit, you're effectively subtracting a value that was added earlier, but this subtraction needs to be handled carefully under modulo 998244353. Simply subtracting `front * mod_pow(10, len(queue)-1, MOD)` can lead to negative values or incorrect results because modular arithmetic doesn't allow direct cancellation of terms in this way.
+
+To fix this, you need to maintain a prefix array that stores the cumulative powers of 10 modulo 998244353. This allows you to efficiently compute the contribution of each digit when deletions occur. Additionally, you should use modular inverses to handle division operations under modulo, ensuring that all arithmetic remains consistent.
+
+By restructuring your approach to track these prefix values and using modular inverses for deletions, you can accurately maintain the current value of `ans` even after multiple append and delete operations.

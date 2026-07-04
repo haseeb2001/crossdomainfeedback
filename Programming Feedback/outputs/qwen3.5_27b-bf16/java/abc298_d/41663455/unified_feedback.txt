@@ -1,0 +1,7 @@
+Great effort on implementing the modular arithmetic and precomputing powers of ten; your approach to handling large numbers is fundamentally sound. However, there is a critical logic error in how you update the answer when deleting the leading digit, which causes incorrect results for most test cases.
+
+The bug occurs in the `else if(k==2)` block where you calculate `ans=(ans-t*p[l.size()]+base)%base`. The issue is that `l.size()` returns the size of the list *after* you have already removed the element with `pollFirst()`. Consequently, you are subtracting the digit multiplied by a power of ten that is one order of magnitude too small. You need to use the size of the list *before* the removal to correctly identify the place value of the digit being deleted.
+
+Conceptually, this mistake stems from confusing the state of the data structure before and after the mutation operation. When you remove the first digit, its contribution to the total value depends on the length of the string at that exact moment. By checking the size after removal, you effectively treat the removed digit as if it were in a lower position than it actually was, leading to an incorrect subtraction.
+
+To fix this, you should store the current size of the list in a temporary variable immediately before calling `pollFirst()`. Then, use that stored size value in your subtraction formula instead of calling `l.size()` again. This ensures the digit is multiplied by the correct power of ten corresponding to its original position in the number.

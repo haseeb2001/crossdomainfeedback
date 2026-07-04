@@ -1,0 +1,5 @@
+BUG LOCATION: 24
+CODE: long AB = A*B;
+ERROR TYPE: Logic Error
+ROOT CAUSE: The product `A*B` can exceed the maximum value of a 64-bit signed integer (long) given the constraints (up to 10^18), causing an overflow before the division by GCD is performed to calculate the LCM.
+FIX: Calculate the LCM using the formula `(A / gcd(A, B)) * B` to ensure the intermediate multiplication does not overflow.

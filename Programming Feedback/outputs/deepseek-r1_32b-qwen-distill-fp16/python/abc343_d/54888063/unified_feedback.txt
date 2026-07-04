@@ -1,0 +1,15 @@
+Great effort! However, there's a critical issue in your approach. The main problem lies in how you're handling the updates to the scores and tracking the unique values.
+
+The error occurs because you're processing all T operations at once, updating the scores incrementally, but the problem requires computing the number of unique scores after each operation individually. Your current code processes all T operations and prints the result for each step, which is correct in structure, but the way you're managing the score updates and tracking unique values is flawed.
+
+Specifically, your code initializes `s` as a list of zeros and then iterates through each operation, updating the score of player `A_i` by adding `B_i`. However, you're using a dictionary `p` to track the frequency of each score. The issue arises because you're not correctly handling the removal of old scores before adding new ones. For example, when you update a player's score, you should first decrement the count of their previous score and then increment the count of their new score. If the count of an old score drops to zero, it should be removed from the dictionary.
+
+To fix this, ensure that for each operation:
+1. Decrement the count of the current score of `A_i` in `p`.
+2. Remove the score from `p` if its count becomes zero.
+3. Update the player's score by adding `B_i`.
+4. Increment the count of the new score in `p`.
+
+By correctly managing these steps for each operation, you'll accurately track the number of unique scores after each step.
+
+This approach ensures that the dictionary always reflects the current state of all players' scores, allowing you to compute the correct number of unique values at each step.

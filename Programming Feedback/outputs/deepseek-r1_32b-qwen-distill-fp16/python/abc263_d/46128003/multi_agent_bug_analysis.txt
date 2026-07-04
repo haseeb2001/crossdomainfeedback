@@ -1,0 +1,11 @@
+The primary bug in the student's code is related to how the prefix sums for `ruiseki_r` are calculated. Specifically, the indices used when accessing elements of `A` are incorrect, leading to improper calculation of the right-side replacements.
+
+**BUG LOCATION: Lines 14-15**
+```python
+for i in range(N):
+    ruiseki_r[i+1]=ruiseki_r[i]+R-A[-i-1]
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The code incorrectly uses `-i-1` to index `A`, which results in accessing elements from the end of the array but not correctly aligning with the intended right-side replacements. This causes the prefix sums for the right side to be computed based on incorrect positions.
+
+**FIX:** Replace `-i-1` with `N - i - 1` to correctly access the elements from the start towards the end when computing the right-side replacements.

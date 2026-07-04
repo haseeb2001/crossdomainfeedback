@@ -1,0 +1,345 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage[style=numeric,sorting=none]{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Packages 
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{arydshln}
+
+
+\renewcommand{\thefootnote}{\alph{footnote}} %%Ich habe mich für alphabetische Fußnoten entschieden um nicht zu den quellen zu verwirren, ich hoffe das ist in Ordnung!
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Teaching Mathematics with AI}
+\subtitle{Addressing Opportunities and Challenges in Modern Education}
+\author{Gabriella Roberts}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2994305}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+\chapter{Motivation}
+
+\samepage {
+
+Since the year 2000, the Programme for International Student Assessment (PISA) has evaluated the reading, writing, and scientific understanding of 15-year-olds worldwide. However, as shown in the graphic below~\ref{fig:performance_trends} , the results of the PISA study indicate a clear downward trend in performance. In Germany, one of the key reasons behind this decline is a growing shortage of teaching personnel. By 2030, it is estimated that 115,000 to 175,000 teaching positions in Germany could remain unfilled.\cite{dohmen2024lehrkraeftemangel} This alarming situation demands urgent solutions - But artificial intelligence could help to overcome this obstacle. 
+
+%%100 Wörter
+
+While there is already extensive literature on the use of AI in education, much of it focuses on higher education. This leaves a gap in understanding how AI can be effectively implemented in school settings, particularly to address foundational skills like mathematics. \\
+The central question I aim to explore is: \textbf{How can AI benefit both students and teachers in improving mathematical skills?}
+To answer this, several related questions emerge:
+
+\begin{itemize}
+    \item How receptive are students to AI-assisted, individualized learning sessions?
+    \item In what ways can AI support teachers in evaluating students' current levels of understanding?
+    \item How effective are AI tools in identifying and addressing specific weaknesses in mathematical skills?
+    \item What are the ethical considerations when using AI in personalized learning environments?
+    \item How do students' attitudes and engagement with AI-assisted tools influence their overall learning outcomes?
+\end{itemize}
+
+
+\begin{figure}[bh!]
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=1\textwidth,
+            height=0.3\textwidth,
+            xlabel={Year},
+            ylabel={PISA Score Points},
+            %% WAS EIN KRAMPF NUR DAMIT ES KEINE DEZIMALKOMMATA GIBT
+            xtick=data,
+            xticklabel={\pgfmathprintnumber{\tick}}, 
+            scaled ticks=false, 
+            ticklabel style={
+                /pgf/number format/fixed, 
+                /pgf/number format/precision=0, 
+                /pgf/number format/use comma=false, 
+                /pgf/number format/1000 sep={} 
+            },
+            %% ------------------------------------
+            legend pos=north west,
+            grid=major,
+            ymin=460, ymax=530,
+            title={Trends in Mathematics, Reading, and Science Performance}
+        ]
+    
+        % Mathematics 
+        \addplot[
+            line width=1.5mm,
+            red
+        ] coordinates {
+            (2003,503) (2006,504) (2009,513) (2012,514)
+            (2015,506) (2018,500) (2022,475)
+        };
+        \addlegendentry{Mathematics}
+        
+        % Reading
+        \addplot[
+            line width=0.75mm,
+            green
+        ] coordinates {
+            (2000,484) (2003,491) (2006,495) (2009,497)
+            (2012,508) (2015,509) (2018,498) (2022,480)
+        };
+        \addlegendentry{Reading}
+
+        % Science
+        \addplot[
+            line width=0.75mm,
+            blue
+        ] coordinates {
+            (2006,516) (2009,520) (2012,524) (2015,509)
+            (2018,503) (2022,492)
+        };
+        \addlegendentry{Science}
+      
+
+        
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Trends in Mathematics, Reading, and Science Performance (Germany, Age ~15)}
+    \label{fig:performance_trends}
+    \vspace{1mm} 
+    \centering
+        \footnotesize{\textit{Source: OECD (2023), PISA 2022 Results (Volume I): The State of Learning and Equity in Education, PISA, OECD Publishing, Paris, p. 418, \\ \url{https://doi.org/10.1787/53f23881-en}.}}
+        \cite{oecd2023pisa}
+\end{figure}
+
+}
+
+
+\chapter{Approach}
+
+%%SOTA
+\samepage{
+    \subsection{SOTA}
+    There are already several studies and interviews exploring the use of AI in education. Most of them, however, either utilize independent chatbots \cite{Chen2023} or focus predominantly on theoretical frameworks.\cite{Crompton2022}\cite{Edwards21042018}\cite{oecd2018pisa}
+    Other examples include large-scale classroom implementations, such as the setups demonstrated by Zhang et al.\cite{zhang2024simulatingclassroomeducationllmempowered}
+    
+    The concept of Artificial Intelligence in Education (AIED) is not entirely new; it has even inspired the establishment of a dedicated conference series.\footnote{\url{https://iaied.org/}} Furthermore, extensive literature exists on this topic.\cite{aied} However, there seems to be a noticeable gap in real-world applications that utilize platforms specifically tailored to the individual needs of students - especially AIED for German "Abitur"\footnote{The German Abitur is not directly comparable to a High School diploma. It is a more advanced qualification, roughly equivalent to the Advanced Placement (AP) or International Baccalaureate (IB) diploma.} Students.
+    
+    While existing studies provide valuable insights into AI in education, many focus on either theoretical frameworks or generalized implementations. To address this gap, I aim to build on established theories of technology acceptance and learning processes to create a tailored AI platform that meets the specific needs of students and teachers.
+    
+    %%Theoretischer Rahmen
+    \subsection{Theoretical Framework}
+    According to F.D. Davis, the acceptance of new technological systems -- such as an AI-supported learning module—depends on \textit{"perceived usefulness"} and \textit{"perceived ease of use."}\cite{perceivedusefulnessperceivedeaseofuse} Davis emphasizes that these two variables must align: a system must be both sufficiently useful and easy to use to ensure acceptance and effective utilization.    
+    Jean Piaget, a renowned psychologist, argues that \textit{"learning is an active, context-based process in which new knowledge is constructed on the foundation of prior experiences."}\cite{piaget1977development}\\
+    Guided by Davis’ and Piaget’s frameworks, my methodology aims to ensure that the proposed AI platform is both effective and user-friendly. By combining these theoretical insights with practical feedback from teachers and students, I seek to design a system that aligns with real-world educational needs.
+}
+
+%% Methodology
+\subsection{Methodology}
+The methodology I propose combines interviews, short surveys, and experiments. The target group should ideally consist of approximately 10 students from grades 11 to 13 [age 16-19 in Germany], as well as three teachers responsible for these students. The entry interviews will primarily involve mathematics teachers to design an environment that meets the needs of both teachers and students. The goal is to get a clear picture of what the teachers deem important.
+
+Based on the feedback from the teachers, the AI system will be configured to maximize its effectiveness. The AI system created will be a "Just-for-You-Learning"\cite{Crompton2022} platform, tailored to the individual needs of students. It should, through an initial test, learn about each student's strengths and weaknesses, providing personalized homework and lessons. This aligns with the ideas of Davis\cite{perceivedusefulnessperceivedeaseofuse} and Piaget\cite{piaget1977development}.
+
+Subsequently, the students will have two weeks to use the configured system. Following this testing period, a feedback round will be conducted, and the gathered feedback will be implemented into a second testing phase. After the second, shorter testing period, a final feedback round will be conducted with all participants.
+
+
+%%Platform Choice
+\subsection{Platform Choice}
+To implement this methodology effectively, the choice of the right platform is crucial. The platform must support both the ease of use for students and the usefulness perceived by teachers, as highlighted in Davis’ model.
+
+There are numerous platforms to choose from, but two particularly interesting options are Juji and Microsoft Azure OpenAI. Juji offers a dialog-based approach, making it well-suited for creating conversational learning experiences.\cite{Chen2023} This would increase the \textit{"ease of use."} In contrast, Microsoft Azure OpenAI Service, integrated with Azure AI Studio\footnote{https://azure.microsoft.com/en-us/solutions/ai/}, provides a highly flexible environment for developing custom AI models tailored to specific educational requirements, likely enhancing the \textit{"perceived usefulness."}
+
+Both platforms have their respective strengths and limitations. The final choice will depend on the needs identified during the entry interviews (scheduled for Month 2, Week 1). The decision will then be finalized during the system setup phase a week later.
+
+%% Difficulties
+\subsection{Difficulties}
+While Juji and Microsoft Azure OpenAI offer promising features, both have strength and weaknesses - be it the complexity of configuration and therefore the required technical expertise in Azure's case, or the limitation of customization in Juji's case.
+Both also have ethical and data protection obstacles that need to be addressed. 
+
+Possible difficulties include the risk of selecting participants with a strong reluctance toward AI. Recent surveys indicate that while most teachers perceive AI as potentially helpful tools, approximately 15\% still view AI as destructive. Students, on the other hand, appear less concerned about the use of AI, with only about 10\% considering it potentially harmful.\cite{Joshi_2021}\\ This is an issue that needs to be addressed with the test group. What are their attitudes towards AI, and what concerns do they have?
+To address this, a short questionnaire integrated into the AI system at the beginning is essential to identify and address any acceptance barriers. If such barriers are encountered, they must be resolved before participants can fully engage with the system.
+
+Another challenge is the limited time frame. A three-week testing phase provides only a brief snapshot of the system's acceptance and effectiveness. A more in-depth testing period over several months would yield clearer and more precise insights. This should be considered as a follow-up, especially if this study indicates that the tools are likely to be accepted and perceived as usefull.
+
+
+
+
+
+
+\newpage
+
+
+\chapter{Schedule}
+\renewcommand{\arraystretch}{1.25}
+\definecolor{tudared}{RGB}{185, 15, 34}
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|c|c|p{8cm}|}
+   
+    %%% MONAT 1
+    \hline
+    \rowcolor{tudared} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{Month 1: Planning and Literature Review}}} \\ 
+    \hline
+    Week 1  & \textbf{Planning \& Setup} & Create work plan; set milestones. \\
+    \hdashline
+    Week 2  & \textbf{Literature Research} & Review AI research in education. \\
+    \hdashline
+    Week 3  & \textbf{Looking for Participants} & Email schools; recruit participants. \\
+    \hdashline
+    Week 4  & \textbf{Literature Evaluation} & Select and review key sources; Stay in touch with schools \\
+
+    %%% MONAT 2
+    \hline
+    \rowcolor{tudared} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{Month 2: Interviews, System Development, and Initial Testing}}} \\ 
+    \hline
+    Week 1  & \textbf{Entry Interviews} & Interview teachers and students. \\
+    \hdashline
+    Week 2  & \textbf{System Setup} & Configure the AI system. \\
+    \hdashline
+    Week 3-4 & \textbf{Testing Phase 1} & Test system; refine methods. \\
+
+    %%% MONAT 3
+    \hline
+    \rowcolor{tudared} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{Month 3: Feedback Loop and System Optimization}}} \\ 
+    \hline
+    Week 1  & \textbf{Exit Interviews} & Collect feedback from users. \\
+    \hdashline
+    Week 2  & \textbf{System Rework} & Refine system based on feedback. \\
+    \hdashline
+    Week 3  & \textbf{Testing Phase 2} & Test improved system. \\
+    \hdashline
+    Week 4  & \textbf{Final Feedback} & Conduct final interviews. \\
+
+    %%% MONAT 4 
+    \hline
+    \rowcolor{tudared} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{Month 4: Data Analysis and Documentation}}} \\ 
+    \hline
+    Week 1-2 & \textbf{Data Analysis} & Analyze results; find insights. \\
+    \hdashline
+    Week 3-4 & \textbf{Writing Results} & Draft results chapter. \\
+
+    %%% MONAT 5 
+    \hline
+    \rowcolor{tudared} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{Month 5: Discussion and Review}}} \\ 
+    \hline
+    Week 1  & \textbf{Buffer Time} & Resolve pending issues. \\
+    \hdashline
+    Week 2  & \textbf{Discussion} & Interpret results; discuss. \\
+    \hdashline
+    Week 3  & \textbf{Methodology Review} & Revise methods section. \\
+    \hdashline
+    Week 4  & \textbf{Full Revision} & Integrate and revise chapters. \\
+
+    %%% MONAT 6
+    \hline
+    \rowcolor{tudared} \multicolumn{3}{|c|}{\textcolor{white}{\textbf{Month 6: Finalization and Submission}}}\\ 
+    \hline
+    Week 1  & \textbf{Final Editing} & Proofread and finalize text. \\
+    \hdashline
+    Week 2-4 & \textbf{Final Submission} & Print and submit thesis. Buffer included. \\
+    \hline
+    
+    \end{tabular}
+\end{table}
+
+    
+
+
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

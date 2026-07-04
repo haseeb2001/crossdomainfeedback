@@ -1,0 +1,7 @@
+Great effort on implementing a backtracking solution to explore all permutations; this is the correct approach for the small constraints given. However, there is a critical logic error in your `check` method that prevents it from validating the sequence correctly.
+
+The bug is located in the loop condition `for(int i=0;i<n-i;i++)`. This condition is mathematically incorrect for iterating through adjacent pairs. As the loop variable `i` increases, the upper bound `n-i` decreases, causing the loop to terminate prematurely after just a few iterations. For example, with N=4, the loop runs for i=0 and i=1, but stops before checking the pair between the third and fourth strings.
+
+This error stems from a misunderstanding of how to iterate through a sequence to compare neighbors. You intended to check every adjacent pair from index 0 to N-2, but the dynamic upper bound `n-i` creates a shrinking range instead of a fixed one. Consequently, your code might incorrectly return "Yes" for invalid sequences because it fails to verify the final connections in the chain.
+
+To fix this, you need to change the loop condition to iterate strictly from 0 up to N-2. Specifically, replace the condition `i<n-i` with `i<n-1`. This ensures the loop runs exactly N-1 times, allowing you to compare every string `T_i` with its successor `T_{i+1}` across the entire rearranged sequence.

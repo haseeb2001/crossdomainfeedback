@@ -1,0 +1,291 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+\usepackage[german, main=english]{babel}
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage[backend=biber, style=ieee]{biblatex}
+% \usepackage[backend=biber]{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+\usepackage{mathtools}% Extended version of amsmath
+\usepackage{amssymb}% Additional symbols
+\usepackage{siunitx}% Numbers and  Units
+\usepackage{verbatim}
+
+\begin{document}
+
+%!!!!!!
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{LLMs in Exercise Contexts}
+\subtitle{Evaluating Large Language Models for Personalized Programming Exercises}
+\author{Shelby Cummings} % TODO Add name for submission
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2537762}                       % TODO: Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+\chapter{Motivation}
+
+% Hook
+
+Computer science (CS) is an essential subject in the age of information.
+Taking a look at Germany, the coverage on federal level is lacking.~\cite{suessenbach_informatikunterricht_2023}
+CS only becomes a subject in secondary education for a few years where it may or may not be mandatory, depending on the federal state.
+Compare this to its European peers, which value CS as a mandatory subject in secondary education,
+some countries even starting CS education in primary school.
+This leads to a critical effect: The educational standards differ across the country, and this poses a challenge for tertiary education. 
+
+% Anchor
+
+Many degree programmes require some form of knowledge in CS. Of course CS programmes themselves,
+but also degrees in other fields like humanities (think \textit{statistical computing}) can use such knowledge.
+The common denominator is programming, the focus of our upcoming research.
+If secondary education cannot provide a guarantee for an educational standard in CS,
+universities and similar institutions have to pick up the deficits.
+To do so specifically in traditional academic settings, i.e. lectures and exercises, can be lacking.
+Especially CS programmes demand good programming skills; their acquisition by students gets complicated by such circumstances.
+As long as this is the case, we might as well bridge the gap ourselves by evaluating Large Language Models (LLMs) as an additional service for preparation courses or self-study.
+
+% Teaser
+
+LLMs have become ubiquitous in our lives.
+Many use it during coding as a pair programmer or as a better autocomplete.
+In such cases, it does work, as seen in the usage of ChatGPT\footnote{\url{https://chatgpt.com/}} for writing code,
+the development of specialized AI assistance like GitHub Copilot\footnote{\url{https://github.com/features/copilot}},
+and evaluations in the scientific community.~\cite{chen_evaluating_2021}
+Using LLMs to solve problems during programming is one possible application.
+Why not try to use it for teaching programming by creating personalized exercises?
+The use of LLMs in CS education as chatbots and their effects are already documented~\cite{alsafari_towards_2024},
+but the generation of exercises by LLMs has not been evaluated relative to \enquote{hand-made} exercises before.
+Knowledge about this topic would allow more focused work on automatic exercise generation.
+This leads to the overall research question (RQ):
+How good of a tool are LLM-generated exercises relative to hand-made exercises for students?
+We divide our RQ into the following sub-RQs (sRQ), which the upcoming research should answer:
+
+\begin{itemize}
+  \item \textbf{sRQ1}: How do students experience the LLM-generated programming exercises?
+    This includes questions and difficulties related to the task, errors, and general quality.
+  \item \textbf{sRQ2}: Are students having any learning success with LLM-generated exercises and how does it compare to a traditional exercise?
+\end{itemize}
+
+\chapter{Approach}
+
+% State of the art
+
+Using LLMs for teaching programming is not a novel thing - quite the opposite is the case, as already mentioned.
+Some research on LLMs in teaching use such systems as chatbots in specific course settings~\cite{maiti_how_2024},
+which includes the subject of programming, too.~\cite{alsafari_towards_2024}
+There, they assume the role of a virtual teaching assistant (TA) interacting directly with students.
+Our work pursues a more indirect approach; the generation of individual programming exercises for use by lecturers and TAs.
+This has been implemented before~\cite{ta_exgen_2023}, but there are currently no studies about student performance with such systems,
+especially about its relative performance with hand-made exercises. This research should fill this gap.
+
+% Theoretical framework
+
+Large language models are computational models which excel at generating text for a given prompt due to their training on immense amounts of input data.
+This is our tool for generating personalized exercise sheets,
+i.e. exercises considering the learning progress on the subject, knowledge and prior programming experience.
+An exercise sheet contains tasks related to a specific topic, in our case tasks about a sub-topic of programming,
+where acquired knowledge can be used in practice. Such sub-topics may be basic control flow manipulation, arrays or design patterns.
+Tasks shall be categorised according to Bloom's revised taxonomy~\cite{krathwohl_bloom_2002},
+which is already in use by fellow researchers in the community.~\cite{maiti_how_2024}
+It proposes different kinds of task structures depending on the learning objective;
+this allows analysis as in to how well a task, generated or not, aids students in achieving a specific goal.
+Other taxonomies may be used if they are necessary or more suitable.
+The evaluation requires many metrics, which are classified into exercise-related metrics (sRQ1) and student-related metrics (sRQ2).
+These apply to both groups and make up the base of evaluation.
+For the first, we will consider the quantitative metrics \textit{Errors in the exercise} (Correctness) and \textit{Questions asked about the tasks} (Ambiguities/Difficulties),
+the qualitative metrics are the type of ambiguities and difficulties, and perceived quality by study participants.
+The student-related metrics are qualitative: This work determines \textit{learning success} and \textit{confidence} about the topic.
+
+% Methodology
+
+The methodology of this work mainly uses a split study on two groups with mixed methods.
+A literature research prior to the study analyses related work in the field and their findings,
+and works out a learning taxonomy to be used in the study.
+
+The split study will be structured in the following way: One group will be evaluated with a general hand-made exercise sheet (Group A),
+the other receives a personalized LLM-generated exercises (Group B);
+this structure and the following relative comparison between the two is necessary for our RQ.
+Prior to evaluating student performance, exercises have to be created; a hand-made exercise about some chosen topic in programming,
+and a LLM-generated exercise about the same topic by finding a workable prompt for a common LLM system like ChatGPT,
+provided by the department.
+The first can be stitched together with common tasks about the topic found in literature, keeping the chosen taxonomy in mind.
+Using the taxonomy reduces the risk of low-quality tasks (i.e. tasks without structure) and makes them comparable to the other group.
+The latter is not handed out directly to students in group B, as they receive a personalized task using the acquired prompt as a template,
+this reduces style divergence. A risk of generating inappropriate exercises may remain,
+which we will reduce by adjusting the prompt and/or adjusting its style. If such interventions are necessary, it must be documented.
+
+Besides creating exercises, multiple surveys are prepared for our study: During the recruitment of our participants,
+and after the exercise.
+About 20 participants per group shall be selected, this is usual size for a class of students.
+They must be enrolled in universities and have interest in programming.
+After a short briefing about the study, they answer the entrance survey.
+It contains questions to self-evaluate their programming experience, knowledge about the topic in the exercises,
+and their previous progress in the topic, if it exists. The first will be complemented with a scale for ranking their experience numerically.
+After taking the survey, participants are assigned to either group A or B, depending on their chosen.
+The groups on their own shall cover a wide range of experience levels to provide varied results and the groups have to be structured similarly.
+Sorting participants reduces the risk of group A and group B having unbalanced distributions of experience,
+which threatens comparability between the groups.
+The measures mentioned prior already reduce much risk but some mentionable ones remain;
+low participation or a narrow distribution of experience levels require more advertisement,
+the overall small group sizes shall be mentioned as a threat to validity in the final work and can not be circumvented during the study due to budget and time constraints.
+Misconceptions about skill levels can be minimized by stating clearly, what each point on the scale means.
+
+With the survey results from recruiting, the exercise is handed out to participants, who are tasked to work with it,
+similar to an university setting.
+Shortly after, a feedback form will be sent containing free text fields asking about ambiguities, errors in the exercise and perceived quality, which then are each compiled into a list (sRQ1).
+Another survey form, sent out with the feedback form together, will collect descriptions about their learning success with the exercise and their confidence in the topic (sRQ2).
+A significant risk is that those results will not be comprehensive or/and detailed enough for evaluation.
+It can be reduced by briefing participants about the importance of feedback during recruitment.
+
+This encompasses the major points of our study, which should give enough data in accordance to the metrics prior to enable evaluation between the groups and getting results in relation to each other.
+Due to this style of comparison, the work has to mention its relative quality as a threat to validity. In concrete terms: The numeric, quantitative values can not be taken as given,
+they show a tendency. This also holds for qualitative results, but on a lesser degree by their nature.
+
+\chapter{Schedule}
+
+\centering\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\
+\hline
+1 & 1  & Planning            & Creating a detailed work plan, coordination \\
+  & 2  & Literature research & Searching for literature about LLMs, CS,  \\
+  &    &                     & teaching, programming, exercise \\
+  & 3  & Literature analysis & Analyse related findings and taxonomies, \\
+  &    &                     & write about them \\
+\hline
+1,2 & 4 - 5  & Theoretical framework \& Methodology & Work out exercise types and metrics, find  \\
+    &        &                                      & material for exercise \\
+2   & 6      & Guideline for Study                  & Develop evaluation process, find exercise \\ 
+    &        &                                      & topic, create surveys \\
+    & 7      & Creating an Exercise manually        & Create fitting tasks according \\
+    &        &                                      & to the chosen taxonomy \\
+    & 8      & Prompt Engineering for LLM Exercises & Creating prompts for later usage with \\
+    &        &                                      & participants for their exercise \\
+\hline
+3 & 9 - 10  & Recruiting Participants & Participants answer entrance survey and \\
+  &         &                         & receive short briefing  \\
+  & 11 - 12 & Exercise                & Generate exercises, hand out exercises \\
+  &         &                         & to all participants \\
+\hline
+4    & 13 - 14 & Collecting Feedback \& Survey & Collect formalised feedback, specifically \\
+     &         &                               & errors and ambiguities; capture \\
+     &         &                               & learning experience in survey \\
+     & 15      & Quantitative Data Analysis    & Determine relative amounts of errors \& \\
+     &         &                               & ambiguities (sRQ1) \\
+4,5  & 16 - 17 & Qualitative Data Analysis     & Evaluate feedback (sRQ1) and \\
+     &         &                               & experiences (sRQ2), compare between \\
+     &         &                               & groups \\
+\hline
+5 & 18 - 19 & Documentation & Write about the approach in practice \\
+  & 20 & Results & Write down results from analysis \\
+\hline
+6 & 21 & Discussion    & Discuss significance of results \& further \\
+  &    &               & work (RQ) \\
+  & 22 & Revision      & Revise all chapters to coherent full text \\
+  & 23 & Proof reading & Stylistic \& formal checks and other fixes \\
+  & 24 & Buffer        & Some extra time if necessary, submission \\
+  &    &               & of thesis \\
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

@@ -1,0 +1,11 @@
+{
+  "task": "abc264_c",
+  "submission_id": "44997229",
+  "language": "Python",
+  "source_paths": {
+    "question": "./python_intermediate/abc264_c/question.txt",
+    "faulty_code": "./python_intermediate/abc264_c/Python/44997229/faultyVersion.py",
+    "correct_code": "./python_intermediate/abc264_c/Python/44997229/correctVersion.py",
+    "fault_location": "./python_intermediate/abc264_c/Python/44997229/faultLocation.txt"
+  }
+}

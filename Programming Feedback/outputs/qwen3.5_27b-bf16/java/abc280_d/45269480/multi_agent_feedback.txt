@@ -1,0 +1,7 @@
+You have correctly identified the need for binary search and implemented Legendre's formula to count prime factors, which is the right approach for this problem. However, your implementation contains a critical logic error in the loop that calculates the exponent of each prime factor.
+
+The bug is located in lines 23 through 25 where you update the variable `w` by multiplying it by the prime `l`. Since `K` can be as large as 10^12, `w` will quickly exceed the maximum value a `long` can hold, causing an integer overflow. This wrap-around leads to incorrect counts or infinite loops, breaking your binary search logic.
+
+The conceptual misunderstanding here is assuming that multiplying the divisor is safe for large numbers. In Legendre's formula, you need to sum the quotients of `i` divided by increasing powers of `l`. Instead of growing the divisor until it overflows, you should shrink the dividend. This ensures the numbers stay within safe bounds throughout the calculation.
+
+To fix this, replace the multiplication `w*=l` with a division operation on `i`. Specifically, change the loop to repeatedly divide `i` by `l` and add the result to your count, rather than multiplying `w`. This simple adjustment prevents overflow and ensures your binary search finds the correct minimum `N`.

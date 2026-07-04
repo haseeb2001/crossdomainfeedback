@@ -1,0 +1,8 @@
+BUG LOCATION: 23-25
+CODE: while(i/w>=1){
+                    count+=i/w;
+                    w*=l;
+                }
+ERROR TYPE: Logic Error
+ROOT CAUSE: The variable `w` is multiplied by `l` in each iteration, which causes it to overflow `long` for large prime factors (e.g., when `l` is large and `i` is large), leading to incorrect counts or infinite loops due to wrap-around.
+FIX: Replace the multiplication `w*=l` with division `i/=l` to calculate the Legendre's formula terms safely without overflow.

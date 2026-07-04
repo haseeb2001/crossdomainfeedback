@@ -1,0 +1,211 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Education in the age of AI: LLM-based teacher}
+\subtitle{From one-size-fits-all to personalized curriculum with individual feedback and always-present teachers}
+\author{Regina Reid}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2663759}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+ Only 49\% of students feel positively challenged by the coursework, and only 11\% strongly feels that their curriculum allows them to target their strengths every day, according to a survey~\cite{galluporganizationK12SchoolsStruggle2024}. Interestingly, they also point out that 60\% of students are more excited when their teachers motivate them.
+
+Current education system relies on one single "one-size-fits-all" curriculum for every student. While this provides standardization, it fails to cater to high-performing students and students that are lagging behind. It also can't take into account background knowledge and individual study preferences. Any manual approach, such as dividing the class into smaller groups, only lessens the problem without solving it and is inherently not scalable.
+
+Large-language models (LLMs) have the potential to be interactive companion and create truly personalized learning paths for students. The model could take into account the past performance, existing knowledge, and personal preferences of the student to create tailored curriculum for them. It could generate learning materials and adapt them based on how good the student is handling. It could also serve as an always-online high-quality teacher which is available to every student.
+
+\textbf{Research Questions}
+\begin{itemize}
+    \item How can LLM-based teaching agents be designed to effectively create personalized learning paths for students?
+    \begin{itemize}
+        \item What parameters should be taken into account when creating this learning path?
+        \item How can we ensure that the generated learning path meets our quality standards?
+        \item How can we control the bias in the model's responses? (Bias are present in the models' training data and can be e.g. cultural, racial, or socioeconomic-related)
+        \item How can we handle the model's hallucination problem, where the model gives out a wrong answer?
+    \end{itemize}
+    \item How can we accurately evaluate the effectiveness of LLM-based agents?
+    \begin{itemize}
+        \item How can we measure and analyze students' changes when using our approach?
+        \item Which parts in our model will affect its effectiveness? 
+    \end{itemize}
+\end{itemize}
+
+\chapter{Approach}
+
+
+\textbf{SOTA}
+
+Personalized learning has been a long-running research topic, with promising results being shown as early as 2011~\cite{vanlehnRelativeEffectivenessHuman2011}. Adaptive learning platforms such as Duolingo or Khan Academy aimed to provide a personalized learning experience, but ultimately lack the nuanced and interactive nature of human teachers. The development of LLMs, however, offers new possibilities to create more general and personal learning agents. Researches such as Jyothy et al.~\cite{jyothyExploringLargeLanguage2024} and Xu et al.~\cite{xuLargeLanguageModels2024} explore the use of general LLMs such as ChatGPT for generating personalized feedback, automatic grading and providing simplified explanations. However, these studies primarily focus on the support of LLMs in individual tasks and not the comprehensive learning agents that can create and adapt learning plans over a long period. Additionally, the problem of bias and hallucination present in LLMs is a significant challenge for the application of LLM-based approaches in education, as they can worsen inequalities and spread biased knowledge~\cite{benderDangersStochasticParrots2021}. This led to a recent push on explainable AI (XAI) by researchers such as Khosravi et al.~\cite{khosraviExplainableArtificialIntelligence2022}, that emphasizes the importance of being able to understand the reasoning behind the model's decisions on learning paths and explanations.
+
+\textbf{Theoretical Framework}
+
+The effectiveness of applying LLMs to personalize education is based on the theoretical framework of \textbf{Active learning}, which is the idea that students learn better and retain information for longer if they are actively engaged with the learning process. Studies show that instead of passively absorbing information through rereading notes or highlighting the keywords in textbooks, students can learn more effectively and have higher grades through interacting in class and doing exercises that are relevant for the knowledge learned~\cite{nurbavliyevEffectActiveLearning2022}. LLMs can help with this by generating unique exercises, grading and giving feedback on students' answer, while keeping the session fully interactive.
+
+\textbf{Methodology}
+
+We will use a mixed method of qualitative (paper analysis, model creation) and quantitative methods (user studies, comparison to average students, A/B testing).
+
+The research will only focus on a limited number of study topics. For evaluation, standardized tests with anonymized results published (for example, English test such as IELTS) will be used as final evaluation of our students.
+
+First, we will research existing studies to find relevant techniques to apply to our research. We will focus on papers about applying LLMs in education, tackling bias responses and hallucination, and methods to gradually adapt LLMs based on inputs and feedback.
+
+Then, a LLM model (GPT, Llama), together with a standard curriculum will be chosen and the model modified to generate responses based on this curriculum, using techniques like fine-tuning and retrieval-augmented generation (RAG).
+
+This model will then be made available online in a self-developed evaluation platform to a limited number of students. Their learning plan for their chosen topic will be generated after a quick assessment by the LLM. And as the students study and interact with the LLM, the model will reevaluate students' performance and adjust their learning plan accordingly.
+
+A/B testing (dividing the students into groups, and giving each of them different models) can be used to evaluate the effectiveness of different models and techniques. This should be done double-blind; both the students and the researchers won't know in which group they are assigned to, and which method is currently being tested.
+
+At the end of the study, the students will take the standardized test, and their performance will be compared with the anonymized results of other test takers.
+
+The target of our research will be high-school students, as they are mature enough to be able to deal with misinformation, thus reducing the effect of LLM hallucination. Their topics and learning materials are comparatively simpler than university students, meaning that current LLMs should be able to handle the materials and questions.
+
+The existing skill bias of our students could potentially affect the result. Students that are aiming to improve their grade will be more likely to find our models online, and those students will naturally have a higher chance of improving their grades, as they're more likely to also search for other methods to improve their results. Therefore, the effectiveness of our approach might not be easily and correctly measured. To mitigate this, we will try to increase the number of students in our research.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|p{0.6\textwidth}|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Project Setup & Meeting supervisors, choose topics and tests to focus models on \\ 
+1 & 2-3 & Literature Review & Review and compile literature on LLMs, bias and hallucination \\ 
+1 & 4 & Choosing Methods & Based on literature, select methods and models to use \\ 
+\hline
+2 & 5 & Initial Development & Creating initial demo of model used later \\ 
+2 & 6-8 & Model Creation & Train and modify LLM, testing different techniques \\ 
+\hline
+3 & 9 & Evaluation Platform & Create evaluation website, find students \\ 
+3 & 10 & Students Assessment & Initial assessment of students' baselines (Sub-RQ 1.1) \\ 
+3 & 11-12 & A/B Testing & Divide students into groups and test different methods on each (Sub-RQs 1.3, 1.4 and 2.2) \\ 
+\hline
+4 & 13-14 & Draft Writing & Writing the chapters based on current progress \\ 
+4 & 15 & Data Pre-analysis & Analysis of published test results to establish baselines \\ 
+4 & 16 & Student Evaluation & Evaluate the students on standardized tests (Sub-RQ 1.2)\\
+\hline
+5 & 17 & Data Analysis & Analyze students' results, compare with baseline (Sub-RQ 2.1)\\ 
+5 & 18-19 & Thesis Writing & Write all remaining parts of thesis with complete data \\ 
+5 & 20 & Revision & Reviewing all parts, let other people proofread \\ 
+\hline
+6 & 21 & Final Editing & Final stylistic and content adjustments, remove unrelated citations \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+
+\textbf{Disclaimer}: This exposé and related research were done individually by the author. LLMs such as ChatGPT were sparingly used to help with linguistic edits and LaTeX support
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

@@ -1,0 +1,13 @@
+SCORES:
+MO1: 1 | MO2: 2 | MO3: 1 | MO4: 1 | MO5: 1 | MO6: 1 | MO7: 1
+AP1: 1 | AP2: 1 | AP3: 1 | AP4: 1 | AP5: 1 | AP6: 1 | AP7: 1
+BI1: 1 | BI2: 1
+AP8: 1 | MD1: 1 | MD2: 1 | MD3: 1 | MD4: 1 | MD5: 1 | MD6: 1 | MD7: 0
+LA1: 1 | LA2: 1
+
+FEEDBACK:
+Your proposal presents a compelling and timely topic at the intersection of HCI, AI, and Augmented Reality. The motivation is strong, effectively highlighting the gap between current 2D research and the potential of 3D embodied agents to foster parasocial interactions. You have successfully identified relevant literature and established a clear theoretical basis for investigating how social roles influence trust and learning outcomes in AR environments.
+
+However, the research questions require refinement to meet academic standards. RQ1 is currently too broad, attempting to cover both learning and everyday tasks simultaneously, which risks diluting the study's focus. Additionally, the methodology lacks critical implementation details. Specifically, the plan to "develop software" for three distinct agent roles within a tight timeline is a significant risk that needs a more concrete technical strategy or a prototype-based approach. The sample size of 30 is also quite small for statistical significance, and the reliance on first-semester students limits generalizability.
+
+To improve this proposal, you must narrow the scope of your research questions to focus on a specific type of task rather than a broad mix. You should also provide a more detailed technical plan for the AR implementation, perhaps by specifying the engine or existing frameworks you will use to mitigate development risks. Finally, a thorough proofread is essential to correct grammatical errors and awkward phrasing, such as "close fried" and "test prospects," to ensure the document maintains a professional academic tone.

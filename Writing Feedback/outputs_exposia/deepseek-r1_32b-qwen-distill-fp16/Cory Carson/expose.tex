@@ -1,0 +1,201 @@
+%% This is file `DEMO-TUDaThesis-en.tex' version 3.41 (2024-07-02)
+%% it is part of
+%% TUDa-CI -- Corporate Design for TU Darmstadt
+%% ----------------------------------------------------------------------------
+%%
+%% Copyright (C) 2018--2024 by Marei Peischl <marei@peitex.de>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <tuda-ci@peitex.de>
+%%
+%% The development respository can be found at
+%% https://github.com/tudace/tuda_latex_templates
+%% Please use the issue tracker for feedback!
+%%
+%% If you need a compiled version of this document, have a look at
+%% http://mirror.ctan.org/macros/latex/contrib/tuda-ci/doc
+%% or at the documentation directory of this package (if installed)
+%% <path to your LaTeX distribution>/doc/latex/tuda-ci
+%% ============================================================================
+%%
+% !TeX program = lualatex
+%%
+% Enable PDF/A via pdfmanagement and no longer via pdfx
+\DocumentMetadata{
+	pdfstandard=a-2b,
+	pdfversion=1.7,% 2.0 is possible as well, but some validators don't support that yet
+}
+\documentclass[
+    IMRAD=false,%
+	english,% main language as global option
+	ruledheaders=section,% section levels above this one will follow the ruled layout
+	class=report,% Choose the base document class. Will choose the matching KOMA-Script class
+	thesis={type=bachelor},% Thesis, for PhD thesis have a look at DEMO-TUDaPhd example file
+	accentcolor=9c,% Choose accent color: For a list of available colors see the full tudapub documentation
+	custommargins=false,% Calculate margins using typearea
+	marginpar=false,% toggle marginpar
+%	BCOR=5mm,% Binding correction
+	parskip=half-,% use a parskip instead of indent, see KOMA-Script documentation
+	fontsize=11pt,% basic font size, CI default setting of 9pt is too small for theses
+%	logofile=example-image, % In case logo files are not available
+]{tudapub}
+
+%%%%%%%%%%%%%%%%%%%
+% Language setup
+%%%%%%%%%%%%%%%%%%%
+\usepackage[german, main=english]{babel}
+\usepackage[autostyle]{csquotes}% \enquote, to simplify use of quotation marks
+
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%
+\usepackage{biblatex}
+\addbibresource{ExposeBibliography.bib}% File name of BibTeX database
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions for tables
+%%%%%%%%%%%%%%%%%%%
+\usepackage{array}%  Fundamental tools for tables. Is automatically loaded by the following packages
+% tables with flexible columns to achieve fixed width
+%\usepackage{longtable}% tables across multiple pages
+%\usepackage{xltabular}% tables with fixed width spanning multiple pages
+% Improved layout for horizontal rules in tables
+
+%%%%%%%%%%%%%%%%%%%
+% Package suggestions math
+%%%%%%%%%%%%%%%%%%%
+%\usepackage{mathtools}% Extended version of amsmath
+%\usepackage{amssymb}% Additional symbols
+%\usepackage{siunitx}% Numbers and  Units
+
+\begin{document}
+
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Export to Reality}
+\subtitle{Visualizing and Interacting with a holographic AI Assistant}
+\author{Cory Carson}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2310057}                       %Matrikelnummer
+\reviewer{ } %not used
+
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\maketitle
+
+
+\chapter{Motivation}
+
+AI voice assistants are used at least weekly by every 5th internet user aged 16 to 64\cite{voiceassiststats}.\\
+\\
+When looking at the interaction with humans, the research domain AI can present critical advancements regarding the quality of speech, conveyed information and human-like writing. In a recent experiment the AI-model GPT-4 by ChatGPT was indistinguishable to a human for 54\% of the participants after texting for 5 minutes\cite{gpt4}. With the extent of possible interaction with an AI being limited to voice, 2-dimensional text or image generation, the potential of holographic visualization of AI assistants, as well as enhanced interactability, has yet to be appropriately realized.\\
+
+AI assistants have been limited in practicality because of the limited ways to interact with them. So far most AI assistants offer neither interaction using gestures or visual input nor a 3-dimensional visual output.\\ 
+
+An AI assistant with voice recognition and speech that can additionally visualize content using a holographic projection as well as allow visual input might just revolutionize the interaction between humans and technology.\\
+
+For this we want to investigate how an AI Assistant, and information it wants to convey, can be visualized interactively in 3D (Sub RQ. 1.1), as well as how interactability with the AI assistant can be enriched by adding more ways for the AI assistant to gather input data (Sub RQ 1.2). \\
+
+\chapter{Approach}
+
+"Faceless" AI assistants that only interact using voice demonstrate a significant gap of interactability and a lack of visualization to be filled.\\
+
+A visualization of the AI can make it far more approachable to user\cite{hiva}. Support for hand gestures \cite{3dholoai} makes for easy execution of predetermined commands. Further visual input could enhance the usability.\\
+
+Existing implementations of AI assistants with enhanced interactability and visualization however suffer from lack of visual inputs and the range of features that can interact with visual input. Hand gestures and face recognition so far don't have support to make it an alternate way to gather information but are rather add-ons to make the AI more approachable to users. This means that useful tasks like "What object is this and where can I buy it?" or "What ingredients does this product that has this bar code contain?" are not feasible, as the domain of visual input is being limited. \\
+Additionally, the visualization part of the AI has so far mostly been used to project a "mascot" representing the AI, which again makes the AI more approachable but misses to use the holographic projection to visualize query results to the user and portray the information in a more understandable manner. \\
+
+This work will investigate how an AI assistant can be enhanced by a holographic visualization and a broader range of data input sources to increase the usability and interactability of the AI assistant with the user.\\
+\\
+To understand how the visualization and enhanced interactability with AI assistants should in practice look like, we need to lay out which human need it should cater to.\\
+
+Larry Page's "Toothbrush test" offers us a great fundament to explain this. The "Toothbrush test" is a casual term that Larry Page used to describe how useful products or companies were in his opinion. If a product (of the company) is used once, twice or even more often a day, just like a toothbrush, he would consider it useful.\cite{toothbrush}\\
+
+As AI assistants try to support users in their need for management and information, an AI assistant that wouldn't be used as an occasional gimmick but rather an integral tool in the everyday life would be a most ideal fit.\\
+
+In regard to this an AI assistant with 3-dimensional visualization and more data input sources might just satisfy that need by being able to input a broader range of data as well as visualize the queried information better.\\
+
+The perspective the "Toothbrush test" offers us shows us that the enhanced AI assistant fulfills its role if it gets deemed a serious and standalone source of information with management capabilities by the user, additionally (as the cherry on top) being more approachable for the user.\\
+\\
+Methodically this work will be using both qualitative case studies and quantitative surveys.\\
+
+We will start by conducting literature research to find reproducable components that our AI assistant will need such as the choice of which AI assistant itself, what kind of holographic projection method works best for our use case (Sub RQ. 1.1), a LLM to pre-gather the user voice input to later optionally combine it with visual input as well as a visual input system for gestures and general object recognition (Sub RQ 1.2). \\
+Before assembling a prototype we will conduct a case study with 25-ish persons that regularly use AI assistants but occasionally struck a functionality-wise limit with the product. As the end product is very user-centric, data on wished/missed features as well as met trouble/limits needs to be collected.\\
+A survey needs to be conducted after the prototype was built to check whether the product meets the users' expectation of an every-day-use AI assistant. For this we will have at least 25 people that can imagine using an AI assistant daily to interact with the AI assistant and use its features. Additional time will be allocated to tweak the product according to user feedback.\\
+\\
+Special attention must be brought to challenges created by the complexity of combining different components to work together with each other. It is also unclear how well an existing voice-only AI assistant can take in and understand additional data provided by the other components of this enhanced AI assistant. Lastly potential privacy concern like f.e. the camera or microphone being turned on have to be addressed.\\
+\\
+Nevertheless the risks, a case study and a survey will enable us to thoroughly check if the product meets the intended use case, not just cover the characteristics of an assumed ideal AI assistant.\\
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2 & Literature Review and Search & \begin{tabular}[x]{@{}l@{}l@{}}Searching for literature and implementations\\ on AI assistants as well as hand gesture,\\object and voice recognition\end{tabular} \\ 
+1 & 3 & Case Study Planning and Methodology & \begin{tabular}[x]{@{}l@{}}Preparing the Case Study\\ and Documentation of Methodology\end{tabular} \\ 
+1 & 4 & Case Study & Conducting the Case Study \\ 
+\hline
+2 & 5 & Feedback analysis & \begin{tabular}[x]{@{}l@{}}Analysing the gathered feedback,\\ tweak/expand the feature list\end{tabular} \\ 
+2 & 6 & Material Gathering & Deciding on and Gathering of Materials \\ 
+2 & 7 & Building Holograph & Building of the Holograph platform (Sub RQ. 1.1) \\ 
+2-3 & 8-9 & Object Recognition & Launching Object Recognition (Sub RQ. 1.2) \\ 
+\hline
+3 & 10 & Gesture Recognition & Launching Gesture Recognition (Sub RQ. 1.2) \\
+3 & 11 & Voice Recognition & Launching Voice Recognition (Sub RQ. 1.2) \\ 
+3 & 12-14 & Connecting Components & Connecting launched components to AI assistant \\ 
+\hline
+4 & 15 & Buffer & Buffer for unexpected Launch complexity \\ 
+4 & 16 & Experimental Survey Planning & Planning the experimental survey \\ 
+\hline
+5 & 17 & Experimental Survey & Conducting the experimental survey \\ 
+5 & 18 & Implementing Feedback & \begin{tabular}[x]{@{}l@{}}Tweaking the Prototype according\\ to the survey Feedback\end{tabular} \\ 
+5 & 19 & Writing Results & Writing the results chapter based on the data \\ 
+5 & 20 & Discussion & Interpretation of results in a scientific context \\ 
+\hline
+6 & 21 & Full Revision & Editing and reviewing all chapters \\ 
+6 & 22 & Final Editing & Final proofreading, stylistic and formal adjustments \\ 
+6 & 23-24 & Finalization and Buffer & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}
+
+\printbibliography
+
+\end{document}
+%% End of file `DEMO-TUDaThesis-en.tex'.

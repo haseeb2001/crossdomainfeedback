@@ -1,0 +1,5 @@
+BUG LOCATION: 32
+CODE: p.xr = Math.min(p.xl, X[i]);
+ERROR TYPE: Wrong Variable
+ROOT CAUSE: The code incorrectly uses `p.xl` (the maximum X of 'L' walkers) instead of `p.xr` (the current minimum X of 'R' walkers) when updating the minimum X for a person facing right.
+FIX: Change `p.xl` to `p.xr` in the `Math.min` function so it correctly updates the minimum X coordinate for people facing right.

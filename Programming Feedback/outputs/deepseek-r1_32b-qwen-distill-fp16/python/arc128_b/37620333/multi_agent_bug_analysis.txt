@@ -1,0 +1,19 @@
+The student's code has a logic error in the `calc` function. The function incorrectly assumes that if two colors have the same count, it is possible to achieve all balls of one color, but this is not always true because the third color must also be considered.
+
+**BUG LOCATION: Line 5-10**
+**CODE:**
+```python
+def calc(a,b,c):
+    a,b = max(a,b), min(a,b)
+
+    if a == b:
+        # 成功
+        return a
+    elif (a - b) % 3 == 0 and (a-b)//3 <= c:
+        return a
+    else:
+        return -1
+```
+**ERROR TYPE: Logic Error**
+**ROOT CAUSE:** The function does not correctly handle cases where the third color's count is insufficient to balance the other two colors.
+**FIX:** Modify the `calc` function to ensure that all three counts are considered and that the operations can be completed without leaving any balls of different colors.

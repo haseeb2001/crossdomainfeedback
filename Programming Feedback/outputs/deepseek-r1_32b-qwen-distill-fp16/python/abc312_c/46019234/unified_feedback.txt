@@ -1,0 +1,9 @@
+Great effort! You're on the right track with using binary search to find the minimum X that satisfies the condition. However, there's a subtle issue in your implementation that needs fixing.
+
+The problem lies in how you handle the binary search boundaries. Specifically, when `n_of_seller >= n_of_buyer`, you set `right = mid`, but this might not correctly capture the smallest possible X. For example, if multiple values of X satisfy the condition, you need to ensure that you're finding the smallest one by adjusting your boundaries properly.
+
+Another issue is in the initial setup of your binary search. The left boundary starts at `-1`, which isn't valid since apple prices can't be negative. This could lead to incorrect calculations when `mid` is negative.
+
+To fix this, adjust the initial `left` to a more reasonable value, such as `0`, and ensure that your binary search correctly narrows down to the smallest X where the condition holds. Additionally, double-check how you update `right` and `left` based on whether the current `mid` satisfies the condition.
+
+With these adjustments, your code should correctly find the minimum X that meets the problem's requirements. Keep up the good work!

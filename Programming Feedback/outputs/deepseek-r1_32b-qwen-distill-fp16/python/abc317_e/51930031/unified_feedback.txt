@@ -1,0 +1,9 @@
+Great effort! You're on the right track, but there's a critical issue in your approach. The main problem lies in how you mark squares as blocked due to people's lines of sight. Specifically, your code incorrectly marks certain squares as impassable even when they shouldn't be.
+
+The bug occurs because you're using the same grid `S` to both represent the original map and mark blocked squares with `*`. This leads to incorrect behavior during the BFS traversal. For example, when processing a person facing east (`>`), your code marks all subsequent cells in that row as `*`, including those behind obstacles or other people. However, according to the problem statement, a person's line of sight is blocked by obstacles or other people, meaning you should stop marking once you encounter such a block.
+
+To fix this, you need to separate the original grid from the blocked squares. Instead of modifying `S` directly, create a new 2D array (let's call it `blocked`) initialized to `False`. For each person in the grid, mark their line of sight in `blocked`, stopping when an obstacle or another person is encountered. This way, you preserve the original grid and accurately track which squares are blocked.
+
+Once you've correctly marked all blocked squares, modify your BFS function to check both whether a square is passable (`.`, `S`, or `G`) and not blocked. This will ensure that Naohiro's path avoids all lines of sight while still respecting obstacles.
+
+By addressing this issue, your code should correctly compute the shortest path or determine if reaching the goal is impossible. Keep up the good work!

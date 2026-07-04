@@ -1,0 +1,11 @@
+Your approach to modeling the sequence using a doubly linked list is creative and shows a good understanding of data structures. However, there's a bug in how you're handling the insertion of new nodes, specifically when updating the pointers of existing nodes.
+
+The issue lies in the logic for inserting nodes when `S[i-1]` is 'L' or 'R'. For example, when inserting to the left (`'L'`), you correctly set the new node's next and previous pointers but fail to update the previous node's next pointer. Similarly, when inserting to the right (`'R'`), you don't properly update the next node's previous pointer. This leads to incorrect links in the doubly linked list.
+
+The key misunderstanding is that inserting a new node requires updating four pointers: the new node's `nex` and `pre`, as well as the neighboring nodes' `nex` and `pre`. Failing to do so breaks the chain, causing the final sequence to be incorrect.
+
+To fix this:
+- When inserting to the left (`'L'`), after setting `A = recent_node.pre`, update `A.nex` to point to the new node, set `new_node.nex` to `recent_node`, and set `new_node.pre` to `A`. Finally, update `recent_node.pre` to point to the new node.
+- When inserting to the right (`'R'`), after setting `B = recent_node.nex`, update `B.pre` to point to the new node, set `new_node.nex` to `B`, and set `new_node.pre` to `recent_node`. Finally, update `recent_node.nex` to point to the new node.
+
+By ensuring all four pointers are updated correctly during insertion, the linked list will maintain its structure properly.

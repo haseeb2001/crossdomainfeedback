@@ -1,0 +1,180 @@
+%!!!!!! 
+%Anonymization for the EiWA course needs to be true for submission!
+%!!!!!!
+\newif\ifanonymize
+\anonymizetrue % Change to \anonymizefalse to show private information
+%!!!!!!
+%!!!!!!
+%!!!!!!
+
+% You need to update this data even if the anonymization switch is on for EiWA submission!
+
+\title{Examining the use of generative fusion models to mitigate hallucinations by LLMs in healthcare}
+\subtitle{An evaluation and proposed improvements}
+\author{Virginia Warren}
+% \birthplace{}% Usually only required for PhD theses
+\supervisor{Prof. Dr. Iryna Gurevych}           %Gutachter
+\responsiblestaff{Dennis Zyska}                 %optional Responsible Staff if needed, let it empty if no additional staff is responsible
+\matriculationno{2781084}                       %Matrikelnummer
+\reviewer{ } %not used
+
+% The following elements will be placed on the title page.
+% \department is a required date. See full tudapub documentation for details.
+\department{inf}% If defined the shorthand will be replaced by the full name otherwhise it's used directly
+\institute{Ubiquitous Knowledge Processing Lab}
+\group{}
+
+\submissiondate{\today}
+\examdate{\today}
+
+%\tuprints{urn=XXXXX,printid=XXXX,year=2022,license=cc-by-4.0}% License information for TUprints
+
+\chapter{Motivation}
+
+The rise of ChatGPT and other LLMs (Large Language Models) has had a huge impact
+on society as a whole. Consequentially, the usefulness of generative AI 
+(Artificial Intelligence) in the healthcare sector is constantly being explored
+and various use cases have already been found \cite{shokrollahi_comprehensive_2023}. 
+However, the usage of GAI (Generative Artificial Intelligence) in healthcare 
+also raises a number of concerns. Among these concerns one problem that LLMs 
+often struggle with, is hallucination \cite{moulaei_generative_2024}. 
+Hallucination in the 
+context of GAI models describes the model producing factually inaccurate answers
+ \cite{pham_towards_2024}.
+In healthcare, e.g. when people prompt a large language model like ChatGPT 
+with their symptoms, asking for a diagnosis, hallucination and thus the LLM giving
+wrong answers can have a very negative impact as it often directly influences
+how the asking person acts afterwards \cite{agarwal_medhalu_2024}. As Pal et al. stated, reducing hallucination
+in the context of healthcare therefore not only is of scientific interest,
+but also important for users of these systems \cite{pal_med-halt_2023}.\\
+
+So far, different methods for reducing hallucination especially in the healthcare
+domain have been examined. Used methods were Retrieval Augmented Generation (RAG),
+different prompting methods, self-refinement techniques \cite{pham_towards_2024},
+ensemble methods \cite{yang_one_2023,jiang_llm-blender_2023}, the
+development of custom datasets for evaluating hallucinations \cite{pal_med-halt_2023,agarwal_medhalu_2024} and the
+development
+of domain-specific LLMs like BioMedLM \cite{bolton_biomedlm_2024}.\\
+However, for all of these methods there is still room for improvement
+as hallucination still happens often \cite{pham_towards_2024}.
+Previous studies have not yet tested ensemble methods that use generative fusion
+to accumulate different responses of different LLMs and generate a combination of
+these responses. LLM-Blender is such an ensemble method \cite{jiang_llm-blender_2023}. The focus of this work
+will be to evaluate whether LLM-Blender can reduce hallucinations in healthcare.
+Our research question will be the following:\\\\
+\textbf{RQ: }\textit{How can generative fusion models as used by LLM-Blender be used in
+healthcare to reduce hallucinations?}
+\\\\
+The research question is then broken down into the following sub-questions:
+\begin{itemize}
+    \item \textbf{RQ1: }\textit{Can healthcare specific LLMs like BioMedLM
+     be combined with open domain LLMs like ChatGPT to reduce hallucinations
+     in healthcare?}
+    \item \textbf{RQ2: }\textit{How can LLM-Blender be improved and tailored
+    for usage in the healthcare domain?}
+\end{itemize}
+
+\chapter{Approach}
+
+To our knowledge, LLM-Blender is the latest approach of generative fusion models
+that uses an own model that gets generated text of different LLMs and combines them
+to get a new, better answer \cite{jiang_llm-blender_2023}. Other ensemble
+methods like LLMSynergy \cite{yang_one_2023} also exist but they have specific 
+limitations that will be discussed later. LLM-Blender which will be built upon
+in this work uses two components to combine the generated solutions of
+different LLMs. The first component is called PairRanker and uses a 
+cross-attention encoder to perform pair-wise comparison of solutions
+and then giving a rating which one is better. By performing a scoring mechanism
+the model gets the top K (in the paper, K=3 is used) answers. Then the second
+component GenFuser is used to combine these answers to get a better answer that
+leverages the strengths of the top answers and tries to mitigate their 
+weaknesses. GenFuser hereby uses a T5-like model.
+One thing worth noting is that ChatGPT was used to provide ground truth labels
+for the comparison of the generated solutions by PairRanker. The authors state that 
+while human evaluation would have been even better, the usage of ChatGPT
+as an automatic metric still was a good alternative \cite{jiang_llm-blender_2023}.
+
+So far, research in the medical domain, such as the research on LLMSynergy,
+has focused on using ensemble methods like boosting for 
+medical question answering (QA) in the form
+of structured QA, i.e. there are multiple different answer options to choose from.
+This work will focus on ensemble methods that combine generated text in order 
+to be able to answer to open-ended QA tasks. These are tasks that don't
+provide answer options and are closer to questions that would be posed by
+laypeople, which we try to optimize in this work \cite{yang_one_2023}. \\There
+are several aspects that make this work unique and provide new insights.
+Generative
+fusion models like LLM-Blender \cite{jiang_llm-blender_2023} have not yet been
+tested in the healthcare domain. Additionally, they have not been tested in
+the context of hallucination reduction. This work will use the Med-HALT \cite{pal_med-halt_2023}
+dataset to reliably check whether our approach is suitable for reducing hallucinations
+in the context of healthcare. Additionally, another focus will lie on combining
+domain-specific and open-domain LLMs. Lastly, we will try to enhance the
+ensemble model and try to fit it to the medical domain.
+
+The key technologies that will be used in our work will be: (1) LLM-Blender 
+with its generative fusion approach \cite{jiang_llm-blender_2023}, 
+(2) Med-HALT, a benchmark used to evaluate hallucinations in the medical sector 
+\cite{pal_med-halt_2023}, (3) medical domain-specific LLMs like BioMedLM \cite{bolton_biomedlm_2024},
+(4) open-domain LLMs like GPT-4 \cite{openai_gpt-4_2024}. Our hope is that by combining
+these different types of LLMs we can leverage their unique strengths which are:\\
+(1) high initial accuracy in their domain for domain-specific LLMs and \\
+(2) high flexibility and the ability to adapt to new tasks for general-purpose
+LLMs \cite{pham_towards_2024}.
+
+In order to answer RQ1, different healthcare-LLMs will be fine-tuned and combined
+with open-domain LLMs through LLM-Blender. We will then perform the Med-HALT
+benchmark and various healthcare benchmarks to check the ensemble's performance.
+We will then compare the results to results of the benchmark when using the
+models individually. \\\\
+Answering RQ2 will require more research and work. We will fine-tune both
+PairRanker and GenFuser by using several different QA datasets coming from
+established datasets like PubMedQA \cite{jin_pubmedqa_2019}, MedQA \cite{jin_what_2020}, 
+and more datasets that we will examine in our preparation. One problem
+that can arise when using these datasets is that they use structured QA which
+could limit the ensemble model's capability to handle open-ended QA tasks.
+To address this issue, we will convert part of the question in the datasets
+into open-ended QA tasks by removing the answer options and using the 
+correct answer as ground truth. In PubMedQA for instance, one part of the
+answers is a long answer concluded from an abstract that gives background
+information for the resulting answer yes/no/maybe \cite{jin_pubmedqa_2019}. This can be used
+in combination with the yes/no/maybe answer to produce an open-ended QA-like
+task. Training on already open-ended QA datasets will also be performed. 
+Research of such datasets will be included in the preparation of the thesis. These
+steps aim to enhance the ensemble model's capability of generating answers
+to open questions such as when laypeople ask questions about 
+their health. We will then test our resulting model on the Med-HALT
+dataset once again and compare the results with our previous results and the
+results given in the Med-HALT dataset paper \cite{pal_med-halt_2023}.
+
+\chapter{Schedule}
+
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Month} & \textbf{Week} & \textbf{Task} & \textbf{Description} \\ 
+\hline
+1 & 1 & Planning & Creating a detailed work plan, coordination \\ 
+1 & 2 & Literature Review - medical care & Searching for relevant literature about \\ &&&generative AI in medical care, initial analysis \\ 
+1 & 3 & Literature Review - ensemble LLM, datasets & Searching for relevant literature about \\ &&&ensemble methods for LLMs like \\ &&&LLM-Blender and datasets for training \\ &&&and evaluation\\
+1 & 4 & Literature Evaluation & Critical review and selection of literature \\ 
+\hline
+2 & 5-6 & Development of ensemble model & Developing the ensemble model, incorporating \\ &&&different LLMs, understand how it works  \\ 
+2 & 7 & First evaluation & Evaluating the ensemble model with no \\ &&&fine-tuning done for the ensemble model \\ 
+2 & 8 & Analysis of evaluation & Analyzing the evaluation, trying to find \\ &&&explanations for specific results \\ 
+\hline
+3 & 9-10 & Data collection & Collecting data for finetuning of the \\ &&&ensemble model \\ 
+3 & 11-12 & Data preparation & Preparing data for finetuning, extracting \\ &&&open-ended QA from structured QA\\ 
+\hline
+4 & 13-14 & Model finetuning & Finetuning the model with the datasets \\ 
+4 & 15 & Second evaluation & Evaluating the ensemble model with \\ &&&fine-tuning performed \\ 
+4 & 16 & Analysis of evaluation & Analyzing the evaluation, trying to find \\ &&&explanations for specific results\\
+\hline
+5 & 17 & Write Introduction and theories & Writing the introduction and the hypotheses \\ &&&made by the thesis \\ 
+5 & 18 & Write methodology & Writing the methodology part of the thesis \\ 
+5 & 19 & Write results & Writing the results part of the thesis \\ 
+5 & 20 & Write conclusion & Writing the conclusion part of the thesis \\ 
+\hline
+6 & 21 & Final Editing & Final proofreading, stylistic and formal \\ &&&adjustments \\ 
+6 & 22-24 & Finalization & Buffer time, printing, and final submission \\ 
+\hline
+\end{tabular}

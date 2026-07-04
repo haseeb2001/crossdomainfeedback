@@ -1,0 +1,5 @@
+BUG LOCATION: 63
+CODE: if(t1.get(i).i == t3.get(j).i) continue;
+ERROR TYPE: Wrong Variable
+ROOT CAUSE: The condition incorrectly compares the index of the first list (`t1`) with the index of the second list (`t2` via variable `j`) instead of the third list (`t3` via variable `k`), failing to detect when the third element shares an index with the first.
+FIX: Change `t3.get(j).i` to `t3.get(k).i` to correctly compare the indices of the first and third selected elements.

@@ -1,0 +1,7 @@
+You have correctly identified the core logic of this problem as a bipartite graph check and implemented a solid BFS approach to detect conflicts, which is the right strategy for determining if a valid sequence exists.
+
+However, there is a critical logic error in your main traversal loop where you iterate from 0 to N-1. Since the problem statement explicitly defines the nodes using 1-based indexing from 1 to N, your current loop attempts to process a non-existent node 0 and completely skips the valid node N. This causes the algorithm to miss potential conflicts involving the last node and wastes time on an invalid index.
+
+The root cause is a mismatch between your loop bounds and the problem's indexing system. By starting at 0, you are treating the input as 0-based, but your adjacency map and distance array are populated and accessed using 1-based values. This inconsistency means the BFS never initializes for the N-th node, leading to incorrect "Yes" outputs when a conflict actually exists at the boundary.
+
+To fix this, simply change your loop condition to iterate from 1 to N inclusive. You should update the loop to start at i=1 and continue while i is less than or equal to n. This ensures every valid node is checked exactly once, allowing your BFS to correctly identify any parity violations across the entire graph.

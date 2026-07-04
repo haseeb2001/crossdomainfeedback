@@ -1,0 +1,16 @@
+Your approach to solving the problem is commendable. You correctly identified that the relationships between people can be represented as a graph and used BFS to propagate coordinates from person 1 to others. This demonstrates a good understanding of how to model the problem.
+
+However, there's a critical issue in your code: it doesn't handle cases where multiple paths lead to the same node with conflicting coordinate assignments. Specifically, when processing edges, you assume that once a coordinate is set for a node, it remains correct. But if another path later provides different coordinates for the same node, this inconsistency isn't detected.
+
+The root of the problem lies in lines 16-20 of your code. When visiting a new node, you only check if it's unvisited before assigning coordinates. This misses cases where the node has already been assigned coordinates through a different path, potentially leading to incorrect or conflicting values.
+
+To fix this, you need to add a consistency check whenever you process an edge. If the node is already visited, compare its current coordinates with the new calculation derived from the current edge. If they don't match, it indicates an inconsistency in the input data, and you should terminate the program by printing "Inconsistent data" and exiting.
+
+Here's how to modify your code:
+
+1. When processing each edge, first check if the target node is already visited.
+2. If it is visited, verify that its current coordinates match the new calculation based on the current edge.
+3. If they don't match, print "Inconsistent data" and exit.
+4. If the node isn't visited, proceed to assign the new coordinates as before.
+
+This change ensures that all constraints are satisfied and prevents incorrect coordinate assignments due to conflicting information in the input.

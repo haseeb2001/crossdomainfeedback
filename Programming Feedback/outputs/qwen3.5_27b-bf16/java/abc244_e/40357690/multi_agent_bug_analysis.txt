@@ -1,0 +1,11 @@
+BUG LOCATION: 23-28
+CODE: 
+```java
+					dp[i+1][next][next==x? 1 : 0] += dp[i][j][0];
+					dp[i+1][next][next==x? 0 : 1] += dp[i][j][1];
+					dp[i+1][next][next==x? 1 : 0] %= mod;
+					dp[i+1][next][next==x? 0 : 1] %= mod;
+```
+ERROR TYPE: Logic Error
+ROOT CAUSE: The code incorrectly toggles the parity state for all vertices, whereas the parity of the count of vertex `X` should only change when the current vertex `next` is `X`; for all other vertices, the parity state should remain unchanged.
+FIX: Change the logic so that if `next == x`, the parity flips (0->1, 1->0), but if `next != x`, the parity remains the same (0->0, 1->1).

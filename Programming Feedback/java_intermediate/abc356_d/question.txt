@@ -1,0 +1,97 @@
+# abc356_d
+Source: https://atcoder.jp/contests/abc356/tasks/abc356_d
+
+
+## Problem Statement
+
+Given integers N and M, compute the sum \displaystyle \sum_{k=0}^{N} \rm{popcount}(k \mathbin{\&} M), modulo 998244353.
+
+Here, \mathbin{\&} represents the bitwise \rm{AND} operation.
+
+  - x is the unique non-negative integer that satisfies the following conditions for all non-negative integers k:
+  - If the 2^k place in the binary representation of a and the 2^k place in the binary representation of b are both 1, then the 2^k place in the binary representation of x is 1.
+  - Otherwise, the 2^k place in the binary representation of x is 0.
+
+  - If the 2^k place in the binary representation of a and the 2^k place in the binary representation of b are both 1, then the 2^k place in the binary representation of x is 1.
+  - Otherwise, the 2^k place in the binary representation of x is 0.
+
+
+## Constraints
+
+  - N is an integer between 0 and 2^{60} - 1, inclusive.
+  - M is an integer between 0 and 2^{60} - 1, inclusive.
+
+
+## Input
+
+The input is given from Standard Input in the following format:
+
+```
+N M
+
+```
+
+
+## Output
+
+Print the answer as an integer.
+
+
+## Sample Input 1
+
+```
+4 3
+
+```
+
+
+## Sample Output 1
+
+```
+4
+
+```
+
+  - \rm{popcount}(0\mathbin{\&}3) = 0
+  - \rm{popcount}(1\mathbin{\&}3) = 1
+  - \rm{popcount}(2\mathbin{\&}3) = 1
+  - \rm{popcount}(3\mathbin{\&}3) = 2
+  - \rm{popcount}(4\mathbin{\&}3) = 0
+
+The sum of these values is 4.
+
+
+## Sample Input 2
+
+```
+0 0
+
+```
+
+
+## Sample Output 2
+
+```
+0
+
+```
+
+It is possible that N = 0 or M = 0.
+
+
+## Sample Input 3
+
+```
+1152921504606846975 1152921504606846975
+
+```
+
+
+## Sample Output 3
+
+```
+499791890
+
+```
+
+Remember to compute the result modulo 998244353.

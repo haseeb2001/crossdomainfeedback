@@ -1,0 +1,42 @@
+The student's code has a bug in how it handles the stack of operations when encountering a closing parenthesis `)`. Specifically, the code incorrectly removes all elements from the current scope when processing a `)`, but it does not correctly manage nested scopes. This leads to incorrect removal of balls from the box and potential duplicates being added later.
+
+**BUG LOCATION:** Lines 10-13
+**CODE:**
+```python
+elif i==")":
+    for j in a[-1]:
+        print(t)
+        t.remove(j)
+    a.pop(-1)
+```
+**ERROR TYPE:** Logic Error
+**ROOT CAUSE:** The code removes all elements from the current scope when encountering `)`, but it does not correctly handle nested scopes, leading to incorrect removal of balls and potential duplicates.
+**FIX:** Instead of removing all elements in the current scope, we should only remove the elements added within that specific scope. This can be achieved by maintaining a stack where each level represents the set of balls added at that nesting level.
+
+Here's the corrected code:
+
+```python
+S = input()
+stack = []
+current_set = set()
+
+for char in S:
+    if char.isalpha():
+        if char in current_set:
+            print("No")
+            exit()
+        current_set.add(char)
+        stack.append(char)
+    elif char == '(':
+        stack.append(None)  # Mark the start of a new scope
+    elif char == ')':
+        while stack and stack[-1] is not None:
+            removed_char = stack.pop()
+            current_set.remove(removed_char)
+        if stack:
+            stack.pop()  # Remove the None marker for the closed scope
+
+print("Yes")
+```
+
+This corrected code properly manages nested scopes by using a stack to track the balls added at each level, ensuring that only the relevant balls are removed when encountering a `)`.
