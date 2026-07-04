@@ -84,13 +84,33 @@ https://huggingface.co/spaces/mhaseeb/Academic_Feedback_Generator
 
 ## Citation
 
-Use the paper citation below and update it with the final reference details before publication:
+Haseeb, Muhammad; Hmue, Min Paing; Imam Amjad, Ahmad; Amjad, Maaz; and Sheng, Victor. 2026. Toward Cross-Domain Automated Feedback: A Comparative Evaluation of Open-Source Models across Diverse Student Assessment Types. In *Proceedings of the 21st Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2026)*, pages 951–963. Association for Computational Linguistics. https://aclanthology.org/2026.bea-1.64/.
 
-> Haseeb et al. (2026). Toward Cross-Domain Automated Feedback: A Comparative Evaluation of Open-Source Models across Diverse Student Assessment Types.
+### BibTeX
+
+```bibtex
+@inproceedings{haseeb-etal-2026-toward,
+    title = "Toward Cross-Domain Automated Feedback: A Comparative Evaluation of Open-Source Models across Diverse Student Assessment Types",
+    author = "Haseeb, Muhammad  and
+      Hmue, Min Paing  and
+      Imam Amjad, Ahmad  and
+      Amjad, Maaz  and
+      Sheng, Victor",
+    booktitle = "Proceedings of the 21st Workshop on Innovative Use of {NLP} for Building Educational Applications ({BEA} 2026)",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, USA",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.bea-1.64/",
+    doi = "10.18653/v1/2026.bea-1.64",
+    pages = "951--963",
+    ISBN = "979-8-89176-409-5",
+}
+```
 
 ## Paper Reference
 
-This repository supports the BEA 2026 paper. Use the attached paper for details on the methodology, evaluation, and experimental results.
+This repository supports the BEA 2026 paper. See the citation above and the ACL Anthology link for details on the methodology, evaluation, and experimental results.
 
 ## License
 
